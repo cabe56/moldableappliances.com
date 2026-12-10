@@ -47,6 +47,12 @@
     .ma-rv-attached.is-visible { display: flex; }
     .ma-rv-highlight { outline: 3px solid #FF4F00 !important; outline-offset: 2px !important; }
     .ma-rv-locked { outline: 3px solid #F5B700 !important; outline-offset: 2px !important; }
+    .ma-rv-editbar { display: none; align-items: center; gap: 8px; padding: 8px 12px; margin-bottom: 10px; background: #1A1A18; color: #F4F2EC; border: 2px solid #F5B700; box-shadow: 4px 4px 0 #F5B700; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; }
+    .ma-rv-editbar.is-visible { display: flex; }
+    .ma-rv-editbtn { padding: 4px 9px; border: 1.5px solid #1A1A18; background: #F5B700; color: #1A1A18; font-family: inherit; font-size: 10px; font-weight: 700; text-transform: uppercase; cursor: pointer; }
+    .ma-rv-editbtn--save { background: #FF4F00; }
+    body.ma-rv-editing main [contenteditable="true"]:hover { outline: 2px dashed #FF4F00; outline-offset: 2px; cursor: text; }
+    body.ma-rv-editing main [contenteditable="true"]:focus { outline: 2px solid #FF4F00; outline-offset: 2px; background: rgba(255, 79, 0, 0.06); }
   `;
   document.head.appendChild(style);
 
@@ -54,10 +60,18 @@
   root.id = "ma-review-root";
   root.style.display = "none";
   root.innerHTML = `
+    <div class="ma-rv-editbar" id="ma-rv-editbar">
+      <span id="ma-rv-edit-status">EDIT TEXT (0)</span>
+      <button type="button" class="ma-rv-editbtn ma-rv-editbtn--save" id="ma-rv-edit-save">Save</button>
+      <button type="button" class="ma-rv-editbtn" id="ma-rv-edit-done">Done</button>
+    </div>
     <div class="ma-rv-chat" id="ma-rv-chat">
       <div class="ma-rv-head">
         <span id="ma-rv-whoami">FEEDBACK</span>
-        <button type="button" id="ma-rv-close" aria-label="Close feedback chat" style="background:none;border:0;color:#F4F2EC;cursor:pointer;font-family:inherit;font-size:18px;font-weight:700;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;margin:-6px -8px -6px 0;">✕</button>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button type="button" id="ma-rv-edit-toggle" style="background:#F5B700;border:1.5px solid #F4F2EC;color:#1A1A18;padding:3px 8px;cursor:pointer;font-family:inherit;font-size:10px;font-weight:700;text-transform:uppercase;">Edit Text</button>
+          <button type="button" id="ma-rv-close" aria-label="Close feedback chat" style="background:none;border:0;color:#F4F2EC;cursor:pointer;font-family:inherit;font-size:18px;font-weight:700;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;margin:-6px -8px -6px 0;">✕</button>
+        </div>
       </div>
       <div class="ma-rv-mic-hero">
         <button type="button" class="ma-rv-mic-big" id="ma-rv-mic" title="Click to talk" aria-label="Click to talk">
@@ -98,6 +112,9 @@
   const errEl = document.getElementById("ma-rv-err");
   const listEl = document.getElementById("ma-rv-list");
   const micBtn = document.getElementById("ma-rv-mic");
+  const editBar = document.getElementById("ma-rv-editbar");
+  const editStatus = document.getElementById("ma-rv-edit-status");
+  const editToggleBtn = document.getElementById("ma-rv-edit-toggle");
 
   let state = {
     viewer: null,
@@ -106,6 +123,8 @@
     picked: null,
     lockedEl: null,
     hovered: null,
+    editing: false,
+    editTargets: [],
     recording: false,
     recorder: null,
     recTimer: null,
@@ -247,6 +266,7 @@
   }
 
   document.addEventListener("mouseover", (e) => {
+    if (state.editing) return;
     const active = state.recording || chat.classList.contains("is-open");
     if (!active || root.contains(e.target)) {
       if (state.hovered) {
@@ -263,6 +283,10 @@
 
   document.addEventListener("click", (e) => {
     if (root.contains(e.target)) return;
+    if (state.editing) {
+      if (e.target.closest("a")) e.preventDefault();
+      return;
+    }
     if (state.recording) {
       e.preventDefault();
       e.stopPropagation();
@@ -278,6 +302,73 @@
   }, true);
 
   document.getElementById("ma-rv-clear-pin").addEventListener("click", () => setLocked(null));
+
+  function pendingEdits() {
+    const out = [];
+    for (const item of state.editTargets) {
+      const nowText = (item.el.innerText || "").trim();
+      if (nowText && nowText !== item.orig) {
+        out.push({ old_text: item.orig, new_text: nowText });
+      }
+    }
+    return out;
+  }
+
+  function updateEditStatus() {
+    editStatus.textContent = `EDIT TEXT (${pendingEdits().length})`;
+  }
+
+  function setEditing(on) {
+    state.editing = on;
+    document.body.classList.toggle("ma-rv-editing", on);
+    editBar.classList.toggle("is-visible", on);
+    if (on) {
+      setLocked(null);
+      chat.classList.remove("is-open");
+      state.editTargets = [];
+      const nodes = document.querySelectorAll("main h1, main h2, main h3, main p, main li, main a.btn, main .pillar-code, main .fact-val, main .fact-sub, main .fact-label, main .hero-meta-note span, main .callout-bar span:last-child, main .metric-foot span, main .diagram-foot span, main .flow-bar span");
+      nodes.forEach((el) => {
+        const orig = (el.innerText || "").trim();
+        if (!orig) return;
+        el.setAttribute("contenteditable", "true");
+        el.dataset.maOrig = orig;
+        el.addEventListener("input", updateEditStatus);
+        state.editTargets.push({ el, orig });
+      });
+      updateEditStatus();
+    } else {
+      state.editTargets.forEach(({ el }) => {
+        el.removeAttribute("contenteditable");
+        el.removeEventListener("input", updateEditStatus);
+      });
+      state.editTargets = [];
+    }
+  }
+
+  editToggleBtn.addEventListener("click", () => setEditing(!state.editing));
+  document.getElementById("ma-rv-edit-done").addEventListener("click", () => setEditing(false));
+  document.getElementById("ma-rv-edit-save").addEventListener("click", async () => {
+    const edits = pendingEdits();
+    if (!edits.length) { setEditing(false); return; }
+    editStatus.textContent = "SAVING...";
+    try {
+      const resp = await fetch(`${api}/inline-edits`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ page: location.pathname, edits }),
+      });
+      const data = await resp.json();
+      if (!resp.ok) {
+        editStatus.textContent = data.error || `ERR ${resp.status}`;
+        return;
+      }
+      editStatus.textContent = `SAVED ${data.applied} -> REBUILDING`;
+      state.editTargets.forEach((item) => { item.orig = (item.el.innerText || "").trim(); });
+      setTimeout(() => setEditing(false), 800);
+    } catch {
+      editStatus.textContent = "SAVE FAILED";
+    }
+  });
 
   pill.addEventListener("click", () => {
     if (state.recording && state.recorder) {

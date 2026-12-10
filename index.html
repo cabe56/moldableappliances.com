@@ -131,8 +131,8 @@
   .section--dark .section-lead, .section--dark .section-kicker { color: var(--muted-dark); }
 
   /* Hero */
-  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.95fr; gap: 48px; align-items: center; }
-  .hero-wordmark { margin-top: 22px; font-size: 58px; line-height: 0.96; font-weight: 700; letter-spacing: -0.045em; text-transform: uppercase; color: var(--fg-primary); }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.95fr; gap: 48px; align-items: start; }
+  .hero-wordmark { margin-top: 0; font-size: 58px; line-height: 0.96; font-weight: 700; letter-spacing: -0.045em; text-transform: uppercase; color: var(--fg-primary); }
   .hero-wordmark span { color: var(--fg-primary); }
   .hero-sub { margin-top: 22px; font-size: 18px; line-height: 1.5; color: var(--fg-muted); max-width: 560px; }
   .hero-ctas { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 16px; }
@@ -318,32 +318,88 @@
 
       
         <h2 class="section-title">Your best AI automations die<br>in a local folder.</h2>
-        <p class="section-lead">You already build scrapers, monitors, and agent workflows that save hours every week—but turning them into something durable or paid is a nightmare.</p>
+        <p class="section-lead">You already create workflows for yourself that friends and the world would gladly use. Turning a personal workflow into something reliable, shareable, and paid is where momentum dies.</p>
         <div class="pillars-cols">
           
           <div class="pillar-card">
-            <span class="pillar-code">01 // BRITTLE SCRIPTS</span>
-            <h3 class="pillar-title">No loop for real evals</h3>
-            <p class="pillar-text">You tweak prompts in an IDE, hope nothing breaks next Tuesday, and have no low-friction way to grade runs or capture edge cases.</p>
+            <span class="pillar-code">01 // PERSONAL != RELIABLE</span>
+            <h3 class="pillar-title">Built for you, brittle for others</h3>
+            <p class="pillar-text">A workflow tuned on your own setup breaks on someone else's inputs—and you have no lightweight eval loop to grade runs or lock down edge cases.</p>
           </div>
           
           <div class="pillar-card">
-            <span class="pillar-code">02 // PACKAGING TAX</span>
-            <h3 class="pillar-title">Hosting & billing kill momentum</h3>
-            <p class="pillar-text">Sharing a working automation means wiring auth, Stripe webhooks, dashboards, and docs—so it stays on your laptop forever.</p>
+            <span class="pillar-code">02 // SHARING TAX</span>
+            <h3 class="pillar-title">Sharing means building a whole app</h3>
+            <p class="pillar-text">Handing a working workflow to a friend or the public means wiring auth, hosting, Stripe, and docs—so valuable tools stay in a local folder.</p>
           </div>
           
           <div class="pillar-card">
             <span class="pillar-code">03 // ZERO AGENT PAY</span>
-            <h3 class="pillar-title">Agents can't discover or pay you</h3>
-            <p class="pillar-text">Other builders' coding and chat agents would gladly pay $0.04/run for your niche tool, but there's no zero-signup rail to call it.</p>
+            <h3 class="pillar-title">No zero-signup rail for friends or agents</h3>
+            <p class="pillar-text">Friends and other builders' agents would gladly pay $0.04/run for your niche workflow, but there's no simple way to discover, call, and pay you.</p>
           </div>
           
         </div>
         
         <div class="callout-bar">
           <span class="callout-label">THE BRIDGE</span>
-          <span class="callout-text">Moldable Appliances turns your personal automation into an eval-backed tool—and optionally a pay-per-run MCP endpoint.</span>
+          <span class="callout-text">Moldable Appliances turns a workflow you built for yourself into an eval-backed tool you can share with friends—or publish as a pay-per-run MCP endpoint.</span>
+        </div>
+        
+
+      
+
+      </div>
+    </section>
+  
+    
+    
+    <section class="section grid-bg" id="web-05-sequence">
+      <div class="container">
+
+      
+        <h2 class="section-title">From personal script to agent-native revenue.</h2>
+        <div class="sequence-grid">
+          
+          <div class="tactile-card seq-card">
+            <div class="seq-top"><span class="seq-num seq-num--orange">01</span><span class="seq-phase">BUILD</span></div>
+            <h3 class="seq-title">Create</h3>
+            <span class="seq-sub">Single-Player</span>
+            <p class="seq-desc">Build a bespoke automation for your own personal or business workflow.</p>
+          </div>
+          
+          <div class="tactile-card seq-card">
+            <div class="seq-top"><span class="seq-num seq-num--yellow">02</span><span class="seq-phase">VERIFY</span></div>
+            <h3 class="seq-title">Train</h3>
+            <span class="seq-sub">Data & Evals</span>
+            <p class="seq-desc">Capture real edge cases and generate verifiable eval proof that it works.</p>
+          </div>
+          
+          <div class="tactile-card seq-card">
+            <div class="seq-top"><span class="seq-num seq-num--sage">03</span><span class="seq-phase">EXPOSE</span></div>
+            <h3 class="seq-title">Publish</h3>
+            <span class="seq-sub">Network Toggle</span>
+            <p class="seq-desc">Flip one switch to turn a private appliance into a discoverable endpoint.</p>
+          </div>
+          
+          <div class="tactile-card seq-card">
+            <div class="seq-top"><span class="seq-num seq-num--sage">04</span><span class="seq-phase">SETTLE</span></div>
+            <h3 class="seq-title">Monetize</h3>
+            <span class="seq-sub">MCP + Stripe MPP</span>
+            <p class="seq-desc">Set your margin; AI agents pay per run automatically via machine payments.</p>
+          </div>
+          
+          <div class="tactile-card seq-card">
+            <div class="seq-top"><span class="seq-num seq-num--sage">05</span><span class="seq-phase">COMPOUND</span></div>
+            <h3 class="seq-title">Consume & Remix</h3>
+            <span class="seq-sub">Humans + Agents</span>
+            <p class="seq-desc">Other humans and agents discover, call, and remix your appliance.</p>
+          </div>
+          
+        </div>
+        
+        <div class="flow-bar">
+          <span>LOCAL WORKFLOW</span><span>&rarr;</span><span>EVAL PROOF</span><span>&rarr;</span><span>MCP ENDPOINT</span><span>&rarr;</span><span style="color:var(--sage);">AUTOMATED PAY-PER-RUN MARGIN</span>
         </div>
         
 
@@ -460,62 +516,6 @@
   
     
     
-    <section class="section grid-bg" id="web-05-sequence">
-      <div class="container">
-
-      
-        <h2 class="section-title">From personal script to agent-native revenue.</h2>
-        <div class="sequence-grid">
-          
-          <div class="tactile-card seq-card">
-            <div class="seq-top"><span class="seq-num seq-num--orange">01</span><span class="seq-phase">BUILD</span></div>
-            <h3 class="seq-title">Create</h3>
-            <span class="seq-sub">Single-Player</span>
-            <p class="seq-desc">Build a bespoke automation for your own personal or business workflow.</p>
-          </div>
-          
-          <div class="tactile-card seq-card">
-            <div class="seq-top"><span class="seq-num seq-num--yellow">02</span><span class="seq-phase">VERIFY</span></div>
-            <h3 class="seq-title">Train</h3>
-            <span class="seq-sub">Data & Evals</span>
-            <p class="seq-desc">Capture real edge cases and generate verifiable eval proof that it works.</p>
-          </div>
-          
-          <div class="tactile-card seq-card">
-            <div class="seq-top"><span class="seq-num seq-num--sage">03</span><span class="seq-phase">EXPOSE</span></div>
-            <h3 class="seq-title">Publish</h3>
-            <span class="seq-sub">Network Toggle</span>
-            <p class="seq-desc">Flip one switch to turn a private appliance into a discoverable endpoint.</p>
-          </div>
-          
-          <div class="tactile-card seq-card">
-            <div class="seq-top"><span class="seq-num seq-num--sage">04</span><span class="seq-phase">SETTLE</span></div>
-            <h3 class="seq-title">Monetize</h3>
-            <span class="seq-sub">MCP + Stripe MPP</span>
-            <p class="seq-desc">Set your margin; AI agents pay per run automatically via machine payments.</p>
-          </div>
-          
-          <div class="tactile-card seq-card">
-            <div class="seq-top"><span class="seq-num seq-num--sage">05</span><span class="seq-phase">COMPOUND</span></div>
-            <h3 class="seq-title">Consume & Remix</h3>
-            <span class="seq-sub">Humans + Agents</span>
-            <p class="seq-desc">Other humans and agents discover, call, and remix your appliance.</p>
-          </div>
-          
-        </div>
-        
-        <div class="flow-bar">
-          <span>LOCAL WORKFLOW</span><span>&rarr;</span><span>EVAL PROOF</span><span>&rarr;</span><span>MCP ENDPOINT</span><span>&rarr;</span><span style="color:var(--sage);">AUTOMATED PAY-PER-RUN MARGIN</span>
-        </div>
-        
-
-      
-
-      </div>
-    </section>
-  
-    
-    
     <section class="section section--putty" id="web-06-market">
       <div class="container">
 
@@ -578,7 +578,7 @@
       <div class="container">
 
       
-        <h2 class="section-title">Transparent early-bird tiers. Zero vaporware risk.</h2>
+        <h2 class="section-title">One all-in cohort. Zero vaporware risk.</h2>
         
         <div class="formula-bar">
           <span class="formula-chip">LIMITED TO 25 BUILDERS</span><span>+</span><span class="formula-chip">100% NO-QUESTIONS REFUND</span><span>+</span><span class="formula-chip">OPEN FIRMWARE</span>
@@ -587,24 +587,15 @@
         </div>
         
         
-        <div class="metric-cards" style="grid-template-columns: repeat(2, 1fr);">
+        <div class="metric-cards" style="grid-template-columns: 1fr; max-width: 720px;">
           
           <div class="tactile-card metric-card">
             <div>
-              <span class="mono-tag mono-tag--yellow">TIER 01 // SOFTWARE + WORKSHOP</span>
-              <h3 class="metric-title">Cohort #1 Builder Pass — $1,350</h3>
-              <p class="metric-desc">Full desktop/mobile client access, 4 live build-along workshops, shared eval packs, and private maker community. Start building immediately.</p>
+              <span class="mono-tag mono-tag--orange">COHORT #1 // ALL-IN HARDWARE + LIVE BUILD</span>
+              <h3 class="metric-title">Cohort #1 + Rev 01 Hardware — $1,350</h3>
+              <p class="metric-desc">4-week live build-along curriculum including building the hardware: Rev 01 3-block modular desk kit (Core + Voice PTT + Control Dial) from our first Shenzhen run, full desktop/mobile client access, shared eval packs, and private maker community.</p>
             </div>
-            <div class="metric-foot"><span>25 SEATS TOTAL</span><span style="color:var(--charcoal);">STARTS IMMEDIATELY</span></div>
-          </div>
-          
-          <div class="tactile-card metric-card">
-            <div>
-              <span class="mono-tag mono-tag--orange">TIER 02 // HARDWARE + WORKSHOP</span>
-              <h3 class="metric-title">Batch #1 Hardware Kit + Cohort — $1,499</h3>
-              <p class="metric-desc">Everything in the Builder Pass plus a Rev 01 3-block modular desk kit (Core + Voice PTT + Control Dial) shipped from our first Shenzhen run.</p>
-            </div>
-            <div class="metric-foot"><span>100% REFUNDABLE</span><span style="color:var(--orange-text);">SHIPS BATCH #1</span></div>
+            <div class="metric-foot"><span>25 SEATS TOTAL · 100% REFUNDABLE</span><span style="color:var(--orange-text);">STARTS IMMEDIATELY</span></div>
           </div>
           
         </div>
@@ -630,8 +621,7 @@
                 <button type="submit" class="btn btn--orange">Reserve My Spot</button>
               </div>
               <div class="interest-tags">
-                <button type="button" class="interest-tag is-checked">COHORT #1 ($1,350)</button>
-                <button type="button" class="interest-tag is-checked">BATCH #1 KIT ($1,499)</button>
+                <button type="button" class="interest-tag is-checked">COHORT #1 + REV 01 HARDWARE ($1,350)</button>
                 <button type="button" class="interest-tag">HARDWARE ADVISOR</button>
               </div>
               <div class="waitlist-feedback" id="waitlist-feedback" aria-live="polite"></div>
