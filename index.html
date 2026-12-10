@@ -300,7 +300,7 @@
               <button type="button" class="wb-btn" data-mode="publish">03 NET: PUBLISH</button>
             </div>
             <div class="workbench-eink" aria-live="polite">
-              <span id="wb-log">&gt; VOICE-01: "Flag any registry filing with new directors."</span>
+              <span id="wb-log">&gt; VOICE-01: "Flag filings with new directors."</span>
               <span class="workbench-eink__status" id="wb-status">EVAL: 98%</span>
             </div>
           </div>
@@ -641,9 +641,9 @@
 <script>
   (function () {
     var wbData = {
-      voice: { log: '> VOICE-01: "Flag any registry filing with new directors."', status: 'EVAL: 98%' },
-      eval: { log: '> CTRL-01: Threshold tuned to 0.92 · 14 edge cases approved.', status: 'PASS: 14/14' },
-      publish: { log: '> NETWORK: Published via MCP · Agents paying $0.04/run (MPP).', status: 'LIVE: MCP' }
+      voice: { log: '> VOICE-01: "Flag filings with new directors."', status: 'EVAL: 98%' },
+      eval: { log: '> CTRL-01: Threshold 0.92 · 14 cases passed.', status: 'PASS: 14/14' },
+      publish: { log: '> NET: Live via MCP · $0.04/run (MPP).', status: 'LIVE: MCP' }
     };
     document.querySelectorAll('.wb-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
