@@ -11,55 +11,64 @@
   const style = document.createElement("style");
   style.textContent = `
     #ma-review-root { position: fixed; right: 20px; bottom: 20px; z-index: 9999; display: flex; flex-direction: column; align-items: flex-end; font-family: 'Inter', -apple-system, sans-serif; color: #1A1A18; }
-    .ma-rv-pill { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; background: #F5B700; color: #1A1A18; border: 2px solid #1A1A18; box-shadow: 4px 4px 0 #1A1A18; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; text-transform: uppercase; cursor: pointer; }
+    .ma-rv-pill { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; background: #F5B700; color: #1A1A18; border: 2px solid #1A1A18; box-shadow: 4px 4px 0 #1A1A18; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; text-transform: uppercase; cursor: pointer; transition: border-radius 0.15s ease, background 0.15s ease; }
     .ma-rv-pill:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 #1A1A18; }
+    .ma-rv-pill.is-recording { border-radius: 999px; background: #FF4F00; color: #1A1A18; padding: 10px 18px; }
+    .ma-rv-pill.is-recording .ma-rv-dot { background: #FFFFFF; border-radius: 50%; animation: ma-rv-pulse 1s infinite; }
+    @keyframes ma-rv-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: 0.6; } }
     .ma-rv-dot { width: 8px; height: 8px; background: #FF4F00; border: 1px solid #1A1A18; display: inline-block; }
-    .ma-rv-chat { width: 360px; max-width: calc(100vw - 32px); height: 460px; max-height: calc(100vh - 96px); display: none; flex-direction: column; background: #F4F2EC; border: 2px solid #1A1A18; box-shadow: 6px 6px 0 #1A1A18; margin-bottom: 12px; }
-    .ma-rv-banner { display: none; padding: 8px 12px; margin-bottom: 10px; background: #1A1A18; color: #F4F2EC; border: 2px solid #FF4F00; box-shadow: 4px 4px 0 #FF4F00; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; }
-    .ma-rv-banner.is-visible { display: block; }
-    [data-theme="dark"] .ma-rv-pill { border-color: #F4F2EC; box-shadow: 4px 4px 0 #FF4F00; }
-    [data-theme="dark"] .ma-rv-chat { border-color: #F4F2EC; box-shadow: 6px 6px 0 #FF4F00; }
+    .ma-rv-chat { width: 370px; max-width: calc(100vw - 32px); height: 500px; max-height: calc(100vh - 96px); display: none; flex-direction: column; background: #F4F2EC; border: 2px solid #1A1A18; box-shadow: 6px 6px 0 #1A1A18; margin-bottom: 12px; }
     .ma-rv-chat.is-open { display: flex; }
     .ma-rv-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: #1A1A18; color: #F4F2EC; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+    .ma-rv-mic-hero { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px 14px; background: #EAE7DF; border-bottom: 2px solid #1A1A18; text-align: center; }
+    .ma-rv-mic-big { width: 64px; height: 64px; border-radius: 50%; border: 2px solid #1A1A18; background: #FF4F00; color: #1A1A18; box-shadow: 4px 4px 0 #1A1A18; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.1s ease, box-shadow 0.1s ease; }
+    .ma-rv-mic-big:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 #1A1A18; background: #F5B700; }
+    .ma-rv-mic-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; text-transform: uppercase; color: #1A1A18; }
+    .ma-rv-mic-sub { font-size: 11px; color: #5B5A55; }
     .ma-rv-messages { flex: 1; padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; font-size: 13px; }
     .ma-rv-msg { padding: 9px 11px; background: #FFFFFF; border: 2px solid #1A1A18; box-shadow: 2px 2px 0 #1A1A18; }
     .ma-rv-msg-head { display: flex; justify-content: space-between; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5B5A55; margin-bottom: 4px; }
     .ma-rv-author { color: #B83700; font-weight: 700; }
     .ma-rv-pin-badge { display: inline-block; margin-top: 6px; padding: 2px 6px; background: #EAE7DF; border: 1px solid #1A1A18; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #1A1A18; cursor: pointer; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .ma-rv-pin-badge:hover { background: #F5B700; }
+    .ma-rv-msg-imgs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .ma-rv-msg-imgs img { max-width: 100%; max-height: 140px; border: 1.5px solid #1A1A18; object-fit: contain; background: #F4F2EC; }
     .ma-rv-composer { border-top: 2px solid #1A1A18; background: #EAE7DF; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
-    .ma-rv-attached { display: none; align-items: center; justify-content: space-between; gap: 6px; padding: 4px 8px; background: #FFFFFF; border: 1.5px solid #1A1A18; font-family: 'JetBrains Mono', monospace; font-size: 10px; }
-    .ma-rv-attached.is-visible { display: flex; }
+    .ma-rv-previews { display: none; flex-wrap: wrap; gap: 6px; }
+    .ma-rv-previews.is-visible { display: flex; }
+    .ma-rv-thumb { position: relative; width: 52px; height: 52px; border: 2px solid #1A1A18; background: #FFFFFF; }
+    .ma-rv-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .ma-rv-thumb button { position: absolute; top: -6px; right: -6px; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #1A1A18; background: #FF4F00; color: #1A1A18; font-size: 10px; font-weight: 700; cursor: pointer; line-height: 1; }
     .ma-rv-row { display: flex; gap: 6px; align-items: flex-end; }
     .ma-rv-input { flex: 1; min-height: 38px; max-height: 96px; padding: 8px; border: 2px solid #1A1A18; font-family: inherit; font-size: 13px; resize: none; background: #FFFFFF; color: #1A1A18; }
-    .ma-rv-btn { padding: 8px 10px; border: 2px solid #1A1A18; background: #FF4F00; color: #1A1A18; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
-    .ma-rv-btn--pin { background: #FFFFFF; }
-    .ma-rv-btn--pin.is-active { background: #F5B700; }
+    .ma-rv-btn { padding: 8px 12px; border: 2px solid #1A1A18; background: #FF4F00; color: #1A1A18; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
     .ma-rv-err { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #B83700; display: none; }
     .ma-rv-highlight { outline: 3px solid #FF4F00 !important; outline-offset: 2px !important; }
-    body.ma-rv-picking, body.ma-rv-picking * { cursor: crosshair !important; }
   `;
   document.head.appendChild(style);
 
   const root = document.createElement("div");
   root.id = "ma-review-root";
+  root.style.display = "none";
   root.innerHTML = `
-    <div class="ma-rv-banner" id="ma-rv-banner">PIN MODE: Click any element · Esc to cancel</div>
     <div class="ma-rv-chat" id="ma-rv-chat">
       <div class="ma-rv-head">
-        <span id="ma-rv-whoami">REVIEW CHAT</span>
-        <button type="button" id="ma-rv-close" aria-label="Close review chat" style="background:none;border:0;color:#F4F2EC;cursor:pointer;font-family:inherit;font-weight:700;">✕</button>
+        <span id="ma-rv-whoami">FEEDBACK</span>
+        <button type="button" id="ma-rv-close" aria-label="Close feedback chat" style="background:none;border:0;color:#F4F2EC;cursor:pointer;font-family:inherit;font-size:18px;font-weight:700;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;margin:-6px -8px -6px 0;">✕</button>
+      </div>
+      <div class="ma-rv-mic-hero">
+        <button type="button" class="ma-rv-mic-big" id="ma-rv-mic" title="Click to talk" aria-label="Click to talk">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+        </button>
+        <div class="ma-rv-mic-label">Click to talk — no need to type</div>
+        <div class="ma-rv-mic-sub">Hover or click elements while talking to highlight them</div>
       </div>
       <div class="ma-rv-messages" id="ma-rv-list"></div>
       <div class="ma-rv-composer">
-        <div class="ma-rv-attached" id="ma-rv-attached">
-          <span id="ma-rv-target" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
-          <button type="button" id="ma-rv-clear-pin" aria-label="Remove pinned element" style="background:none;border:0;cursor:pointer;font-weight:700;">✕</button>
-        </div>
+        <div class="ma-rv-previews" id="ma-rv-previews"></div>
         <div class="ma-rv-err" id="ma-rv-err"></div>
         <div class="ma-rv-row">
-          <button type="button" class="ma-rv-btn ma-rv-btn--pin" id="ma-rv-pick" title="Click to capture a DOM element">Pin</button>
-          <textarea class="ma-rv-input" id="ma-rv-input" rows="1" placeholder="Type feedback (Enter to send)..."></textarea>
+          <textarea class="ma-rv-input" id="ma-rv-input" rows="1" placeholder="Or type / paste an image (Ctrl/Cmd+V)..."></textarea>
           <button type="button" class="ma-rv-btn" id="ma-rv-submit">Send</button>
         </div>
       </div>
@@ -75,15 +84,23 @@
   const pill = document.getElementById("ma-rv-pill");
   const pillLabel = document.getElementById("ma-rv-pill-label");
   const whoami = document.getElementById("ma-rv-whoami");
-  const attachedEl = document.getElementById("ma-rv-attached");
-  const targetEl = document.getElementById("ma-rv-target");
+  const previewsEl = document.getElementById("ma-rv-previews");
   const inputEl = document.getElementById("ma-rv-input");
   const errEl = document.getElementById("ma-rv-err");
   const listEl = document.getElementById("ma-rv-list");
-  const pickBtn = document.getElementById("ma-rv-pick");
-  const bannerEl = document.getElementById("ma-rv-banner");
+  const micBtn = document.getElementById("ma-rv-mic");
 
-  let state = { viewer: null, comments: [], picked: null, picking: false, hovered: null };
+  let state = {
+    viewer: null,
+    comments: [],
+    pastedImages: [],
+    hovered: null,
+    recording: false,
+    recorder: null,
+    recTimer: null,
+    recStart: 0,
+    recHighlights: [],
+  };
 
   function cssPath(el) {
     if (!el || el === document.body) return "body";
@@ -109,28 +126,61 @@
     return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 
+  function renderPreviews() {
+    if (!state.pastedImages.length) {
+      previewsEl.innerHTML = "";
+      previewsEl.classList.remove("is-visible");
+      return;
+    }
+    previewsEl.classList.add("is-visible");
+    previewsEl.innerHTML = state.pastedImages.map((src, idx) => `
+      <div class="ma-rv-thumb">
+        <img src="${esc(src)}" alt="Pasted screenshot">
+        <button type="button" data-idx="${idx}" aria-label="Remove image">✕</button>
+      </div>
+    `).join("");
+    previewsEl.querySelectorAll("button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.pastedImages.splice(Number(btn.getAttribute("data-idx")), 1);
+        renderPreviews();
+      });
+    });
+  }
+
   function render() {
     const v = state.viewer || { author: "Reviewer", is_anon: false, remaining: null };
     const quota = v.is_anon && v.remaining !== null ? ` · ${v.remaining} left` : "";
     whoami.textContent = `FEEDBACK${quota}`;
-    pillLabel.textContent = `FEEDBACK (${state.comments.length})`;
+    pillLabel.textContent = "FEEDBACK";
 
     if (!state.comments.length) {
-      listEl.innerHTML = '<div style="font-size:12px;color:#5B5A55;">No messages yet. Type below or click <strong>Pin</strong> to capture any element on the page.</div>';
+      listEl.innerHTML = '<div style="font-size:12px;color:#5B5A55;">No messages yet. Click the mic above to talk, or type / paste an image below.</div>';
     } else {
       listEl.innerHTML = state.comments.map((c) => {
-        const hasPin = c.selector && c.selector !== "body";
-        const pinHtml = hasPin
-          ? `<button type="button" class="ma-rv-pin-badge" data-sel="${esc(c.selector)}">⌖ ${esc(c.section_id || "page")} · ${esc(c.selector)}</button>`
+        const badges = [];
+        const seen = new Set();
+        const seq = Array.isArray(c.highlights) && c.highlights.length ? c.highlights : (c.selector && c.selector !== "body" ? [{ t_ms: 0, section_id: c.section_id, selector: c.selector }] : []);
+        for (const h of seq) {
+          if (!h.selector || h.selector === "body" || seen.has(h.selector)) continue;
+          seen.add(h.selector);
+          const sec = Math.floor((h.t_ms || 0) / 1000);
+          const tsTag = h.t_ms ? ` @ ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}` : "";
+          badges.push(`<button type="button" class="ma-rv-pin-badge" data-sel="${esc(h.selector)}">⌖ ${esc(h.section_id || "page")} · ${esc(h.selector)}${tsTag}</button>`);
+          if (badges.length >= 4) break;
+        }
+        const imgs = Array.isArray(c.images) && c.images.length
+          ? `<div class="ma-rv-msg-imgs">${c.images.map((u) => `<img src="${esc(u.startsWith("http") ? u : api + u)}" alt="Attached feedback image">`).join("")}</div>`
           : "";
+        const ackTag = c.addressed ? ' <span style="color:#236355;font-weight:700;">✓ ADDRESSED</span>' : "";
         return `
           <div class="ma-rv-msg">
             <div class="ma-rv-msg-head">
-              <span class="ma-rv-author">${esc(c.author)}</span>
+              <span class="ma-rv-author">${esc(c.author)}${ackTag}</span>
               <span>${esc((c.ts || "").slice(11, 16))}</span>
             </div>
-            <div style="white-space:pre-wrap;">${esc(c.comment)}</div>
-            ${pinHtml}
+            ${c.comment ? `<div style="white-space:pre-wrap;">${esc(c.comment)}</div>` : ""}
+            ${imgs}
+            ${badges.length ? `<div style="display:flex;flex-wrap:wrap;gap:4px;">${badges.join("")}</div>` : ""}
           </div>
         `;
       }).join("");
@@ -150,83 +200,174 @@
     });
   }
 
-  function setPicked(picked) {
-    state.picked = picked;
-    if (picked) {
-      targetEl.textContent = `⌖ ${picked.section_id} · ${picked.selector}`;
-      attachedEl.classList.add("is-visible");
-    } else {
-      targetEl.textContent = "";
-      attachedEl.classList.remove("is-visible");
-    }
+  function recordHighlight(el, eventType) {
+    const sel = cssPath(el);
+    const last = state.recHighlights[state.recHighlights.length - 1];
+    if (eventType === "hover" && last && last.selector === sel && last.event === "hover") return;
+    state.recHighlights.push({
+      t_ms: Math.max(0, Date.now() - state.recStart),
+      event: eventType,
+      section_id: sectionOf(el),
+      selector: sel,
+      text_snippet: (el.innerText || el.alt || "").trim().slice(0, 120),
+    });
   }
 
-  function stopPicking() {
-    state.picking = false;
-    pickBtn.classList.remove("is-active");
-    bannerEl.classList.remove("is-visible");
-    document.body.classList.remove("ma-rv-picking");
+  document.addEventListener("mouseover", (e) => {
+    if (!state.recording || root.contains(e.target)) return;
+    if (state.hovered) state.hovered.classList.remove("ma-rv-highlight");
+    state.hovered = e.target;
+    state.hovered.classList.add("ma-rv-highlight");
+    recordHighlight(e.target, "hover");
+  }, true);
+
+  document.addEventListener("click", (e) => {
+    if (!state.recording || root.contains(e.target)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    recordHighlight(e.target, "click");
+  }, true);
+
+  pill.addEventListener("click", () => {
+    if (state.recording && state.recorder) {
+      stopRecordingAndSend();
+      return;
+    }
+    chat.classList.toggle("is-open");
+    if (chat.classList.contains("is-open")) inputEl.focus();
+  });
+
+  document.getElementById("ma-rv-close").addEventListener("click", () => {
+    chat.classList.remove("is-open");
+  });
+
+  chat.addEventListener("paste", (e) => {
+    const items = (e.clipboardData && e.clipboardData.items) || [];
+    for (const item of items) {
+      if (item.type && item.type.startsWith("image/")) {
+        e.preventDefault();
+        const file = item.getAsFile();
+        if (!file || state.pastedImages.length >= 4) continue;
+        const reader = new FileReader();
+        reader.onload = () => {
+          state.pastedImages.push(String(reader.result));
+          renderPreviews();
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+  });
+
+  function blobToBase64(blob) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const res = String(reader.result || "");
+        const idx = res.indexOf(",");
+        resolve(idx >= 0 ? res.slice(idx + 1) : res);
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  function stopRecordingAndSend() {
+    if (!state.recorder || state.recorder.state === "inactive") return;
+    state.recording = false;
     if (state.hovered) {
       state.hovered.classList.remove("ma-rv-highlight");
       state.hovered = null;
     }
+    clearInterval(state.recTimer);
+    pillLabel.textContent = "TRANSCRIBING...";
+    state.recorder.stop();
   }
 
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && state.picking) {
-      stopPicking();
-      chat.classList.add("is-open");
-      inputEl.focus();
+  micBtn.addEventListener("click", async () => {
+    if (state.recording) {
+      stopRecordingAndSend();
+      return;
+    }
+    errEl.style.display = "none";
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      errEl.textContent = "Microphone not supported in this browser.";
+      errEl.style.display = "block";
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const chunks = [];
+      const rec = new MediaRecorder(stream);
+      state.recorder = rec;
+      state.recording = true;
+      state.recStart = Date.now();
+      state.recHighlights = [];
+      chat.classList.remove("is-open");
+      pill.classList.add("is-recording");
+      pillLabel.textContent = "RECORDING... 0:00 · SEND";
+      state.recTimer = setInterval(() => {
+        const sec = Math.floor((Date.now() - state.recStart) / 1000);
+        const m = Math.floor(sec / 60);
+        const s = String(sec % 60).padStart(2, "0");
+        pillLabel.textContent = `RECORDING... ${m}:${s} · SEND`;
+      }, 500);
+
+      rec.ondataavailable = (ev) => {
+        if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+      };
+      rec.onstop = async () => {
+        stream.getTracks().forEach((t) => t.stop());
+        pill.classList.remove("is-recording");
+        try {
+          const blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" });
+          const audio_b64 = await blobToBase64(blob);
+          const body = {
+            section_id: "page",
+            selector: "body",
+            text_snippet: "",
+            audio_b64,
+            mime_type: blob.type || "audio/webm",
+            highlights: state.recHighlights,
+            theme: "light",
+            viewport: `${window.innerWidth}x${window.innerHeight}`,
+          };
+          const resp = await fetch(`${api}/voice`, { method: "POST", headers, body: JSON.stringify(body) });
+          const data = await resp.json();
+          if (!resp.ok) {
+            errEl.textContent = data.error || `Error ${resp.status}`;
+            errEl.style.display = "block";
+            chat.classList.add("is-open");
+            render();
+            return;
+          }
+          state.comments.push(data.comment);
+          render();
+          chat.classList.add("is-open");
+        } catch (err) {
+          errEl.textContent = "Voice upload failed.";
+          errEl.style.display = "block";
+          render();
+          chat.classList.add("is-open");
+        }
+      };
+      rec.start();
+    } catch (err) {
+      errEl.textContent = "Microphone permission denied.";
+      errEl.style.display = "block";
     }
   });
 
-  document.addEventListener("mouseover", (e) => {
-    if (!state.picking || root.contains(e.target)) return;
-    if (state.hovered) state.hovered.classList.remove("ma-rv-highlight");
-    state.hovered = e.target;
-    state.hovered.classList.add("ma-rv-highlight");
-  }, true);
-
-  document.addEventListener("click", (e) => {
-    if (!state.picking || root.contains(e.target)) return;
-    e.preventDefault();
-    e.stopPropagation();
-    const el = e.target;
-    stopPicking();
-    setPicked({
-      section_id: sectionOf(el),
-      selector: cssPath(el),
-      text_snippet: (el.innerText || el.alt || "").trim().slice(0, 120),
-    });
-    chat.classList.add("is-open");
-    inputEl.focus();
-  }, true);
-
-  pill.addEventListener("click", () => {
-    chat.classList.toggle("is-open");
-    if (chat.classList.contains("is-open")) inputEl.focus();
-  });
-  document.getElementById("ma-rv-close").addEventListener("click", () => {
-    stopPicking();
-    chat.classList.remove("is-open");
-  });
-  pickBtn.addEventListener("click", () => {
-    state.picking = true;
-    pickBtn.classList.add("is-active");
-    bannerEl.classList.add("is-visible");
-    document.body.classList.add("ma-rv-picking");
-    chat.classList.remove("is-open");
-  });
-  document.getElementById("ma-rv-clear-pin").addEventListener("click", () => setPicked(null));
-
   async function submitComment() {
     const comment = inputEl.value.trim();
-    if (!comment) return;
+    if (!comment && !state.pastedImages.length) return;
     errEl.style.display = "none";
     const body = {
-      ...(state.picked || { section_id: "page", selector: "body", text_snippet: "" }),
+      section_id: "page",
+      selector: "body",
+      text_snippet: "",
       comment,
-      theme: document.documentElement.getAttribute("data-theme") || "light",
+      images: state.pastedImages,
+      theme: "light",
       viewport: `${window.innerWidth}x${window.innerHeight}`,
     };
     try {
@@ -238,11 +379,9 @@
         return;
       }
       state.comments.push(data.comment);
-      if (state.viewer && state.viewer.is_anon && data.remaining !== undefined) {
-        state.viewer.remaining = data.remaining;
-      }
       inputEl.value = "";
-      setPicked(null);
+      state.pastedImages = [];
+      renderPreviews();
       render();
     } catch (err) {
       errEl.textContent = "Review server unreachable.";
@@ -263,10 +402,10 @@
     .then((data) => {
       state.viewer = data.viewer;
       state.comments = data.comments || [];
+      root.style.display = "flex";
       render();
     })
     .catch(() => {
-      sessionStorage.removeItem("ma_review_token");
       root.remove();
     });
 })();

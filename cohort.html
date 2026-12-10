@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cohort #1 — Moldable Appliances | 4-Week Live Build-Along</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231A1A18'/%3E%3Ctext x='5' y='24' font-family='monospace' font-weight='700' font-size='22' fill='%23FF4F00'%3EM%3C/text%3E%3C/svg%3E">
+<meta name="description" content="4-week hands-on cohort for indie AI builders: ship an eval-backed AI appliance from voice walkthrough to live MCP + Stripe MPP endpoint.">
+<link rel="canonical" href="https://moldableappliances.com/cohort.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<style>
+  :root {
+    --chalk: #F4F2EC;
+    --putty: #EAE7DF;
+    --charcoal: #1A1A18;
+    --orange: #FF4F00;
+    --orange-text: #B83700;
+    --yellow: #F5B700;
+    --sage: #236355;
+    --white: #FFFFFF;
+    --muted: #5B5A55;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; background: var(--chalk); color: var(--charcoal); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  body { background: var(--chalk); color: var(--charcoal); line-height: 1.5; }
+  a { color: inherit; text-decoration: none; }
+  .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(26, 26, 24, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(26, 26, 24, 0.05) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+  .site-header { position: sticky; top: 0; z-index: 100; background: var(--chalk); border-bottom: 2px solid var(--charcoal); }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 68px; }
+  .brand-wordmark { font-weight: 700; font-size: 16px; letter-spacing: -0.02em; text-transform: uppercase; }
+  .brand-wordmark span { color: var(--orange-text); }
+  .header-nav { display: flex; gap: 22px; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .nav-link { padding: 4px 0; border-bottom: 2px solid transparent; }
+  .nav-link:hover { border-bottom-color: var(--orange); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border: 2px solid var(--charcoal); font-family: var(--font-mono); font-size: 12px; font-weight: 700; text-transform: uppercase; cursor: pointer; }
+  .btn--sm { padding: 8px 14px; font-size: 11px; }
+  .btn--orange { background: var(--orange); color: var(--charcoal); box-shadow: 4px 4px 0 var(--charcoal); }
+  .btn--yellow { background: var(--yellow); color: var(--charcoal); box-shadow: 4px 4px 0 var(--charcoal); }
+  .tactile-card { background: var(--white); border: 2px solid var(--charcoal); box-shadow: 5px 5px 0 var(--charcoal); }
+  .mono-tag { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border: 2px solid var(--charcoal); border-radius: 999px 4px 4px 999px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; text-transform: uppercase; background: var(--white); box-shadow: 3px 3px 0 var(--charcoal); }
+  .mono-tag--orange { background: var(--orange); }
+  .mono-tag--yellow { background: var(--yellow); }
+  .mono-tag--sage { background: var(--sage); color: var(--white); }
+  .section { padding: 72px 0; border-bottom: 2px solid var(--charcoal); }
+  .section--putty { background: var(--putty); }
+  .section--dark { background: var(--charcoal); color: var(--chalk); }
+  .section-kicker { font-family: var(--font-mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .section--dark .section-kicker { color: #A8A69E; }
+  .kicker-dot { width: 7px; height: 7px; background: var(--orange); display: inline-block; }
+  .hero-title { font-size: clamp(36px, 5vw, 60px); line-height: 1.02; font-weight: 700; letter-spacing: -0.03em; margin: 16px 0 18px; max-width: 18ch; }
+  .hero-sub { font-size: 18px; color: var(--muted); max-width: 60ch; margin-bottom: 26px; }
+  .facts-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 36px; }
+  .fact-card { padding: 18px; }
+  .fact-label { font-family: var(--font-mono); font-size: 10px; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
+  .fact-val { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+  .fact-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .section-title { font-size: clamp(28px, 3.6vw, 42px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.08; margin-bottom: 12px; }
+  .section-lead { font-size: 16px; color: var(--muted); max-width: 60ch; margin-bottom: 32px; }
+  .weeks-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .week-card { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .week-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .week-hours { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+  .week-title { font-size: 21px; font-weight: 700; }
+  .week-summary { font-size: 14px; color: var(--muted); }
+  .week-list { list-style: none; border-top: 1px dashed rgba(26, 26, 24, 0.25); padding-top: 12px; display: flex; flex-direction: column; gap: 6px; font-family: var(--font-mono); font-size: 12px; }
+  .week-list li::before { content: "→ "; color: var(--orange-text); font-weight: 700; }
+  .get-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .get-card { background: #232320; border: 2px solid var(--chalk); box-shadow: 4px 4px 0 var(--orange); padding: 22px; }
+  .get-code { font-family: var(--font-mono); font-size: 11px; color: var(--orange); font-weight: 700; margin-bottom: 8px; }
+  .get-title { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: var(--chalk); }
+  .get-desc { font-size: 14px; color: #C8C5BC; }
+  .waitlist-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+  .waitlist-input { flex: 1; min-width: 240px; padding: 12px 14px; border: 2px solid var(--charcoal); font-family: var(--font-mono); font-size: 13px; background: var(--white); }
+  @media (max-width: 900px) {
+    .facts-grid, .weeks-grid, .get-grid { grid-template-columns: 1fr; }
+    .header-nav { display: none; }
+  }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand-wordmark"><span>M</span>OLDABLE APPLIANCES</a>
+      <nav class="header-nav" aria-label="Cohort Navigation">
+        <a href="./" class="nav-link">&larr; Home</a>
+        <a href="#curriculum" class="nav-link">Curriculum</a>
+        <a href="#included" class="nav-link">What You Get</a>
+        <a href="#reserve" class="nav-link">Reserve Seat</a>
+      </nav>
+      <a href="#reserve" class="btn btn--orange btn--sm">Reserve Seat ($1,200)</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section grid-bg">
+      <div class="container">
+        <h1 class="hero-title">Ship a real, eval-backed AI appliance in 4 weeks.</h1>
+        <p class="hero-sub">Modeled on hands-on engineering cohorts: no fluff, no toy prompts. Bring one real workflow you care about, build the eval loop with peers, and optionally snap it onto Rev 01 hardware.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:14px;">
+          <a href="#reserve" class="btn btn--orange">Reserve Seat ($1,200)</a>
+          <a href="#reserve" class="btn btn--yellow">Hardware Kit + Cohort ($1,499)</a>
+        </div>
+        <div class="facts-grid">
+          
+          <div class="tactile-card fact-card">
+            <div class="fact-label">DURATION</div>
+            <div class="fact-val">4 Weeks</div>
+            <div class="fact-sub">Live + Async</div>
+          </div>
+          
+          <div class="tactile-card fact-card">
+            <div class="fact-label">COMMITMENT</div>
+            <div class="fact-val">3–4 hrs/wk</div>
+            <div class="fact-sub">Workshop + Office Hours</div>
+          </div>
+          
+          <div class="tactile-card fact-card">
+            <div class="fact-label">COHORT CAP</div>
+            <div class="fact-val">25 Builders</div>
+            <div class="fact-sub">Hands-on code & eval reviews</div>
+          </div>
+          
+          <div class="tactile-card fact-card">
+            <div class="fact-label">GUARANTEE</div>
+            <div class="fact-val">100% Refund</div>
+            <div class="fact-sub">No-questions-asked through Week 2</div>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--putty" id="curriculum">
+      <div class="container">
+        <h2 class="section-title">From messy local script to verified MCP endpoint.</h2>
+        <p class="section-lead">Each week pairs a 90-minute live build session with live office hours focused on your own appliance.</p>
+        <div class="weeks-grid">
+          
+          <article class="tactile-card week-card">
+            <div class="week-top">
+              <span class="mono-tag mono-tag--orange">WEEK 01</span>
+              <span class="week-hours">90m Live + 60m Office Hours</span>
+            </div>
+            <h3 class="week-title">Single-Player Appliance & Trace Capture</h3>
+            <p class="week-summary">Pick one real personal or B2B workflow, define strict data boundaries, and capture your first end-to-end execution traces.</p>
+            <ul class="week-list">
+              <li>Working local appliance running on real inputs</li><li>2-minute voice walkthrough converted into initial spec</li><li>Structured trace logging for every run</li>
+            </ul>
+          </article>
+          
+          <article class="tactile-card week-card">
+            <div class="week-top">
+              <span class="mono-tag mono-tag--yellow">WEEK 02</span>
+              <span class="week-hours">90m Live + 60m Office Hours</span>
+            </div>
+            <h3 class="week-title">Systematic Error Analysis & Golden Evals</h3>
+            <p class="week-summary">Read real failure traces like an engineer, cluster root causes, and turn subjective quality into a concrete pass/fail eval suite.</p>
+            <ul class="week-list">
+              <li>Categorized failure taxonomy from your first 30+ runs</li><li>Golden eval dataset covering real edge cases</li><li>Human-calibrated grading rubric</li>
+            </ul>
+          </article>
+          
+          <article class="tactile-card week-card">
+            <div class="week-top">
+              <span class="mono-tag mono-tag--sage">WEEK 03</span>
+              <span class="week-hours">90m Live + 60m Office Hours</span>
+            </div>
+            <h3 class="week-title">Automated Judges, Regressions & Trust Ramp</h3>
+            <p class="week-summary">Build and calibrate automated evaluators against your human labels so prompt/model changes never silently break production runs.</p>
+            <ul class="week-list">
+              <li>Calibrated LLM-as-judge + deterministic checks</li><li>One-command regression suite before every deploy</li><li>95%+ verified pass rate on target workflow</li>
+            </ul>
+          </article>
+          
+          <article class="tactile-card week-card">
+            <div class="week-top">
+              <span class="mono-tag mono-tag--orange">WEEK 04</span>
+              <span class="week-hours">90m Live + Demo Day</span>
+            </div>
+            <h3 class="week-title">Publish to MCP + Stripe MPP & Demo Day</h3>
+            <p class="week-summary">Flip the network toggle to expose an agent-callable MCP endpoint with per-run Stripe MPP settlement, and demo live to the cohort.</p>
+            <ul class="week-list">
+              <li>Live MCP endpoint callable by Claude/Codex/agents</li><li>Per-run pricing & settlement configured</li><li>5-minute live demo + optional Rev 01 hardware flash</li>
+            </ul>
+          </article>
+          
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark" id="included">
+      <div class="container">
+        <h2 class="section-title">Everything included in Cohort #1.</h2>
+        <div class="get-grid" style="margin-top:28px;">
+          
+          <div class="get-card">
+            <div class="get-code">01 // LIVE SESSIONS</div>
+            <h3 class="get-title">4 Live Workshops + Recordings</h3>
+            <p class="get-desc">Weekly 90-minute live build sessions with real-time Q&A, plus lifetime access to all recordings and future cohort updates.</p>
+          </div>
+          
+          <div class="get-card">
+            <div class="get-code">02 // OFFICE HOURS</div>
+            <h3 class="get-title">Weekly Live Office Hours</h3>
+            <p class="get-desc">Dedicated debugging time every week to review your traces, fix flaky evals, and unblock your specific appliance.</p>
+          </div>
+          
+          <div class="get-card">
+            <div class="get-code">03 // SOFTWARE + RECIPES</div>
+            <h3 class="get-title">Client Access & Eval Templates</h3>
+            <p class="get-desc">Day-1 access to the desktop/mobile client, open-source appliance templates, and MCP/MPP starter kits.</p>
+          </div>
+          
+          <div class="get-card">
+            <div class="get-code">04 // COMMUNITY</div>
+            <h3 class="get-title">Private 25-Builder Workshop</h3>
+            <p class="get-desc">Direct peer feedback from other indie AI builders shipping real tools—not a noisy 5,000-person Discord.</p>
+          </div>
+          
+          <div class="get-card">
+            <div class="get-code">05 // HARDWARE (OPTIONAL)</div>
+            <h3 class="get-title">Batch #1 Rev 01 Kit ($1,499 tier)</h3>
+            <p class="get-desc">Pre-order the 3-block modular desk kit (Core + Voice PTT + Control Dial) from our first Shenzhen run, 100% refundable.</p>
+          </div>
+          
+          <div class="get-card">
+            <div class="get-code">06 // GUARANTEE</div>
+            <h3 class="get-title">Zero-Risk Maker Guarantee</h3>
+            <p class="get-desc">If you attend Week 1–2 and feel it's not worth 10× the ticket, email for a full 100% refund—no questions asked.</p>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <section class="section grid-bg" id="reserve">
+      <div class="container">
+        <div class="tactile-card" style="padding:32px; max-width:720px;">
+          <span class="mono-tag mono-tag--yellow">COHORT #1 WAITLIST // 25 SEATS</span>
+          <h2 class="section-title" style="margin-top:16px;">Reserve your seat in Cohort #1.</h2>
+          <p style="font-size:15px; color:var(--muted);">Builder Pass ($1,200) or Batch #1 Hardware Kit + Cohort ($1,499). 100% refundable through Week 2.</p>
+          <form id="cohort-form">
+            <div class="waitlist-row">
+              <input type="email" class="waitlist-input" id="cohort-email" aria-label="Email address" placeholder="you@domain.com" required>
+              <button type="submit" class="btn btn--orange">Reserve My Spot</button>
+            </div>
+            <div id="cohort-feedback" style="margin-top:10px; font-family:var(--font-mono); font-size:12px; color:var(--sage); min-height:18px;" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var f = document.getElementById('cohort-form');
+      if (f) {
+        f.addEventListener('submit', function (e) {
+          e.preventDefault();
+          document.getElementById('cohort-feedback').textContent = 'RESERVED FOR ' + document.getElementById('cohort-email').value.trim().toUpperCase() + ' // COHORT #1 QUEUED.';
+          f.reset();
+        });
+      }
+      var q = new URLSearchParams(location.search);
+      var tok = q.get('review');
+      if (!tok) return;
+      var api = q.get('api') || (location.hostname === '127.0.0.1' || location.hostname === 'localhost' ? 'http://127.0.0.1:8796' : 'https://review.moldableappliances.com');
+      window.__MA_REVIEW = { token: tok, api: api };
+      var s = document.createElement('script');
+      s.src = 'assets/review-bubble.js';
+      s.defer = true;
+      document.head.appendChild(s);
+    })();
+  </script>
+</body>
+</html>

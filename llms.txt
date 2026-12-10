@@ -1,6 +1,6 @@
 # Moldable Appliances
 
-> Hardware you snap. Automations you mold. Modular tactile hardware, single-player AI automations, verifiable evals, and an MCP + Stripe MPP agent marketplace.
+> Composable automations. Hardware included. Modular tactile hardware, single-player AI automations, verifiable evals, and an MCP + Stripe MPP agent marketplace.
 
 Website: https://moldableappliances.com/
 
@@ -25,8 +25,8 @@ Moldable Appliances turns personal AI automations into durable, eval-backed tool
 
 ## Cohort #1 & Batch #1 Tiers
 
-- **Cohort #1 Builder Pass ($149):** Full desktop/mobile client access, 4 live build-along workshops, shared eval packs, and private maker community (limited to 25 builders).
-- **Batch #1 Hardware Kit + Cohort ($299):** Builder Pass plus a Rev 01 3-block modular desk kit (Core + Voice PTT + Control Dial) from the first Shenzhen run (100% refundable).
+- **Cohort #1 Builder Pass ($1,200):** Full desktop/mobile client access, 4 live build-along workshops, shared eval packs, and private maker community (limited to 25 builders).
+- **Batch #1 Hardware Kit + Cohort ($1,499):** Builder Pass plus a Rev 01 3-block modular desk kit (Core + Voice PTT + Control Dial) from the first Shenzhen run (100% refundable).
 
 ## Sections
 
@@ -36,4 +36,5 @@ Moldable Appliances turns personal AI automations into durable, eval-backed tool
 - [The 5-Step Sequence](https://moldableappliances.com/#web-05-sequence)
 - [The Remix Economy](https://moldableappliances.com/#web-06-market)
 - [Batch #1 Pricing & Guarantee](https://moldableappliances.com/#web-07-pricing)
+- [Cohort #1 Curriculum & Syllabus (4 Weeks)](https://moldableappliances.com/cohort.html)
 - [Join Cohort #1 Waitlist](https://moldableappliances.com/#web-08-footer)
