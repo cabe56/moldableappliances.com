@@ -113,7 +113,7 @@
     const v = state.viewer || { author: "Reviewer", is_anon: false, remaining: null };
     const quota = v.is_anon && v.remaining !== null ? ` · ${v.remaining} left` : "";
     whoami.textContent = `${v.author}${quota}`;
-    pillLabel.textContent = `FEEDBACK // ${v.author} (${state.comments.length})`;
+    pillLabel.textContent = `FEEDBACK (${state.comments.length})`;
 
     if (!state.comments.length) {
       listEl.innerHTML = '<div style="font-size:12px;color:#5B5A55;">No messages yet. Type below or click <strong>Pin</strong> to capture any element on the page.</div>';
