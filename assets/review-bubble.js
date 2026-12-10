@@ -326,7 +326,7 @@
       setLocked(null);
       chat.classList.remove("is-open");
       state.editTargets = [];
-      const nodes = document.querySelectorAll("main h1, main h2, main h3, main p, main li, main a.btn, main .pillar-code, main .fact-val, main .fact-sub, main .fact-label, main .hero-meta-note span, main .callout-bar span:last-child, main .metric-foot span, main .diagram-foot span, main .flow-bar span");
+      const nodes = document.querySelectorAll("main h1, main h2, main h3, main p, main li, main a.btn, main .pillar-code, main .fact-val, main .fact-sub, main .fact-label, main .hero-meta-note span, main .callout-bar span:last-child, main .metric-foot span, main .diagram-foot span, main .flow-bar span, main .seq-sub, main .market-remix, main .market-price, main .hw-meta");
       nodes.forEach((el) => {
         const orig = (el.innerText || "").trim();
         if (!orig) return;

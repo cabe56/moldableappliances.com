@@ -132,7 +132,7 @@
 
   /* Hero */
   .hero-grid { display: grid; grid-template-columns: 1.1fr 0.95fr; gap: 48px; align-items: start; }
-  .hero-wordmark { margin-top: 0; font-size: 58px; line-height: 0.96; font-weight: 700; letter-spacing: -0.045em; text-transform: uppercase; color: var(--fg-primary); }
+  .hero-wordmark { margin-top: 0; font-size: clamp(34px, 3.8vw, 48px); line-height: 1.06; font-weight: 700; letter-spacing: -0.03em; color: var(--fg-primary); }
   .hero-wordmark span { color: var(--fg-primary); }
   .hero-sub { margin-top: 22px; font-size: 18px; line-height: 1.5; color: var(--fg-muted); max-width: 560px; }
   .hero-ctas { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 16px; }
@@ -283,13 +283,13 @@
       
         <div class="hero-grid">
           <div>
-            <h1 class="hero-wordmark"><span>C</span>OMPOSABLE AUTOMATIONS.<br>HARDWARE INCLUDED.</h1>
-            <p class="hero-sub">Build, evaluate, and compose real AI appliances in a 4-week live cohort—backed by verifiable evals, MCP + Stripe MPP endpoints, and an optional Rev 01 modular hardware kit.</p>
+            <h1 class="hero-wordmark">Your best AI automations die in a local folder.</h1>
+            <p class="hero-sub">You already create workflows that friends and everyone else could use. Turning a personal workflow into something reliable, shareable, and paid is where momentum dies.</p>
             <div class="hero-ctas">
-              <a href="#web-07-pricing" class="btn btn--orange">Reserve Cohort #1 ($1,350)</a>
+              <a href="#web-07-pricing" class="btn btn--orange">BUILD TOGETHER ($1,350)</a>
               
             </div>
-            <div class="hero-meta-note"><span class="kicker-dot"></span><span>SOFTWARE WORKS DAY 1 · HARDWARE IN ACTIVE REV 01 PROTOTYPING</span></div>
+            
           </div>
           <div class="tactile-card workbench-frame">
             <div class="workbench-head"><span>FIG 01 // 3-BLOCK CONCEPT CLUSTER</span><span>REV 01 // INTERACTIVE</span></div>
@@ -305,47 +305,6 @@
             </div>
           </div>
         </div>
-
-      
-
-      </div>
-    </section>
-  
-    
-    
-    <section class="section section--dark" id="web-02-pain">
-      <div class="container">
-
-      
-        <h2 class="section-title">Your best AI automations die<br>in a local folder.</h2>
-        <p class="section-lead">You already create workflows for yourself that friends and the world would gladly use. Turning a personal workflow into something reliable, shareable, and paid is where momentum dies.</p>
-        <div class="pillars-cols">
-          
-          <div class="pillar-card">
-            <span class="pillar-code">01 // PERSONAL != RELIABLE</span>
-            <h3 class="pillar-title">Built for you, brittle for others</h3>
-            <p class="pillar-text">A workflow tuned on your own setup breaks on someone else's inputs—and you have no lightweight eval loop to grade runs or lock down edge cases.</p>
-          </div>
-          
-          <div class="pillar-card">
-            <span class="pillar-code">02 // SHARING TAX</span>
-            <h3 class="pillar-title">Sharing means building a whole app</h3>
-            <p class="pillar-text">Handing a working workflow to a friend or the public means wiring auth, hosting, Stripe, and docs—so valuable tools stay in a local folder.</p>
-          </div>
-          
-          <div class="pillar-card">
-            <span class="pillar-code">03 // ZERO AGENT PAY</span>
-            <h3 class="pillar-title">No zero-signup rail for friends or agents</h3>
-            <p class="pillar-text">Friends and other builders' agents would gladly pay $0.04/run for your niche workflow, but there's no simple way to discover, call, and pay you.</p>
-          </div>
-          
-        </div>
-        
-        <div class="callout-bar">
-          <span class="callout-label">THE BRIDGE</span>
-          <span class="callout-text">Moldable Appliances turns a workflow you built for yourself into an eval-backed tool you can share with friends—or publish as a pay-per-run MCP endpoint.</span>
-        </div>
-        
 
       
 
@@ -400,6 +359,47 @@
         
         <div class="flow-bar">
           <span>LOCAL WORKFLOW</span><span>&rarr;</span><span>EVAL PROOF</span><span>&rarr;</span><span>MCP ENDPOINT</span><span>&rarr;</span><span style="color:var(--sage);">AUTOMATED PAY-PER-RUN MARGIN</span>
+        </div>
+        
+
+      
+
+      </div>
+    </section>
+  
+    
+    
+    <section class="section section--dark" id="web-02-pain">
+      <div class="container">
+
+      
+        <h2 class="section-title">Why momentum dies between laptop and live.</h2>
+        <p class="section-lead">Three gaps keep working personal workflows trapped in a local folder instead of serving friends and paying agents.</p>
+        <div class="pillars-cols">
+          
+          <div class="pillar-card">
+            <span class="pillar-code">01 // PERSONAL != RELIABLE</span>
+            <h3 class="pillar-title">Built for you, brittle for others</h3>
+            <p class="pillar-text">A workflow tuned on your own setup breaks on someone else's inputs—and you have no lightweight eval loop to grade runs or lock down edge cases.</p>
+          </div>
+          
+          <div class="pillar-card">
+            <span class="pillar-code">02 // SHARING TAX</span>
+            <h3 class="pillar-title">Sharing means building a whole app</h3>
+            <p class="pillar-text">Handing a working workflow to a friend or the public means wiring auth, hosting, Stripe, and docs—so valuable tools stay in a local folder.</p>
+          </div>
+          
+          <div class="pillar-card">
+            <span class="pillar-code">03 // ZERO AGENT PAY</span>
+            <h3 class="pillar-title">No pay rail for friends or agents</h3>
+            <p class="pillar-text">Friends and other builders' agents would gladly pay $0.04/run for your niche workflow, but there's no simple way to discover, call, and pay you.</p>
+          </div>
+          
+        </div>
+        
+        <div class="callout-bar">
+          <span class="callout-label">THE BRIDGE</span>
+          <span class="callout-text">Moldable Appliances turns a workflow you built for yourself into an eval-backed tool you can share with friends—or publish as a pay-per-run MCP endpoint.</span>
         </div>
         
 
@@ -521,7 +521,7 @@
 
       
         <h2 class="section-title">Remix existing tools. Earn per agent run.</h2>
-        <p class="section-lead">Combine Apify-style scrapers and clean registry datasets with your own evals. Click an appliance to inspect its live MCP + Stripe MPP settlement log.</p>
+        <p class="section-lead">Combine tools like scrapers and datasets with your own processes and evals. Click an appliance to inspect its live MCP + Stripe MPP settlement log.</p>
         <div class="market-split">
           <div class="market-list">
             
@@ -587,7 +587,7 @@
         </div>
         
         
-        <div class="metric-cards" style="grid-template-columns: 1fr; max-width: 720px;">
+        <div class="metric-cards" style="grid-template-columns: 1fr;">
           
           <div class="tactile-card metric-card">
             <div>
@@ -613,12 +613,12 @@
       
         <div class="tactile-card footer-box" style="grid-template-columns: 1fr;">
           <div>
-            <h2 class="section-title" style="font-size:32px;">I'm building this because my best automations shouldn't live in a drawer.</h2>
-            <p class="section-lead" style="font-size:15px;">I build AI automations every day—and being right next to Shenzhen makes modular, tactile hardware possible. Reserve a seat in Cohort #1 or leave a note if you want to jam on hardware or the network.</p>
+            <h2 class="section-title" style="font-size:32px;">Not ready for Cohort #1? Stay in the loop.</h2>
+            <p class="section-lead" style="font-size:15px; max-width:none;">Follow along as we ship Batch #1 hardware in Shenzhen, release new appliances, and open future cohorts. Drop your email for occasional build notes and early access.</p>
             <form id="waitlist-form">
               <div class="waitlist-row">
                 <input type="email" class="waitlist-input" id="waitlist-email" aria-label="Email address" placeholder="you@domain.com" required>
-                <button type="submit" class="btn btn--orange">Reserve My Spot</button>
+                <button type="submit" class="btn btn--orange">Keep Me Posted</button>
               </div>
               <div class="interest-tags">
                 <button type="button" class="interest-tag is-checked">COHORT #1 + REV 01 HARDWARE ($1,350)</button>
