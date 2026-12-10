@@ -10,11 +10,15 @@
 
   const style = document.createElement("style");
   style.textContent = `
-    #ma-review-root { position: fixed; right: 20px; bottom: 20px; z-index: 9999; font-family: 'Inter', -apple-system, sans-serif; color: #1A1A18; }
+    #ma-review-root { position: fixed; right: 20px; bottom: 20px; z-index: 9999; display: flex; flex-direction: column; align-items: flex-end; font-family: 'Inter', -apple-system, sans-serif; color: #1A1A18; }
     .ma-rv-pill { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; background: #F5B700; color: #1A1A18; border: 2px solid #1A1A18; box-shadow: 4px 4px 0 #1A1A18; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; text-transform: uppercase; cursor: pointer; }
     .ma-rv-pill:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 #1A1A18; }
     .ma-rv-dot { width: 8px; height: 8px; background: #FF4F00; border: 1px solid #1A1A18; display: inline-block; }
-    .ma-rv-chat { width: 360px; max-width: calc(100vw - 32px); height: 460px; max-height: calc(100vh - 96px); display: none; flex-direction: column; background: #F4F2EC; border: 2px solid #1A1A18; box-shadow: 6px 6px 0 #1A1A18; margin-bottom: 10px; }
+    .ma-rv-chat { width: 360px; max-width: calc(100vw - 32px); height: 460px; max-height: calc(100vh - 96px); display: none; flex-direction: column; background: #F4F2EC; border: 2px solid #1A1A18; box-shadow: 6px 6px 0 #1A1A18; margin-bottom: 12px; }
+    .ma-rv-banner { display: none; padding: 8px 12px; margin-bottom: 10px; background: #1A1A18; color: #F4F2EC; border: 2px solid #FF4F00; box-shadow: 4px 4px 0 #FF4F00; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; }
+    .ma-rv-banner.is-visible { display: block; }
+    [data-theme="dark"] .ma-rv-pill { border-color: #F4F2EC; box-shadow: 4px 4px 0 #FF4F00; }
+    [data-theme="dark"] .ma-rv-chat { border-color: #F4F2EC; box-shadow: 6px 6px 0 #FF4F00; }
     .ma-rv-chat.is-open { display: flex; }
     .ma-rv-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: #1A1A18; color: #F4F2EC; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; text-transform: uppercase; }
     .ma-rv-messages { flex: 1; padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; font-size: 13px; }
@@ -40,6 +44,7 @@
   const root = document.createElement("div");
   root.id = "ma-review-root";
   root.innerHTML = `
+    <div class="ma-rv-banner" id="ma-rv-banner">PIN MODE: Click any element · Esc to cancel</div>
     <div class="ma-rv-chat" id="ma-rv-chat">
       <div class="ma-rv-head">
         <span id="ma-rv-whoami">REVIEW CHAT</span>
@@ -76,6 +81,7 @@
   const errEl = document.getElementById("ma-rv-err");
   const listEl = document.getElementById("ma-rv-list");
   const pickBtn = document.getElementById("ma-rv-pick");
+  const bannerEl = document.getElementById("ma-rv-banner");
 
   let state = { viewer: null, comments: [], picked: null, picking: false, hovered: null };
 
@@ -158,12 +164,21 @@
   function stopPicking() {
     state.picking = false;
     pickBtn.classList.remove("is-active");
+    bannerEl.classList.remove("is-visible");
     document.body.classList.remove("ma-rv-picking");
     if (state.hovered) {
       state.hovered.classList.remove("ma-rv-highlight");
       state.hovered = null;
     }
   }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && state.picking) {
+      stopPicking();
+      chat.classList.add("is-open");
+      inputEl.focus();
+    }
+  });
 
   document.addEventListener("mouseover", (e) => {
     if (!state.picking || root.contains(e.target)) return;
@@ -198,6 +213,7 @@
   pickBtn.addEventListener("click", () => {
     state.picking = true;
     pickBtn.classList.add("is-active");
+    bannerEl.classList.add("is-visible");
     document.body.classList.add("ma-rv-picking");
     chat.classList.remove("is-open");
   });
