@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moldable Appliances — Build, Train & Monetize Your AI Automations</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231A1A18'/%3E%3Ctext x='5' y='24' font-family='monospace' font-weight='700' font-size='22' fill='%23FF4F00'%3EM%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Moldable Appliances: modular tactile hardware, single-player AI automations, and an MCP agent marketplace. Teach once, eval to 99%, snap into your desk.">
+<link rel="canonical" href="https://moldableappliances.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<style>
+  :root {
+    --chalk: #F4F2EC;
+    --putty: #EAE7DF;
+    --charcoal: #1A1A18;
+    --orange: #FF4F00;
+    --orange-text: #B83700;
+    --yellow: #F5B700;
+    --sage: #236355;
+    --white: #FFFFFF;
+    --muted: #5B5A55;
+    --muted-dark: #A8A69E;
+    --surface-dark: #232320;
+    --surface-dark-2: #2B2B28;
+
+    --bg-page: var(--chalk);
+    --bg-section-alt: var(--putty);
+    --bg-card: var(--white);
+    --fg-primary: var(--charcoal);
+    --fg-muted: var(--muted);
+    --border-strong: var(--charcoal);
+    --shadow-color: var(--charcoal);
+    --rule-subtle: rgba(26, 26, 24, 0.16);
+    --rule-dashed: rgba(26, 26, 24, 0.25);
+    --grid-line: rgba(26, 26, 24, 0.05);
+
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  [data-theme="dark"] {
+    --bg-page: var(--charcoal);
+    --bg-section-alt: #20201D;
+    --bg-card: var(--surface-dark);
+    --fg-primary: var(--chalk);
+    --fg-muted: var(--muted-dark);
+    --border-strong: var(--chalk);
+    --shadow-color: var(--orange);
+    --orange-text: var(--orange);
+    --rule-subtle: rgba(244, 242, 236, 0.2);
+    --rule-dashed: rgba(244, 242, 236, 0.28);
+    --grid-line: rgba(244, 242, 236, 0.05);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; background: var(--bg-page); color: var(--fg-primary); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  body { background: var(--bg-page); color: var(--fg-primary); overflow-x: hidden; line-height: 1.5; }
+  a { color: inherit; text-decoration: none; }
+  button, input { font-family: inherit; }
+  img { display: block; max-width: 100%; height: auto; }
+
+  .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .mono-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-mono); font-size: 11px; line-height: 1; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 8px 14px; background: var(--bg-card); color: var(--fg-primary);
+    border: 2px solid var(--border-strong); border-radius: 10px 0 0 10px;
+    box-shadow: 3px 3px 0 var(--shadow-color);
+  }
+  .mono-tag--orange { background: var(--orange); color: var(--charcoal); border-color: var(--charcoal); box-shadow: 3px 3px 0 var(--charcoal); }
+  .mono-tag--yellow { background: var(--yellow); color: var(--charcoal); border-color: var(--charcoal); box-shadow: 3px 3px 0 var(--charcoal); }
+  .mono-tag--sage   { background: var(--sage); color: var(--white); border-color: var(--charcoal); box-shadow: 3px 3px 0 var(--charcoal); }
+  .mono-tag--dark   { background: var(--charcoal); color: var(--chalk); border-color: var(--border-strong); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 14px 20px; border: 2px solid var(--border-strong); box-shadow: 4px 4px 0 var(--shadow-color);
+    cursor: pointer; transition: transform 110ms ease, box-shadow 110ms ease; white-space: nowrap;
+  }
+  .btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--shadow-color); }
+  .btn--orange { background: var(--orange); color: var(--charcoal); border-color: var(--charcoal); box-shadow: 4px 4px 0 var(--charcoal); }
+  .btn--yellow { background: var(--yellow); color: var(--charcoal); border-color: var(--charcoal); box-shadow: 4px 4px 0 var(--charcoal); }
+  .btn--ghost  { background: var(--bg-card); color: var(--fg-primary); }
+  .btn--sm     { padding: 9px 14px; font-size: 11px; box-shadow: 3px 3px 0 var(--shadow-color); }
+  [data-theme="dark"] .btn--orange, [data-theme="dark"] .btn--yellow { border-color: var(--chalk); box-shadow: 4px 4px 0 var(--chalk); }
+
+  .tactile-card { background: var(--bg-card); border: 2px solid var(--border-strong); box-shadow: 5px 5px 0 var(--shadow-color); }
+  .section-kicker { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 14px; }
+  .kicker-dot { width: 7px; height: 7px; background: var(--orange); display: inline-block; }
+  .section-title { font-size: 42px; line-height: 1.08; font-weight: 700; letter-spacing: -0.035em; color: var(--fg-primary); }
+  .section-lead { margin-top: 14px; font-size: 17px; line-height: 1.5; color: var(--fg-muted); max-width: 680px; }
+
+  .site-header { position: sticky; top: 0; z-index: 50; background: var(--bg-page); border-bottom: 2px solid var(--border-strong); }
+  .header-inner { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .brand-wordmark { font-size: 18px; font-weight: 700; letter-spacing: -0.04em; text-transform: uppercase; }
+  .brand-wordmark span { color: var(--orange-text); }
+  .header-nav { display: flex; align-items: center; gap: 24px; }
+  .nav-link { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; border-bottom: 2px solid transparent; padding: 4px 0; }
+  .nav-link:hover { border-bottom-color: var(--orange); }
+  .header-actions { display: flex; align-items: center; gap: 12px; }
+
+  .section { padding: 84px 0; border-bottom: 2px solid var(--border-strong); }
+  .section--putty { background: var(--bg-section-alt); }
+  .section--dark {
+    background: var(--charcoal); color: var(--chalk);
+    border-bottom: 2px solid rgba(244, 242, 236, 0.2);
+    background-image: linear-gradient(to right, rgba(244,242,236,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(244,242,236,0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .section--dark .section-title { color: var(--chalk); }
+  .section--dark .section-lead, .section--dark .section-kicker { color: var(--muted-dark); }
+
+  /* Hero */
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.95fr; gap: 48px; align-items: center; }
+  .hero-wordmark { margin-top: 22px; font-size: 58px; line-height: 0.96; font-weight: 700; letter-spacing: -0.045em; text-transform: uppercase; }
+  .hero-wordmark span { color: var(--orange-text); }
+  .hero-sub { margin-top: 22px; font-size: 18px; line-height: 1.5; color: var(--fg-muted); max-width: 560px; }
+  .hero-ctas { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 16px; }
+  .hero-meta-note { margin-top: 24px; display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--fg-muted); }
+
+  .workbench-frame { padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+  .workbench-head { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; color: var(--fg-muted); padding-bottom: 10px; border-bottom: 1px dashed var(--rule-dashed); }
+  .workbench-img-wrap { background: var(--chalk); border: 2px solid var(--charcoal); }
+  .workbench-controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .wb-btn { font-family: var(--font-mono); font-size: 11px; font-weight: 600; text-transform: uppercase; padding: 10px 8px; background: var(--bg-section-alt); color: var(--fg-primary); border: 2px solid var(--border-strong); cursor: pointer; }
+  .wb-btn.is-active, .wb-btn:hover { background: var(--orange); color: var(--charcoal); border-color: var(--charcoal); }
+  .workbench-eink { background: var(--charcoal); color: var(--chalk); border: 2px solid var(--border-strong); padding: 12px 14px; font-family: var(--font-mono); font-size: 11px; display: flex; justify-content: space-between; gap: 12px; }
+  .workbench-eink__status { color: var(--yellow); font-weight: 600; flex-shrink: 0; }
+
+  /* Three Pillars */
+  .pillars-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 34px; }
+  .pillar-card { border-top: 2px solid var(--border-strong); padding-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .section--dark .pillar-card { border-top-color: var(--chalk); }
+  .pillar-code { font-family: var(--font-mono); font-size: 11px; color: var(--orange-text); font-weight: 600; }
+  .pillar-title { font-size: 20px; font-weight: 700; }
+  .pillar-text { font-size: 15px; line-height: 1.5; color: var(--fg-muted); }
+  .section--dark .pillar-text { color: var(--muted-dark); }
+  .callout-bar { margin-top: 34px; padding: 18px 22px; background: var(--bg-section-alt); border: 2px solid var(--border-strong); box-shadow: 4px 4px 0 var(--shadow-color); display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .section--dark .callout-bar { background: var(--surface-dark); border-color: var(--chalk); box-shadow: 4px 4px 0 var(--orange); }
+  .callout-label { font-family: var(--font-mono); font-size: 11px; color: var(--orange); font-weight: 700; text-transform: uppercase; }
+  .callout-text { font-size: 16px; font-weight: 500; }
+
+  /* Split Specs */
+  .split-specs { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 44px; align-items: center; }
+  .spec-stack { display: flex; flex-direction: column; gap: 14px; margin-top: 26px; }
+  .spec-row { display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: start; padding: 16px 18px; }
+  .spec-num { font-family: var(--font-mono); font-size: 14px; font-weight: 700; width: 44px; height: 36px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--charcoal); border-radius: 6px; }
+  .spec-num--orange { background: var(--orange); color: var(--charcoal); }
+  .spec-num--yellow { background: var(--yellow); color: var(--charcoal); }
+  .spec-num--sage   { background: var(--sage); color: var(--white); }
+  .spec-title { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+  .spec-desc { font-size: 14px; color: var(--fg-muted); }
+  .diagram-frame { background: var(--bg-section-alt); border: 2px solid var(--border-strong); box-shadow: 5px 5px 0 var(--shadow-color); padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+  .diagram-head { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); }
+  .diagram-foot { display: flex; justify-content: space-between; padding-top: 12px; border-top: 1px dashed var(--rule-dashed); font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; }
+
+  /* Hardware Grid */
+  .hw-grid { margin-top: 38px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .hw-card { padding: 18px; display: flex; flex-direction: column; gap: 12px; cursor: pointer; }
+  .hw-top { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 10px; font-weight: 600; text-transform: uppercase; }
+  .hw-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); display: inline-block; margin-right: 6px; }
+  .hw-card.is-snapped .hw-dot { background: var(--orange); }
+  .hw-art { background: var(--chalk); border: 1.5px solid var(--charcoal); padding: 10px; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; }
+  .hw-art img { width: 100%; height: 100%; object-fit: contain; }
+  .hw-title { font-size: 18px; font-weight: 700; }
+  .hw-desc { font-size: 14px; color: var(--fg-muted); flex: 1; }
+  .hw-meta { padding-top: 10px; border-top: 1px dashed var(--rule-dashed); font-family: var(--font-mono); font-size: 10px; color: var(--fg-muted); }
+  .stack-bar { margin-top: 22px; padding: 16px 20px; background: var(--bg-section-alt); border: 2px solid var(--border-strong); box-shadow: 4px 4px 0 var(--shadow-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .stack-bar__code { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--orange-text); }
+
+  /* Sequence Steps */
+  .sequence-grid { margin-top: 36px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .seq-card { padding: 18px; display: flex; flex-direction: column; }
+  .seq-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .seq-num { font-family: var(--font-mono); font-size: 13px; font-weight: 700; padding: 6px 10px; border: 2px solid var(--charcoal); border-radius: 6px; }
+  .seq-num--orange { background: var(--orange); color: var(--charcoal); }
+  .seq-num--yellow { background: var(--yellow); color: var(--charcoal); }
+  .seq-num--sage   { background: var(--sage); color: var(--white); }
+  .seq-phase { font-family: var(--font-mono); font-size: 10px; color: var(--fg-muted); }
+  .seq-title { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  .seq-sub { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; padding: 4px 7px; background: var(--bg-section-alt); border: 1px solid var(--rule-subtle); align-self: flex-start; margin-bottom: 10px; }
+  .seq-desc { font-size: 13.5px; color: var(--fg-muted); }
+  .flow-bar { margin-top: 24px; padding: 14px 20px; background: var(--bg-section-alt); border: 2px solid var(--border-strong); font-family: var(--font-mono); font-size: 12px; font-weight: 600; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+
+  /* Market Terminal */
+  .market-split { margin-top: 36px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: start; }
+  .market-list { display: flex; flex-direction: column; gap: 16px; }
+  .market-card { padding: 18px 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .market-card.is-active { border-color: var(--orange); }
+  .market-title { font-size: 17px; font-weight: 700; margin-top: 10px; }
+  .market-remix { font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); margin-top: 4px; }
+  .market-price { font-family: var(--font-mono); font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .agent-terminal { background: var(--charcoal); color: var(--chalk); border: 2px solid var(--border-strong); box-shadow: 5px 5px 0 var(--orange); padding: 24px; font-family: var(--font-mono); font-size: 12px; line-height: 1.9; }
+  .term-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid rgba(244,242,236,0.22); color: var(--muted-dark); font-size: 11px; }
+  .term-led { width: 9px; height: 9px; background: var(--orange); display: inline-block; }
+
+  /* Formula Cards */
+  .formula-bar { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: var(--bg-section-alt); border: 2px solid var(--border-strong); padding: 12px 18px; font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; }
+  .formula-chip { background: var(--bg-card); border: 1.5px solid var(--border-strong); padding: 6px 12px; font-weight: 600; }
+  .formula-chip--accent { background: var(--orange); color: var(--charcoal); border-color: var(--charcoal); }
+  .metric-cards { margin-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .metric-card { padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+  .metric-title { font-size: 20px; font-weight: 700; margin-top: 14px; }
+  .metric-desc { font-size: 14.5px; color: var(--fg-muted); margin-top: 8px; }
+  .metric-foot { padding-top: 12px; border-top: 1px dashed var(--rule-dashed); display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; font-weight: 700; text-transform: uppercase; }
+
+  /* Footer */
+  .footer-box { padding: 36px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; }
+  .waitlist-row { margin-top: 20px; display: flex; gap: 12px; }
+  .waitlist-input { flex: 1; height: 48px; padding: 0 16px; background: var(--bg-page); color: var(--fg-primary); border: 2px solid var(--border-strong); font-family: var(--font-mono); font-size: 13px; }
+  .interest-tags { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .interest-tag { font-family: var(--font-mono); font-size: 10px; font-weight: 600; text-transform: uppercase; padding: 7px 10px; background: var(--bg-section-alt); color: var(--fg-primary); border: 1.5px solid var(--border-strong); cursor: pointer; }
+  .interest-tag.is-checked { background: var(--orange); color: var(--charcoal); border-color: var(--charcoal); }
+  .waitlist-feedback { margin-top: 12px; font-family: var(--font-mono); font-size: 11px; color: var(--sage); min-height: 16px; }
+  .footer-bottom { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--rule-subtle); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); text-transform: uppercase; }
+
+  @media (max-width: 1020px) {
+    .hero-grid, .split-specs, .market-split, .footer-box { grid-template-columns: 1fr; }
+    .hw-grid, .sequence-grid { grid-template-columns: repeat(2, 1fr); }
+    .pillars-cols, .metric-cards { grid-template-columns: 1fr; }
+    .header-nav { display: none; }
+    .hero-wordmark { font-size: 42px; }
+  }
+  @media (max-width: 600px) {
+    .container { padding: 0 20px; }
+    .hw-grid, .sequence-grid { grid-template-columns: 1fr; }
+    .waitlist-row { flex-direction: column; }
+    .section-title { font-size: 32px; }
+  }
+
+  #__morphBar, #__morphBubble, #__morphGridHud {
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand-wordmark"><span>M</span>OLDABLE APPLIANCES</a>
+      <nav class="header-nav" aria-label="Primary Navigation">
+        <a href="#web-04-hardware" class="nav-link">Hardware</a>
+        <a href="#web-05-sequence" class="nav-link">Sequence</a>
+        <a href="#web-06-market" class="nav-link">Remix</a>
+        <a href="#web-07-pricing" class="nav-link">Cohort #1</a>
+        
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn btn--ghost btn--sm" id="theme-toggle">THEME: LIGHT</button>
+        <a href="#web-08-footer" class="btn btn--orange btn--sm">Join Cohort #1</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+  
+    
+    
+    <section class="section grid-bg" id="web-01-hero">
+      <div class="container">
+
+      
+        <div class="hero-grid">
+          <div>
+            <span class="mono-tag">FOR INDIE AI BUILDERS & TINKERERS</span>
+            <h1 class="hero-wordmark"><span>H</span>ARDWARE YOU SNAP.<br>AUTOMATIONS YOU MOLD.</h1>
+            <p class="hero-sub">Stop leaving your best AI automations trapped as brittle local scripts. Join Cohort #1 to build a real, eval-backed appliance—live with other makers, with an optional Rev 01 modular hardware kit.</p>
+            <div class="hero-ctas">
+              <a href="#web-07-pricing" class="btn btn--orange">Reserve Cohort #1 ($149)</a>
+              <a href="#web-08-footer" class="btn btn--yellow">Read Advisor Deck →</a>
+            </div>
+            <div class="hero-meta-note"><span class="kicker-dot"></span><span>SOFTWARE WORKS DAY 1 · HARDWARE IN ACTIVE REV 01 PROTOTYPING</span></div>
+          </div>
+          <div class="tactile-card workbench-frame">
+            <div class="workbench-head"><span>FIG 01 // 3-BLOCK CONCEPT CLUSTER</span><span>REV 01 // INTERACTIVE</span></div>
+            <div class="workbench-img-wrap"><img src="assets/snapped-cluster.webp" alt="FIG 01 // 3-BLOCK CONCEPT CLUSTER" width="1008" height="567" fetchpriority="high" decoding="async"></div>
+            <div class="workbench-controls">
+              <button type="button" class="wb-btn is-active" data-mode="voice">01 PTT: TEACH</button>
+              <button type="button" class="wb-btn" data-mode="eval">02 DIAL: EVAL</button>
+              <button type="button" class="wb-btn" data-mode="publish">03 NET: PUBLISH</button>
+            </div>
+            <div class="workbench-eink" aria-live="polite">
+              <span id="wb-log">&gt; VOICE-01: "Flag any registry filing with new directors."</span>
+              <span class="workbench-eink__status" id="wb-status">EVAL: 98%</span>
+            </div>
+          </div>
+        </div>
+
+      
+
+      </div>
+    </section>
+  
+    
+    
+    <section class="section section--dark" id="web-02-pain">
+      <div class="container">
+
+      
+        <div class="section-kicker"><span class="kicker-dot"></span>THE BUILDER'S PAIN</div>
+        <h2 class="section-title">Your best AI automations die<br>in a local folder.</h2>
+        <p class="section-lead">You already build scrapers, monitors, and agent workflows that save hours every week—but turning them into something durable or paid is a nightmare.</p>
+        <div class="pillars-cols">
+          
+          <div class="pillar-card">
+            <span class="pillar-code">01 // BRITTLE SCRIPTS</span>
+            <h3 class="pillar-title">No loop for real evals</h3>
+            <p class="pillar-text">You tweak prompts in an IDE, hope nothing breaks next Tuesday, and have no low-friction way to grade runs or capture edge cases.</p>
+          </div>
+          
+          <div class="pillar-card">
+            <span class="pillar-code">02 // PACKAGING TAX</span>
+            <h3 class="pillar-title">Hosting & billing kill momentum</h3>
+            <p class="pillar-text">Sharing a working automation means wiring auth, Stripe webhooks, dashboards, and docs—so it stays on your laptop forever.</p>
+          </div>
+          
+          <div class="pillar-card">
+            <span class="pillar-code">03 // ZERO AGENT PAY</span>
+            <h3 class="pillar-title">Agents can't discover or pay you</h3>
+            <p class="pillar-text">Other builders' coding and chat agents would gladly pay $0.04/run for your niche tool, but there's no zero-signup rail to call it.</p>
+          </div>
+          
+        </div>
+        
+        <div class="callout-bar">
+          <span class="callout-label">THE BRIDGE</span>
+          <span class="callout-text">Moldable Appliances turns your personal automation into an eval-backed tool—and optionally a pay-per-run MCP endpoint.</span>
+        </div>
+        
+
+      
+
+      </div>
+    </section>
+  
+    
+    
+    <section class="section grid-bg" id="web-03-bundle">
+      <div class="container">
+
+      
+        <div class="split-specs">
+          <div>
+            <div class="section-kicker"><span class="kicker-dot"></span>WHAT YOU GET IN COHORT #1</div>
+            <h2 class="section-title">Software on day one. Live workshop. Optional hardware.</h2>
+            <p class="section-lead">You're not buying vaporware—you're joining a hands-on cohort to ship a working, eval-backed appliance with peers.</p>
+            <div class="spec-stack">
+              
+              <div class="tactile-card spec-row">
+                <div class="spec-num spec-num--orange">01</div>
+                <div>
+                  <div class="spec-title">Software Client + Network Access (Day 1)</div>
+                  <div class="spec-desc">Build, run, and grade appliances locally on Mac/iOS, then flip one toggle to expose an MCP + Stripe MPP endpoint.</div>
+                </div>
+              </div>
+              
+              <div class="tactile-card spec-row">
+                <div class="spec-num spec-num--yellow">02</div>
+                <div>
+                  <div class="spec-title">4-Week Live Build-Along & Private Community</div>
+                  <div class="spec-desc">Weekly live sessions, shared eval packs, code reviews, and a workshop of makers shipping real personal & business automations.</div>
+                </div>
+              </div>
+              
+              <div class="tactile-card spec-row">
+                <div class="spec-num spec-num--sage">03</div>
+                <div>
+                  <div class="spec-title">Optional Rev 01 Hardware Kit (Batch #1)</div>
+                  <div class="spec-desc">Pre-order our first small-batch snap-together desk blocks (Core, Voice PTT, Dial, E-Ink) with open, hackable firmware.</div>
+                </div>
+              </div>
+              
+            </div>
+          </div>
+          <div class="diagram-frame">
+            <div class="diagram-head"><span class="mono-tag mono-tag--dark">COHORT #1 // 25 BUILDERS</span><span>BATCH 1 // 2026</span></div>
+            <img src="assets/snapped-cluster.webp" alt="COHORT #1 // 25 BUILDERS" width="1008" height="567" loading="lazy" decoding="async" style="border:2px solid var(--charcoal);">
+            <div class="diagram-foot"><span>STARTS IN SOFTWARE</span><span style="color:var(--sage); font-weight:700;">⇄ HARDWARE OPTIONAL</span></div>
+          </div>
+        </div>
+
+      
+
+      </div>
+    </section>
+  
+    
+    
+    <section class="section" id="web-04-hardware">
+      <div class="container">
+
+      
+        <div class="section-kicker"><span class="kicker-dot"></span>CONCEPT HARDWARE // REV 01</div>
+        <h2 class="section-title">Physical. Modular. Hackable.</h2>
+        <p class="section-lead">Honest early prototypes we're building to make voice training and tactile evals effortless. Click any block to snap it onto your rail.</p>
+        <div class="hw-grid">
+          
+          <article class="tactile-card hw-card is-snapped" data-hw="CORE-01" tabindex="0">
+            <div class="hw-top"><span><span class="hw-dot"></span><span class="hw-state">SNAPPED</span></span><span>CORE-01</span></div>
+            <div class="hw-art"><img src="assets/core-block.webp" alt="Core Compute Block" width="640" height="640" loading="lazy" decoding="async"></div>
+            <h3 class="hw-title">Core Compute Block</h3>
+            <p class="hw-desc">Hosts the local appliance runtime, auto-updating open firmware, and magnetic pogo-pin bus.</p>
+            <div class="hw-meta">OPEN FIRMWARE // LOCAL BUS</div>
+          </article>
+          
+          <article class="tactile-card hw-card is-snapped" data-hw="VOICE-01" tabindex="0">
+            <div class="hw-top"><span><span class="hw-dot"></span><span class="hw-state">SNAPPED</span></span><span>VOICE-01</span></div>
+            <div class="hw-art"><img src="assets/voice-block.webp" alt="Voice PTT Block" width="640" height="640" loading="lazy" decoding="async"></div>
+            <h3 class="hw-title">Voice PTT Block</h3>
+            <p class="hw-desc">Hold the physical orange button to teach workflows, narrate corrections, or log evals out loud.</p>
+            <div class="hw-meta">PUSH-TO-TALK // 24-BIT MIC</div>
+          </article>
+          
+          <article class="tactile-card hw-card is-snapped" data-hw="CTRL-01" tabindex="0">
+            <div class="hw-top"><span><span class="hw-dot"></span><span class="hw-state">SNAPPED</span></span><span>CTRL-01</span></div>
+            <div class="hw-art"><img src="assets/control-block.webp" alt="Control Dial Block" width="640" height="640" loading="lazy" decoding="async"></div>
+            <h3 class="hw-title">Control Dial Block</h3>
+            <p class="hw-desc">Knurled detent dial for tuning thresholds and grading runs without opening an IDE.</p>
+            <div class="hw-meta">12-STEP ENCODER // TACTILE EVAL</div>
+          </article>
+          
+          <article class="tactile-card hw-card is-snapped" data-hw="VIEW-01" tabindex="0">
+            <div class="hw-top"><span><span class="hw-dot"></span><span class="hw-state">SNAPPED</span></span><span>VIEW-01</span></div>
+            <div class="hw-art"><img src="assets/status-block.webp" alt="E-Ink Status Block" width="640" height="640" loading="lazy" decoding="async"></div>
+            <h3 class="hw-title">E-Ink Status Block</h3>
+            <p class="hw-desc">Glanceable paper-white screen for live run counts, eval pass rates, and incoming MPP payouts.</p>
+            <div class="hw-meta">LOW-POWER E-INK // TELEMETRY</div>
+          </article>
+          
+        </div>
+        <div class="stack-bar">
+          <div>
+            <div class="stack-bar__code" id="stack-codes">ACTIVE RAIL: CORE-01 + VOICE-01 + CTRL-01 + VIEW-01</div>
+            <div id="stack-recipe" style="font-size:14px; margin-top:4px;">Hold VOICE-01 to teach a rule &rarr; turn CTRL-01 to grade the eval &rarr; watch live runs on VIEW-01.</div>
+          </div>
+          <span class="mono-tag">SOFTWARE WORKS DAY 1</span>
+        </div>
+
+      
+
+      </div>
+    </section>
+  
+    
+    
+    <section class="section grid-bg" id="web-05-sequence">
+      <div class="container">
+
+      
+        <div class="section-kicker"><span class="kicker-dot"></span>THE 5-STEP SEQUENCE</div>
+        <h2 class="section-title">From personal script to agent-native revenue.</h2>
+        <div class="sequence-grid">
+          
+          <div class="tactile-card seq-card">
+            <div class="seq-top"><span class="seq-num seq-num--orange">01</span><span class="seq-phase">BUILD</span></div>
+            <h3 class="seq-title">Create</h3>
+            <span class="seq-sub">Single-Player</span>
+            <p class="seq-desc">Build a bespoke automation for your own personal or business workflow.</p>
+          </div>
+          
+          <div class="tactile-card seq-card">
+            <div class="seq-top"><span class="seq-num seq-num--yellow">02</span><span class="seq-phase">VERIFY</span></div>
+            <h3 class="seq-title">Train</h3>
+            <span class="seq-sub">Data & Evals</span>
+            <p class="seq-desc">Capture real edge cases and generate verifiable eval proof that it works.</p>
+          </div>
+          
+          <div class="tactile-card seq-card">
+            <div class="seq-top"><span class="seq-num seq-num--sage">03</span><span class="seq-phase">EXPOSE</span></div>
+            <h3 class="seq-title">Publish</h3>
+            <span class="seq-sub">Network Toggle</span>
+            <p class="seq-desc">Flip one switch to turn a private appliance into a discoverable endpoint.</p>
+          </div>
+          
+          <div class="tactile-card seq-card">
+            <div class="seq-top"><span class="seq-num seq-num--sage">04</span><span class="seq-phase">SETTLE</span></div>
+            <h3 class="seq-title">Monetize</h3>
+            <span class="seq-sub">MCP + Stripe MPP</span>
+            <p class="seq-desc">Set your margin; AI agents pay per run automatically via machine payments.</p>
+          </div>
+          
+          <div class="tactile-card seq-card">
+            <div class="seq-top"><span class="seq-num seq-num--sage">05</span><span class="seq-phase">COMPOUND</span></div>
+            <h3 class="seq-title">Consume & Remix</h3>
+            <span class="seq-sub">Humans + Agents</span>
+            <p class="seq-desc">Other humans and agents discover, call, and remix your appliance.</p>
+          </div>
+          
+        </div>
+        
+        <div class="flow-bar">
+          <span>LOCAL WORKFLOW</span><span>&rarr;</span><span>EVAL PROOF</span><span>&rarr;</span><span>MCP ENDPOINT</span><span>&rarr;</span><span style="color:var(--sage);">AUTOMATED PAY-PER-RUN MARGIN</span>
+        </div>
+        
+
+      
+
+      </div>
+    </section>
+  
+    
+    
+    <section class="section section--putty" id="web-06-market">
+      <div class="container">
+
+      
+        <div class="section-kicker"><span class="kicker-dot"></span>THE REMIX ECONOMY</div>
+        <h2 class="section-title">Remix existing tools. Earn per agent run.</h2>
+        <p class="section-lead">Combine Apify-style scrapers and Panadata-style clean datasets with your own evals. Click an appliance to inspect its live MCP + Stripe MPP settlement log.</p>
+        <div class="market-split">
+          <div class="market-list">
+            
+            <article class="tactile-card market-card is-active" data-app="registry" tabindex="0">
+              <div>
+                <span class="mono-tag mono-tag--orange">REMIX 01 // REGISTRY</span>
+                <h3 class="market-title">Company Registry & News Monitor</h3>
+                <div class="market-remix">REMIXES: PANADATA + WEB SCRAPER · EVAL 98.1%</div>
+              </div>
+              <div class="market-price">$0.04 / RUN</div>
+            </article>
+            
+            <article class="tactile-card market-card" data-app="invoice" tabindex="0">
+              <div>
+                <span class="mono-tag mono-tag--yellow">REMIX 02 // INBOX</span>
+                <h3 class="market-title">Invoice & Receipt Triage</h3>
+                <div class="market-remix">PERSONAL EVAL PACK · LOCAL OR HOSTED · EVAL 96.4%</div>
+              </div>
+              <div class="market-price">$0.02 / RUN</div>
+            </article>
+            
+            <article class="tactile-card market-card" data-app="price" tabindex="0">
+              <div>
+                <span class="mono-tag mono-tag--sage">REMIX 03 // COMMERCE</span>
+                <h3 class="market-title">Competitor Price Watcher</h3>
+                <div class="market-remix">REMIXES: APIFY + DIFF ENGINE · MPP INSTANT PAY</div>
+              </div>
+              <div class="market-price">$0.05 / RUN</div>
+            </article>
+            
+          </div>
+          <div class="agent-terminal" aria-live="polite">
+            <div class="term-head"><span>LIVE AGENT CONNECTION LOG // MCP</span><span class="term-led"></span></div>
+            <div id="term-body">
+              <div>&gt; CONNECT: mcp://network.moldable.dev</div>
+              <div>&gt; DISCOVER: "company registry + news monitor"</div>
+              <div>&gt; MATCH: registry-monitor v1.4 (EVAL 98.1%)</div>
+              <div>&gt; BUDGET CHECK: $2.00 CAP APPROVED</div>
+              <div>&gt; EXECUTE: 148 ENTITIES SCANNED</div>
+              <div>&gt; SETTLE: $0.04 PAID VIA STRIPE MPP</div>
+              <div style="color:var(--muted-dark);">&gt; DONE. STRUCTURED JSON RETURNED TO AGENT.</div>
+            </div>
+          </div>
+        </div>
+
+      
+
+      </div>
+    </section>
+  
+    
+    
+    <section class="section grid-bg" id="web-07-pricing">
+      <div class="container">
+
+      
+        <div class="section-kicker"><span class="kicker-dot"></span>BATCH #1 PRICING & GUARANTEE</div>
+        <h2 class="section-title">Transparent early-bird tiers. Zero vaporware risk.</h2>
+        
+        <div class="formula-bar">
+          <span class="formula-chip">LIMITED TO 25 BUILDERS</span><span>+</span><span class="formula-chip">100% NO-QUESTIONS REFUND</span><span>+</span><span class="formula-chip">OPEN FIRMWARE</span>
+          <span>=</span>
+          <span class="formula-chip formula-chip--accent">SHIP YOUR APPLIANCE</span>
+        </div>
+        
+        <div class="metric-cards">
+          
+          <div class="tactile-card metric-card">
+            <div>
+              <span class="mono-tag mono-tag--yellow">TIER 01 // SOFTWARE + WORKSHOP</span>
+              <h3 class="metric-title">Cohort #1 Builder Pass — $149</h3>
+              <p class="metric-desc">Full desktop/mobile client access, 4 live build-along workshops, shared eval packs, and private maker community. Start building immediately.</p>
+            </div>
+            <div class="metric-foot"><span>25 SEATS TOTAL</span><span style="color:var(--charcoal);">STARTS IMMEDIATELY</span></div>
+          </div>
+          
+          <div class="tactile-card metric-card">
+            <div>
+              <span class="mono-tag mono-tag--orange">TIER 02 // HARDWARE + WORKSHOP</span>
+              <h3 class="metric-title">Batch #1 Hardware Kit + Cohort — $299</h3>
+              <p class="metric-desc">Everything in the Builder Pass plus a Rev 01 3-block modular desk kit (Core + Voice PTT + Control Dial) shipped from our first Shenzhen run.</p>
+            </div>
+            <div class="metric-foot"><span>100% REFUNDABLE</span><span style="color:var(--orange-text);">SHIPS BATCH #1</span></div>
+          </div>
+          
+          <div class="tactile-card metric-card">
+            <div>
+              <span class="mono-tag mono-tag--sage">TIER 03 // ADVISOR / PARTNER</span>
+              <h3 class="metric-title">Hardware Advisors & Collaborators</h3>
+              <p class="metric-desc">Shipped consumer hardware or agent infrastructure before? Read our honest Thesis Review deck and tear apart our assumptions.</p>
+            </div>
+            <div class="metric-foot"><span>THESIS REVIEW DECK</span><span style="color:var(--sage);">OPEN DECK →</span></div>
+          </div>
+          
+        </div>
+
+      
+
+      </div>
+    </section>
+  
+    
+    
+    <section class="section grid-bg" id="web-08-footer">
+      <div class="container">
+
+      
+        <div class="tactile-card footer-box">
+          <div>
+            <span class="mono-tag mono-tag--orange">NOTE FROM JOSE // HONG KONG & SHENZHEN</span>
+            <h2 class="section-title" style="margin-top:16px; font-size:32px;">I'm building this because my best automations shouldn't live in a drawer.</h2>
+            <p class="section-lead" style="font-size:15px;">I build AI automations every day—and being right next to Shenzhen makes modular, tactile hardware possible. Reserve a seat in Cohort #1 or leave a note if you want to jam on hardware or the network.</p>
+            <form id="waitlist-form">
+              <div class="waitlist-row">
+                <input type="email" class="waitlist-input" id="waitlist-email" aria-label="Email address" placeholder="you@domain.com" required>
+                <button type="submit" class="btn btn--orange">Reserve My Spot</button>
+              </div>
+              <div class="interest-tags">
+                <button type="button" class="interest-tag is-checked">COHORT #1 ($149)</button>
+                <button type="button" class="interest-tag is-checked">BATCH #1 KIT ($299)</button>
+                <button type="button" class="interest-tag">HARDWARE ADVISOR</button>
+              </div>
+              <div class="waitlist-feedback" id="waitlist-feedback" aria-live="polite"></div>
+            </form>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:14px; align-items:flex-start;">
+            <div style="font-family:var(--font-mono); font-size:11px; color:var(--fg-muted); text-transform:uppercase;">FOR HARDWARE ADVISORS & OPERATORS</div>
+            <p style="font-size:15px; color:var(--fg-muted);">Want to see the honest thesis, Bolt-style unit economic hypotheses, and the open questions we're pressure-testing?</p>
+            <a href="#web-08-footer" class="btn btn--yellow">Open Thesis Review Deck →</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 MOLDABLE APPLIANCES // BUILDER-LED CONCEPT</span>
+          <div style="display:flex; gap:20px;"><a href="./workbench.html">TV WORKBENCH</a><a href="#web-08-footer">ADVISOR DECK</a></div>
+        </div>
+      
+
+      </div>
+    </section>
+  
+  </main>
+
+<script>
+  (function () {
+    var themeBtn = document.getElementById('theme-toggle');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', function () {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (dark) { document.documentElement.removeAttribute('data-theme'); themeBtn.textContent = 'THEME: LIGHT'; }
+        else { document.documentElement.setAttribute('data-theme', 'dark'); themeBtn.textContent = 'THEME: DARK'; }
+      });
+    }
+    var wbData = {
+      voice: { log: '> VOICE-01: "Flag any registry filing with new directors."', status: 'EVAL: 98%' },
+      eval: { log: '> CTRL-01: Threshold tuned to 0.92 · 14 edge cases approved.', status: 'PASS: 14/14' },
+      publish: { log: '> NETWORK: Published via MCP · Agents paying $0.04/run (MPP).', status: 'LIVE: MCP' }
+    };
+    document.querySelectorAll('.wb-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.wb-btn').forEach(function (b) { b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+        var d = wbData[btn.dataset.mode];
+        if (d) { document.getElementById('wb-log').textContent = d.log; document.getElementById('wb-status').textContent = d.status; }
+      });
+    });
+    var hwCards = document.querySelectorAll('.hw-card');
+    hwCards.forEach(function (card) {
+      card.addEventListener('click', function () {
+        var on = card.classList.toggle('is-snapped');
+        card.querySelector('.hw-state').textContent = on ? 'SNAPPED' : 'CLICK TO SNAP';
+        var active = [];
+        hwCards.forEach(function (c) { if (c.classList.contains('is-snapped')) active.push(c.dataset.hw); });
+        document.getElementById('stack-codes').textContent = active.length ? 'ACTIVE RAIL: ' + active.join(' + ') : 'ACTIVE RAIL: SOFTWARE-ONLY MODE';
+      });
+    });
+    var termLogs = {
+      registry: ['> CONNECT: mcp://network.moldable.dev', '> DISCOVER: "company registry + news monitor"', '> MATCH: registry-monitor v1.4 (EVAL 98.1%)', '> BUDGET CHECK: $2.00 CAP APPROVED', '> EXECUTE: 148 ENTITIES SCANNED', '> SETTLE: $0.04 PAID VIA STRIPE MPP', '> DONE. STRUCTURED JSON RETURNED TO AGENT.'],
+      invoice: ['> CONNECT: mcp://network.moldable.dev', '> DISCOVER: "invoice + receipt triage"', '> MATCH: receipt-triage v2.1 (EVAL 96.4%)', '> BUDGET CHECK: $1.00 CAP APPROVED', '> EXECUTE: 24 PDF RECEIPTS PARSED', '> SETTLE: $0.02 PAID VIA STRIPE MPP', '> DONE. CLEAN CSV RETURNED TO AGENT.'],
+      price: ['> CONNECT: mcp://network.moldable.dev', '> DISCOVER: "competitor price watcher"', '> MATCH: price-watcher v1.8 (APIFY + DIFF)', '> BUDGET CHECK: $5.00 CAP APPROVED', '> EXECUTE: 62 SKU LISTINGS DIFFED', '> SETTLE: $0.05 PAID VIA STRIPE MPP', '> DONE. PRICE ALERTS RETURNED TO AGENT.']
+    };
+    document.querySelectorAll('.market-card').forEach(function (card) {
+      card.addEventListener('click', function () {
+        document.querySelectorAll('.market-card').forEach(function (c) { c.classList.remove('is-active'); });
+        card.classList.add('is-active');
+        var lines = termLogs[card.dataset.app] || [];
+        document.getElementById('term-body').innerHTML = lines.map(function (l, i) { return '<div' + (i === lines.length - 1 ? ' style="color:var(--muted-dark);"' : '') + '>' + l + '</div>'; }).join('');
+      });
+    });
+    document.querySelectorAll('.interest-tag').forEach(function (t) { t.addEventListener('click', function () { t.classList.toggle('is-checked'); }); });
+    var form = document.getElementById('waitlist-form');
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        document.getElementById('waitlist-feedback').textContent = 'RESERVED FOR ' + document.getElementById('waitlist-email').value.trim().toUpperCase() + ' // COHORT #1 QUEUED.';
+        form.reset();
+      });
+    }
+  })();
+</script>
+</body>
+</html>

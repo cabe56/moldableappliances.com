@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://moldableappliances.com/sitemap.xml
