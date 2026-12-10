@@ -104,8 +104,7 @@
 
   .site-header { position: sticky; top: 0; z-index: 50; background: var(--bg-page); border-bottom: 2px solid var(--border-strong); }
   .header-inner { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-  .brand-wordmark { font-size: 18px; font-weight: 700; letter-spacing: -0.04em; text-transform: uppercase; }
-  .brand-wordmark span { color: var(--orange-text); }
+  .brand-wordmark { font-size: 18px; font-weight: 700; letter-spacing: -0.04em; text-transform: uppercase; color: var(--orange-text); }
   .header-nav { display: flex; align-items: center; gap: 24px; }
   .nav-link { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; border-bottom: 2px solid transparent; padding: 4px 0; }
   .nav-link:hover { border-bottom-color: var(--orange); }
@@ -124,8 +123,8 @@
 
   /* Hero */
   .hero-grid { display: grid; grid-template-columns: 1.1fr 0.95fr; gap: 48px; align-items: center; }
-  .hero-wordmark { margin-top: 22px; font-size: 58px; line-height: 0.96; font-weight: 700; letter-spacing: -0.045em; text-transform: uppercase; }
-  .hero-wordmark span { color: var(--orange-text); }
+  .hero-wordmark { margin-top: 22px; font-size: 58px; line-height: 0.96; font-weight: 700; letter-spacing: -0.045em; text-transform: uppercase; color: var(--fg-primary); }
+  .hero-wordmark span { color: var(--fg-primary); }
   .hero-sub { margin-top: 22px; font-size: 18px; line-height: 1.5; color: var(--fg-muted); max-width: 560px; }
   .hero-ctas { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 16px; }
   .hero-meta-note { margin-top: 24px; display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--fg-muted); }
@@ -250,7 +249,7 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#" class="brand-wordmark"><span>M</span>OLDABLE APPLIANCES</a>
+      <a href="#" class="brand-wordmark">MOLDABLE APPLIANCES</a>
       <nav class="header-nav" aria-label="Primary Navigation">
         <a href="#web-04-hardware" class="nav-link">Hardware</a>
         <a href="#web-05-sequence" class="nav-link">Sequence</a>
@@ -278,7 +277,7 @@
             <h1 class="hero-wordmark"><span>C</span>OMPOSABLE AUTOMATIONS.<br>HARDWARE INCLUDED.</h1>
             <p class="hero-sub">Build, evaluate, and compose real AI appliances in a 4-week live cohort—backed by verifiable evals, MCP + Stripe MPP endpoints, and an optional Rev 01 modular hardware kit.</p>
             <div class="hero-ctas">
-              <a href="#web-07-pricing" class="btn btn--orange">Reserve Cohort #1 ($1,200)</a>
+              <a href="#web-07-pricing" class="btn btn--orange">Reserve Cohort #1 ($1,350)</a>
               
             </div>
             <div class="hero-meta-note"><span class="kicker-dot"></span><span>SOFTWARE WORKS DAY 1 · HARDWARE IN ACTIVE REV 01 PROTOTYPING</span></div>
@@ -584,7 +583,7 @@
           <div class="tactile-card metric-card">
             <div>
               <span class="mono-tag mono-tag--yellow">TIER 01 // SOFTWARE + WORKSHOP</span>
-              <h3 class="metric-title">Cohort #1 Builder Pass — $1,200</h3>
+              <h3 class="metric-title">Cohort #1 Builder Pass — $1,350</h3>
               <p class="metric-desc">Full desktop/mobile client access, 4 live build-along workshops, shared eval packs, and private maker community. Start building immediately.</p>
             </div>
             <div class="metric-foot"><span>25 SEATS TOTAL</span><span style="color:var(--charcoal);">STARTS IMMEDIATELY</span></div>
@@ -622,7 +621,7 @@
                 <button type="submit" class="btn btn--orange">Reserve My Spot</button>
               </div>
               <div class="interest-tags">
-                <button type="button" class="interest-tag is-checked">COHORT #1 ($1,200)</button>
+                <button type="button" class="interest-tag is-checked">COHORT #1 ($1,350)</button>
                 <button type="button" class="interest-tag is-checked">BATCH #1 KIT ($1,499)</button>
                 <button type="button" class="interest-tag">HARDWARE ADVISOR</button>
               </div>
@@ -695,6 +694,16 @@
 </script>
 <script>
   (function () {
+    if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') {
+      var prevSig = null;
+      setInterval(function () {
+        fetch(location.pathname, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+          var sig = (r.headers.get('Last-Modified') || '') + '|' + (r.headers.get('Content-Length') || '');
+          if (prevSig && sig !== prevSig) location.reload();
+          prevSig = sig;
+        }).catch(function () {});
+      }, 1500);
+    }
     var q = new URLSearchParams(location.search);
     var tok = q.get('review');
     if (!tok) return;
