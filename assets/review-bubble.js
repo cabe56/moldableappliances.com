@@ -112,7 +112,7 @@
   function render() {
     const v = state.viewer || { author: "Reviewer", is_anon: false, remaining: null };
     const quota = v.is_anon && v.remaining !== null ? ` · ${v.remaining} left` : "";
-    whoami.textContent = `${v.author}${quota}`;
+    whoami.textContent = `FEEDBACK${quota}`;
     pillLabel.textContent = `FEEDBACK (${state.comments.length})`;
 
     if (!state.comments.length) {
