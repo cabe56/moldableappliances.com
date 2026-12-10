@@ -43,7 +43,10 @@
     .ma-rv-input { flex: 1; min-height: 38px; max-height: 96px; padding: 8px; border: 2px solid #1A1A18; font-family: inherit; font-size: 13px; resize: none; background: #FFFFFF; color: #1A1A18; }
     .ma-rv-btn { padding: 8px 12px; border: 2px solid #1A1A18; background: #FF4F00; color: #1A1A18; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
     .ma-rv-err { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #B83700; display: none; }
+    .ma-rv-attached { display: none; align-items: center; justify-content: space-between; gap: 6px; padding: 4px 8px; background: #FFFFFF; border: 1.5px solid #1A1A18; font-family: 'JetBrains Mono', monospace; font-size: 10px; }
+    .ma-rv-attached.is-visible { display: flex; }
     .ma-rv-highlight { outline: 3px solid #FF4F00 !important; outline-offset: 2px !important; }
+    .ma-rv-locked { outline: 3px solid #F5B700 !important; outline-offset: 2px !important; }
   `;
   document.head.appendChild(style);
 
@@ -65,6 +68,10 @@
       </div>
       <div class="ma-rv-messages" id="ma-rv-list"></div>
       <div class="ma-rv-composer">
+        <div class="ma-rv-attached" id="ma-rv-attached">
+          <span id="ma-rv-target" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+          <button type="button" id="ma-rv-clear-pin" aria-label="Unlock component" style="background:none;border:0;cursor:pointer;font-weight:700;">✕</button>
+        </div>
         <div class="ma-rv-previews" id="ma-rv-previews"></div>
         <div class="ma-rv-err" id="ma-rv-err"></div>
         <div class="ma-rv-row">
@@ -84,6 +91,8 @@
   const pill = document.getElementById("ma-rv-pill");
   const pillLabel = document.getElementById("ma-rv-pill-label");
   const whoami = document.getElementById("ma-rv-whoami");
+  const attachedEl = document.getElementById("ma-rv-attached");
+  const targetEl = document.getElementById("ma-rv-target");
   const previewsEl = document.getElementById("ma-rv-previews");
   const inputEl = document.getElementById("ma-rv-input");
   const errEl = document.getElementById("ma-rv-err");
@@ -94,6 +103,8 @@
     viewer: null,
     comments: [],
     pastedImages: [],
+    picked: null,
+    lockedEl: null,
     hovered: null,
     recording: false,
     recorder: null,
@@ -200,6 +211,28 @@
     });
   }
 
+  function setLocked(el) {
+    if (state.lockedEl) {
+      state.lockedEl.classList.remove("ma-rv-locked");
+      state.lockedEl = null;
+    }
+    if (!el) {
+      state.picked = null;
+      targetEl.textContent = "";
+      attachedEl.classList.remove("is-visible");
+      return;
+    }
+    state.lockedEl = el;
+    state.lockedEl.classList.add("ma-rv-locked");
+    state.picked = {
+      section_id: sectionOf(el),
+      selector: cssPath(el),
+      text_snippet: (el.innerText || el.alt || "").trim().slice(0, 120),
+    };
+    targetEl.textContent = `⌖ ${state.picked.section_id} · ${state.picked.selector}`;
+    attachedEl.classList.add("is-visible");
+  }
+
   function recordHighlight(el, eventType) {
     const sel = cssPath(el);
     const last = state.recHighlights[state.recHighlights.length - 1];
@@ -214,19 +247,37 @@
   }
 
   document.addEventListener("mouseover", (e) => {
-    if (!state.recording || root.contains(e.target)) return;
+    const active = state.recording || chat.classList.contains("is-open");
+    if (!active || root.contains(e.target)) {
+      if (state.hovered) {
+        state.hovered.classList.remove("ma-rv-highlight");
+        state.hovered = null;
+      }
+      return;
+    }
     if (state.hovered) state.hovered.classList.remove("ma-rv-highlight");
     state.hovered = e.target;
     state.hovered.classList.add("ma-rv-highlight");
-    recordHighlight(e.target, "hover");
+    if (state.recording) recordHighlight(e.target, "hover");
   }, true);
 
   document.addEventListener("click", (e) => {
-    if (!state.recording || root.contains(e.target)) return;
-    e.preventDefault();
-    e.stopPropagation();
-    recordHighlight(e.target, "click");
+    if (root.contains(e.target)) return;
+    if (state.recording) {
+      e.preventDefault();
+      e.stopPropagation();
+      recordHighlight(e.target, "click");
+      return;
+    }
+    if (chat.classList.contains("is-open")) {
+      e.preventDefault();
+      e.stopPropagation();
+      setLocked(e.target);
+      inputEl.focus();
+    }
   }, true);
+
+  document.getElementById("ma-rv-clear-pin").addEventListener("click", () => setLocked(null));
 
   pill.addEventListener("click", () => {
     if (state.recording && state.recorder) {
@@ -238,6 +289,10 @@
   });
 
   document.getElementById("ma-rv-close").addEventListener("click", () => {
+    if (state.hovered) {
+      state.hovered.classList.remove("ma-rv-highlight");
+      state.hovered = null;
+    }
     chat.classList.remove("is-open");
   });
 
@@ -322,9 +377,7 @@
           const blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" });
           const audio_b64 = await blobToBase64(blob);
           const body = {
-            section_id: "page",
-            selector: "body",
-            text_snippet: "",
+            ...(state.picked || { section_id: "page", selector: "body", text_snippet: "" }),
             audio_b64,
             mime_type: blob.type || "audio/webm",
             highlights: state.recHighlights,
@@ -341,6 +394,7 @@
             return;
           }
           state.comments.push(data.comment);
+          setLocked(null);
           render();
           chat.classList.add("is-open");
         } catch (err) {
@@ -362,9 +416,7 @@
     if (!comment && !state.pastedImages.length) return;
     errEl.style.display = "none";
     const body = {
-      section_id: "page",
-      selector: "body",
-      text_snippet: "",
+      ...(state.picked || { section_id: "page", selector: "body", text_snippet: "" }),
       comment,
       images: state.pastedImages,
       theme: "light",
@@ -381,6 +433,7 @@
       state.comments.push(data.comment);
       inputEl.value = "";
       state.pastedImages = [];
+      setLocked(null);
       renderPreviews();
       render();
     } catch (err) {
