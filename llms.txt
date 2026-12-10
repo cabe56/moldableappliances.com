@@ -1,0 +1,39 @@
+# Moldable Appliances
+
+> Hardware you snap. Automations you mold. Modular tactile hardware, single-player AI automations, verifiable evals, and an MCP + Stripe MPP agent marketplace.
+
+Website: https://moldableappliances.com/
+
+## Overview
+
+Moldable Appliances turns personal AI automations into durable, eval-backed tools—and optionally pay-per-run MCP endpoints—with an optional Rev 01 modular hardware kit built in Shenzhen.
+
+## 5-Step Sequence
+
+1. **Create (Single-Player):** Build a bespoke automation for your own personal or business workflow.
+2. **Train (Data & Evals):** Capture real edge cases and generate verifiable eval proof.
+3. **Publish (Network Toggle):** Flip one switch to turn a private appliance into a discoverable endpoint.
+4. **Monetize (MCP + Stripe MPP):** Set your margin; AI agents pay per run automatically via machine payments.
+5. **Consume & Remix (Humans + Agents):** Other humans and agents discover, call, and remix your appliance.
+
+## Rev 01 Concept Hardware Blocks (Optional)
+
+- **CORE-01 (Core Compute Block):** Hosts the local appliance runtime, auto-updating open firmware, and magnetic pogo-pin bus.
+- **VOICE-01 (Voice PTT Block):** Hold the physical orange button to teach workflows, narrate corrections, or log evals out loud.
+- **CTRL-01 (Control Dial Block):** Knurled detent dial for tuning thresholds and grading runs without opening an IDE.
+- **VIEW-01 (E-Ink Status Block):** Glanceable paper-white screen for live run counts, eval pass rates, and incoming MPP payouts.
+
+## Cohort #1 & Batch #1 Tiers
+
+- **Cohort #1 Builder Pass ($149):** Full desktop/mobile client access, 4 live build-along workshops, shared eval packs, and private maker community (limited to 25 builders).
+- **Batch #1 Hardware Kit + Cohort ($299):** Builder Pass plus a Rev 01 3-block modular desk kit (Core + Voice PTT + Control Dial) from the first Shenzhen run (100% refundable).
+
+## Sections
+
+- [Hero & Offer](https://moldableappliances.com/#web-01-hero)
+- [What You Get in Cohort #1](https://moldableappliances.com/#web-03-bundle)
+- [Concept Hardware Rev 01](https://moldableappliances.com/#web-04-hardware)
+- [The 5-Step Sequence](https://moldableappliances.com/#web-05-sequence)
+- [The Remix Economy](https://moldableappliances.com/#web-06-market)
+- [Batch #1 Pricing & Guarantee](https://moldableappliances.com/#web-07-pricing)
+- [Join Cohort #1 Waitlist](https://moldableappliances.com/#web-08-footer)
