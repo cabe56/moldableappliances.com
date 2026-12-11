@@ -331,6 +331,19 @@
   .suite-org-bar { margin-top: 24px; padding: 16px 20px; border: 2px dashed var(--border-strong); background: var(--bg-card); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 13.5px; color: var(--fg-muted); }
   .suite-org-bar strong { font-family: var(--font-mono); font-size: 11px; color: var(--fg-primary); text-transform: uppercase; letter-spacing: 0.06em; }
 
+  @media (max-width: 1020px) {
+    .suite-open-grid, .suite-mesh-card { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .suite-card, .suite-mesh-card, .suite-org-bar { padding: 18px; }
+    .suite-title { font-size: 21px; }
+    .suite-repo { font-size: 10px; word-break: break-all; }
+    .suite-foot, .metric-foot, .diagram-head, .diagram-foot { flex-wrap: wrap; gap: 8px; }
+    .market-card { flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px; }
+    .agent-terminal { padding: 16px; font-size: 11px; overflow-x: auto; }
+    .footer-box { padding: 20px; }
+  }
+
   #__morphBar, #__morphBubble, #__morphGridHud {
     left: 50% !important;
     transform: translateX(-50%) !important;
