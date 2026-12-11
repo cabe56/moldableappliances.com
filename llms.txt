@@ -23,9 +23,9 @@ Moldable Appliances turns personal AI automations into durable, eval-backed tool
 - **CTRL-01 (Control Dial Block):** Knurled detent dial for tuning thresholds and grading runs without opening an IDE.
 - **VIEW-01 (E-Ink Status Block):** Glanceable paper-white screen for live run counts, eval pass rates, and incoming MPP payouts.
 
-## Founding Angel Cohort #1 ($10,000+ YC SAFE · $250k+ Target)
+## The Founding 25 Co-Creators ($2,500 All-In · 25 Seats Max)
 
-- **Founding Angel / Co-Creator ($10,000+ YC Post-Money SAFE):** Limited to 25 founding angels ($250k+ cohort target; larger checks welcome). You get shares in the company, value back in Batch #1 Rev 01 hardware + MCP/MPP network credits, and the 4-week live build-along + meta talk so you know how to build stuff like this too.
+- **Founding 25 Co-Creator ($2,500):** Limited to 25 builders. Includes a Day-1 Intech Grid tactile desk rig shipped Week 1, a finished Batch #1 Rev 01 custom hardware kit co-built in Shenzhen, full Software Suite access + Founding Mesh Credits, and the 4-week live build-along.
 
 ## Sections
 
