@@ -407,7 +407,7 @@
       var q = new URLSearchParams(location.search);
       var tok = q.get('review');
       if (!tok) return;
-      var api = q.get('api') || (location.hostname === '127.0.0.1' || location.hostname === 'localhost' ? 'http://127.0.0.1:8796' : 'https://soon-defense-revelation-single.trycloudflare.com');
+      var api = q.get('api') || (location.hostname === '127.0.0.1' || location.hostname === 'localhost' ? 'http://127.0.0.1:8796' : 'https://viewer-emphasis-seminar-sleeps.trycloudflare.com');
       window.__MA_REVIEW = { token: tok, api: api };
       var s = document.createElement('script');
       s.src = 'assets/review-bubble.js';
