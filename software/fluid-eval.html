@@ -199,6 +199,44 @@
   .bp-path { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--orange-text); }
   .bp-role { font-size: 14px; color: var(--fg-muted); line-height: 1.45; }
 
+  /* Seed Networks & Catalog (The Mesh) */
+  .seed-net-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 32px; }
+  .seed-net-card {
+    padding: 22px; display: flex; flex-direction: column; gap: 10px;
+    cursor: pointer; text-align: left; width: 100%;
+    transition: transform 120ms ease, border-color 120ms ease;
+  }
+  .seed-net-card:hover { transform: translate(-2px, -2px); }
+  .seed-net-card.is-active { border-color: var(--orange); box-shadow: 5px 5px 0 var(--orange); }
+  .seed-net-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .seed-net-domain { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--orange-text); }
+  .seed-net-name { font-size: 24px; font-weight: 700; letter-spacing: -0.025em; }
+  .seed-net-aud { font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .seed-net-desc { font-size: 14.5px; line-height: 1.5; color: var(--fg-muted); }
+
+  .catalog-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+  .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filter-pill {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 700; text-transform: uppercase;
+    padding: 8px 12px; background: var(--bg-card); color: var(--fg-primary);
+    border: 2px solid var(--border-strong); cursor: pointer;
+  }
+  .filter-pill.is-active { background: var(--orange); color: var(--charcoal); border-color: var(--charcoal); }
+  .catalog-search {
+    min-width: 240px; flex: 0 1 320px; padding: 9px 12px;
+    font-family: var(--font-mono); font-size: 12px;
+    background: var(--bg-card); color: var(--fg-primary);
+    border: 2px solid var(--border-strong);
+  }
+  .appliance-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .app-card { padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+  .app-card.is-hidden { display: none; }
+  .app-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 10px; font-weight: 700; text-transform: uppercase; }
+  .app-net { color: var(--orange-text); }
+  .app-mode { padding: 2px 6px; background: var(--bg-section-alt); border: 1px solid var(--border-strong); color: var(--fg-primary); }
+  .app-name { font-size: 16px; font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; }
+  .app-pitch { font-size: 13.5px; line-height: 1.45; color: var(--fg-muted); }
+
   /* Prev/Next */
 
   .pager-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
@@ -211,7 +249,7 @@
   .footer-bottom { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--rule-subtle); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); text-transform: uppercase; }
 
   @media (max-width: 960px) {
-    .hero-split, .highlights-grid, .layers-grid, .conn-grid, .blueprint-grid, .pager-grid { grid-template-columns: 1fr; }
+    .hero-split, .highlights-grid, .layers-grid, .conn-grid, .blueprint-grid, .pager-grid, .seed-net-grid, .appliance-grid { grid-template-columns: 1fr; }
     .header-nav { display: none; }
   }
 </style>
@@ -401,6 +439,8 @@ $ uvx fluid-eval agreement labels.jsonl --per-class</pre>
       </div>
     </section>
 
+    
+
     <section class="section section--dark" id="connections">
       <div class="container">
         <div class="section-kicker"><span class="kicker-dot"></span>SUITE INTERFACES</div>
@@ -535,6 +575,35 @@ $ uvx fluid-eval agreement labels.jsonl --per-class</pre>
         dd.classList.remove('is-open');
         trigger.setAttribute('aria-expanded', 'false');
       });
+    }
+
+    var grid = document.getElementById('appliance-grid');
+    if (grid) {
+      var activeNet = 'all';
+      var searchInput = document.getElementById('catalog-search');
+      var cards = Array.prototype.slice.call(grid.querySelectorAll('.app-card'));
+      var filterBtns = Array.prototype.slice.call(document.querySelectorAll('[data-net-filter]'));
+
+      function applyFilter() {
+        var q = (searchInput && searchInput.value || '').trim().toLowerCase();
+        cards.forEach(function (c) {
+          var matchNet = activeNet === 'all' || c.dataset.net === activeNet;
+          var matchQ = !q || (c.dataset.search || '').indexOf(q) !== -1;
+          c.classList.toggle('is-hidden', !(matchNet && matchQ));
+        });
+        filterBtns.forEach(function (b) {
+          b.classList.toggle('is-active', b.dataset.netFilter === activeNet);
+        });
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.dataset.netFilter;
+          activeNet = (btn.classList.contains('seed-net-card') && activeNet === target) ? 'all' : target;
+          applyFilter();
+        });
+      });
+      if (searchInput) searchInput.addEventListener('input', applyFilter);
     }
   })();
 </script>

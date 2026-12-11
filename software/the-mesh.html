@@ -199,6 +199,44 @@
   .bp-path { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--orange-text); }
   .bp-role { font-size: 14px; color: var(--fg-muted); line-height: 1.45; }
 
+  /* Seed Networks & Catalog (The Mesh) */
+  .seed-net-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 32px; }
+  .seed-net-card {
+    padding: 22px; display: flex; flex-direction: column; gap: 10px;
+    cursor: pointer; text-align: left; width: 100%;
+    transition: transform 120ms ease, border-color 120ms ease;
+  }
+  .seed-net-card:hover { transform: translate(-2px, -2px); }
+  .seed-net-card.is-active { border-color: var(--orange); box-shadow: 5px 5px 0 var(--orange); }
+  .seed-net-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .seed-net-domain { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--orange-text); }
+  .seed-net-name { font-size: 24px; font-weight: 700; letter-spacing: -0.025em; }
+  .seed-net-aud { font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .seed-net-desc { font-size: 14.5px; line-height: 1.5; color: var(--fg-muted); }
+
+  .catalog-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+  .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filter-pill {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 700; text-transform: uppercase;
+    padding: 8px 12px; background: var(--bg-card); color: var(--fg-primary);
+    border: 2px solid var(--border-strong); cursor: pointer;
+  }
+  .filter-pill.is-active { background: var(--orange); color: var(--charcoal); border-color: var(--charcoal); }
+  .catalog-search {
+    min-width: 240px; flex: 0 1 320px; padding: 9px 12px;
+    font-family: var(--font-mono); font-size: 12px;
+    background: var(--bg-card); color: var(--fg-primary);
+    border: 2px solid var(--border-strong);
+  }
+  .appliance-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .app-card { padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+  .app-card.is-hidden { display: none; }
+  .app-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 10px; font-weight: 700; text-transform: uppercase; }
+  .app-net { color: var(--orange-text); }
+  .app-mode { padding: 2px 6px; background: var(--bg-section-alt); border: 1px solid var(--border-strong); color: var(--fg-primary); }
+  .app-name { font-size: 16px; font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; }
+  .app-pitch { font-size: 13.5px; line-height: 1.45; color: var(--fg-muted); }
+
   /* Prev/Next */
 
   .pager-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
@@ -211,7 +249,7 @@
   .footer-bottom { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--rule-subtle); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); text-transform: uppercase; }
 
   @media (max-width: 960px) {
-    .hero-split, .highlights-grid, .layers-grid, .conn-grid, .blueprint-grid, .pager-grid { grid-template-columns: 1fr; }
+    .hero-split, .highlights-grid, .layers-grid, .conn-grid, .blueprint-grid, .pager-grid, .seed-net-grid, .appliance-grid { grid-template-columns: 1fr; }
     .header-nav { display: none; }
   }
 </style>
@@ -402,6 +440,637 @@ $ mesh publish ./invoice-triage --price 0.02 --visibility public</pre>
       </div>
     </section>
 
+    
+    <section class="section grid-bg" id="seed-networks">
+      <div class="container">
+        <div class="section-kicker"><span class="kicker-dot"></span>THE 4 SEED NETWORKS // KICKSTARTING THE MESH</div>
+        <h2 class="section-title">Four vertical networks seeding The Mesh on day one.</h2>
+        <p class="section-lead">Instead of launching an empty network, The Mesh opens with four real mini-networks—Maritime, Financial, Workloop, and Motherboard—stocked with <strong>61 trainable Appliances</strong> you can call, bridge, or fork immediately.</p>
+
+        <div class="seed-net-grid">
+          
+          
+          <button type="button" class="tactile-card seed-net-card" data-net-filter="maritime">
+            <div class="seed-net-top">
+              <span class="mono-tag mono-tag--sage">NET-01 // 12 APPLIANCES</span>
+              <span class="seed-net-domain">maritime.mesh</span>
+            </div>
+            <h3 class="seed-net-name">Maritime</h3>
+            <div class="seed-net-aud">Ship managers, registries, maritime lawyers & shared backoffice teams</div>
+            <p class="seed-net-desc">Shared backoffice intelligence and compliance infrastructure for maritime operations—fleet detention monitors, sanctions & dark-fleet screening, Panama Canal transit oracles, official letterhead/signature pipelines, and institutional email-archive Q&A.</p>
+          </button>
+          
+          
+          <button type="button" class="tactile-card seed-net-card" data-net-filter="financial">
+            <div class="seed-net-top">
+              <span class="mono-tag mono-tag--yellow">NET-02 // 15 APPLIANCES</span>
+              <span class="seed-net-domain">financial.mesh</span>
+            </div>
+            <h3 class="seed-net-name">Financial</h3>
+            <div class="seed-net-aud">Hedge funds, family offices, deal teams & cross-border sourcing operators</div>
+            <p class="seed-net-desc">Sourced research, diligence, and trade-margin intelligence—activist thesis stress-testers, cross-border beneficial-ownership graphs, LatAm bank/insurer solvency monitors, Shenzhen BOM/tariff pricers, and audit-proof bookkeeping.</p>
+          </button>
+          
+          
+          <button type="button" class="tactile-card seed-net-card" data-net-filter="workloop">
+            <div class="seed-net-top">
+              <span class="mono-tag mono-tag--orange">NET-03 // 28 APPLIANCES</span>
+              <span class="seed-net-domain">workloop.mesh</span>
+            </div>
+            <h3 class="seed-net-name">Workloop</h3>
+            <div class="seed-net-aud">AI builders, founders & high-agency productivity enthusiasts</div>
+            <p class="seed-net-desc">The builder & productivity commons—brand-style CSS mimics, cognitive thinking instruments, tactile hardware agent cockpits, watch-once scrapers, self-healing eval factories, red-team decision councils, and personal signal digests.</p>
+          </button>
+          
+          
+          <button type="button" class="tactile-card seed-net-card" data-net-filter="motherboard">
+            <div class="seed-net-top">
+              <span class="mono-tag mono-tag--sage">NET-04 // 6 APPLIANCES</span>
+              <span class="seed-net-domain">motherboard.mesh</span>
+            </div>
+            <h3 class="seed-net-name">Motherboard</h3>
+            <div class="seed-net-aud">Moms & families running a calm, private household operating system</div>
+            <p class="seed-net-desc">Private Local-Node household appliances surfaced on calm kitchen e-ink blocks—school portal triage, helper hiring, kids safe bilingual video curation, health insurance claim autopilot, family photo routing, and dinner hosting.</p>
+          </button>
+          
+        </div>
+
+        <div class="catalog-bar">
+          <div class="filter-pills" id="catalog-filters">
+            <button type="button" class="filter-pill is-active" data-net-filter="all">All (61)</button>
+            
+            
+            <button type="button" class="filter-pill" data-net-filter="maritime">Maritime (12)</button>
+            
+            
+            <button type="button" class="filter-pill" data-net-filter="financial">Financial (15)</button>
+            
+            
+            <button type="button" class="filter-pill" data-net-filter="workloop">Workloop (28)</button>
+            
+            
+            <button type="button" class="filter-pill" data-net-filter="motherboard">Motherboard (6)</button>
+            
+          </div>
+          <input type="search" id="catalog-search" class="catalog-search" placeholder="Filter appliances, skills, or use cases..." aria-label="Filter seeded appliances">
+        </div>
+
+        <div class="appliance-grid" id="appliance-grid">
+          
+          <article class="tactile-card app-card" data-net="workloop" data-search="brand-style css & component mimic drop in a customer's website url or screenshots and auto-generate their exact css tokens, tailwind theme, and matching ui components so your b2b app white-labels itself to every enterprise customer. workloop hosted mesh node + pack">
+            <div class="app-top">
+              <span class="app-net">WORKLOOP.MESH</span>
+              <span class="app-mode">Hosted Mesh Node + Pack</span>
+            </div>
+            <h3 class="app-name">Brand-Style CSS & Component Mimic</h3>
+            <p class="app-pitch">Drop in a customer's website URL or screenshots and auto-generate their exact CSS tokens, Tailwind theme, and matching UI components so your B2B app white-labels itself to every enterprise customer.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="maritime" data-search="institutional archive-to-expert oracle ingest 5–10 years of a team's retained email archive (like segumar hk) into a source-cited expert that answers technical/regulatory questions with exact historical precedent—never inventing policy. maritime train-your-own pack">
+            <div class="app-top">
+              <span class="app-net">MARITIME.MESH</span>
+              <span class="app-mode">Train-Your-Own Pack</span>
+            </div>
+            <h3 class="app-name">Institutional Archive-to-Expert Oracle</h3>
+            <p class="app-pitch">Ingest 5–10 years of a team's retained email archive (like Segumar HK) into a source-cited expert that answers technical/regulatory questions with exact historical precedent—never inventing policy.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="workloop" data-search="whatsapp history dictionary & style twin index your personal whatsapp history into a living per-contact slang dictionary, tone profile, and relationship memory—powering voice dictation cleanup, language switching, and gift/context recall. workloop train-your-own pack (local)">
+            <div class="app-top">
+              <span class="app-net">WORKLOOP.MESH</span>
+              <span class="app-mode">Train-Your-Own Pack (Local)</span>
+            </div>
+            <h3 class="app-name">WhatsApp History Dictionary & Style Twin</h3>
+            <p class="app-pitch">Index your personal WhatsApp history into a living per-contact slang dictionary, tone profile, and relationship memory—powering voice dictation cleanup, language switching, and gift/context recall.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="workloop" data-search="cognitive instruments as a service expose your entire suite of structured thinking moves—hlq, dimensionalize, antithesize, inductify, metaphorization, rhyme, handlize, future tokens—as composable mcp tools any agent or founder can chain. workloop hosted mesh node">
+            <div class="app-top">
+              <span class="app-net">WORKLOOP.MESH</span>
+              <span class="app-mode">Hosted Mesh Node</span>
+            </div>
+            <h3 class="app-name">Cognitive Instruments as a Service</h3>
+            <p class="app-pitch">Expose your entire suite of structured thinking moves—HLQ, Dimensionalize, Antithesize, Inductify, Metaphorization, Rhyme, Handlize, Future Tokens—as composable MCP tools any agent or founder can chain.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="workloop" data-search="competitor ad-to-reel studio monitor competitors' winning meta ads, dissect their hooks/pacing/visuals, and deterministically render brand-matched 9:16 reels ready to test. workloop hosted mesh node">
+            <div class="app-top">
+              <span class="app-net">WORKLOOP.MESH</span>
+              <span class="app-mode">Hosted Mesh Node</span>
+            </div>
+            <h3 class="app-name">Competitor Ad-to-Reel Studio</h3>
+            <p class="app-pitch">Monitor competitors' winning Meta ads, dissect their hooks/pacing/visuals, and deterministically render brand-matched 9:16 Reels ready to test.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="financial" data-search="shenzhen & canton fair sourcing agent drop a product photo or spec -> searches taobao/1688, canton fair exhibitors, and qcc/baidu corporate registries to return verified manufacturers, real post-coupon unit prices, and hk landed cost. financial hosted mesh node">
+            <div class="app-top">
+              <span class="app-net">FINANCIAL.MESH</span>
+              <span class="app-mode">Hosted Mesh Node</span>
+            </div>
+            <h3 class="app-name">Shenzhen & Canton Fair Sourcing Agent</h3>
+            <p class="app-pitch">Drop a product photo or spec -> searches Taobao/1688, Canton Fair exhibitors, and QCC/Baidu corporate registries to return verified manufacturers, real post-coupon unit prices, and HK landed cost.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="workloop" data-search="public mind / expert synthesizer give it any prolific public writer/engineer (like tptacek on hn, buffett letters, stripe letters) and get a strictly evidence-backed advisor that critiques your architecture/memo using only their documented takes. workloop hosted mesh node">
+            <div class="app-top">
+              <span class="app-net">WORKLOOP.MESH</span>
+              <span class="app-mode">Hosted Mesh Node</span>
+            </div>
+            <h3 class="app-name">Public Mind / Expert Synthesizer</h3>
+            <p class="app-pitch">Give it any prolific public writer/engineer (like tptacek on HN, Buffett letters, Stripe letters) and get a strictly evidence-backed advisor that critiques your architecture/memo using only their documented takes.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="financial" data-search="cross-border company dd & ownership graph combine hk companies registry, panadata (latam), qcc/baidu (china), and public filings into one sourced ownership & beneficial-controller graph. financial hosted mesh node">
+            <div class="app-top">
+              <span class="app-net">FINANCIAL.MESH</span>
+              <span class="app-mode">Hosted Mesh Node</span>
+            </div>
+            <h3 class="app-name">Cross-Border Company DD & Ownership Graph</h3>
+            <p class="app-pitch">Combine HK Companies Registry, Panadata (LatAm), QCC/Baidu (China), and public filings into one sourced ownership & beneficial-controller graph.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="maritime" data-search="any-form intake & calibrated pdf filler upload any messy government, bank, or insurance pdf (fillable, garbled, or flat scan) + a messy folder of ids/docs -> extracts facts, verifies ambiguities, and returns a pixel-calibrated filled pdf. maritime hosted mesh node">
+            <div class="app-top">
+              <span class="app-net">MARITIME.MESH</span>
+              <span class="app-mode">Hosted Mesh Node</span>
+            </div>
+            <h3 class="app-name">Any-Form Intake & Calibrated PDF Filler</h3>
+            <p class="app-pitch">Upload any messy government, bank, or insurance PDF (fillable, garbled, or flat scan) + a messy folder of IDs/docs -> extracts facts, verifies ambiguities, and returns a pixel-calibrated filled PDF.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="workloop" data-search="universal social & video link reader pass any login-walled x/twitter thread, instagram reel, linkedin post, or youtube video -> fetches via apify/yt-dlp, transcribes audio, archives raw provenance, and returns a clean idea graph. workloop hosted mesh node">
+            <div class="app-top">
+              <span class="app-net">WORKLOOP.MESH</span>
+              <span class="app-mode">Hosted Mesh Node</span>
+            </div>
+            <h3 class="app-name">Universal Social & Video Link Reader</h3>
+            <p class="app-pitch">Pass any login-walled X/Twitter thread, Instagram Reel, LinkedIn post, or YouTube video -> fetches via Apify/yt-dlp, transcribes audio, archives raw provenance, and returns a clean idea graph.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="workloop" data-search="ambient meeting-to-action stage records mac mic + system audio live, streams scribe v2 transcript with real-time margin notes on a side screen/tv, and converts commitments into todoist tasks & follow-up email drafts. workloop train-your-own pack (local)">
+            <div class="app-top">
+              <span class="app-net">WORKLOOP.MESH</span>
+              <span class="app-mode">Train-Your-Own Pack (Local)</span>
+            </div>
+            <h3 class="app-name">Ambient Meeting-to-Action Stage</h3>
+            <p class="app-pitch">Records Mac mic + system audio live, streams Scribe v2 transcript with real-time margin notes on a side screen/TV, and converts commitments into Todoist tasks & follow-up email drafts.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="workloop" data-search="universal tactile ai cockpit turns any intech grid / midi controller into a live control deck for coding agents (claude/codex/antigravity): fader selects model/thinking effort, buttons switch threads, rotary knob scrubs history, ptt dictates. workloop open pack + hardware">
+            <div class="app-top">
+              <span class="app-net">WORKLOOP.MESH</span>
+              <span class="app-mode">Open Pack + Hardware</span>
+            </div>
+            <h3 class="app-name">Universal Tactile AI Cockpit</h3>
+            <p class="app-pitch">Turns any Intech Grid / MIDI controller into a live control deck for coding agents (Claude/Codex/Antigravity): fader selects model/thinking effort, buttons switch threads, rotary knob scrubs history, PTT dictates.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="motherboard" data-search="apple photos auto-triage & document router indexes your apple photos library locally, detects business cards, receipts, whiteboards, and contracts, routes them to the right intake pipeline, and never uploads raw family photos. motherboard train-your-own pack (local)">
+            <div class="app-top">
+              <span class="app-net">MOTHERBOARD.MESH</span>
+              <span class="app-mode">Train-Your-Own Pack (Local)</span>
+            </div>
+            <h3 class="app-name">Apple Photos Auto-Triage & Document Router</h3>
+            <p class="app-pitch">Indexes your Apple Photos library locally, detects business cards, receipts, whiteboards, and contracts, routes them to the right intake pipeline, and never uploads raw family photos.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="motherboard" data-search="local wine & arbitrage deal radar scrapes local wine shop promos (watson's wine, etc.), cross-references vivino ratings & price history, and alerts you only when a 4.2+ bottle drops below fair value. motherboard hosted mesh node">
+            <div class="app-top">
+              <span class="app-net">MOTHERBOARD.MESH</span>
+              <span class="app-mode">Hosted Mesh Node</span>
+            </div>
+            <h3 class="app-name">Local Wine & Arbitrage Deal Radar</h3>
+            <p class="app-pitch">Scrapes local wine shop promos (Watson's Wine, etc.), cross-references Vivino ratings & price history, and alerts you only when a 4.2+ bottle drops below fair value.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="workloop" data-search="personal event & warm-intro radar sweeps your calendar, multiple email inboxes, hksoa circulars, and linkedin posts to build a source-backed list of upcoming events worth attending + dated conversation hooks for everyone going. workloop train-your-own pack (local)">
+            <div class="app-top">
+              <span class="app-net">WORKLOOP.MESH</span>
+              <span class="app-mode">Train-Your-Own Pack (Local)</span>
+            </div>
+            <h3 class="app-name">Personal Event & Warm-Intro Radar</h3>
+            <p class="app-pitch">Sweeps your calendar, multiple email inboxes, HKSOA circulars, and LinkedIn posts to build a source-backed list of upcoming events worth attending + dated conversation hooks for everyone going.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="maritime" data-search="live psc detention & fleet risk monitor monitors tokyo mou, paris mou, and apcis detentions + equasis/ihs ownership graphs to alert ship managers, insurers, or registries the moment a sister vessel gets detained. maritime hosted mesh node">
+            <div class="app-top">
+              <span class="app-net">MARITIME.MESH</span>
+              <span class="app-mode">Hosted Mesh Node</span>
+            </div>
+            <h3 class="app-name">Live PSC Detention & Fleet Risk Monitor</h3>
+            <p class="app-pitch">Monitors Tokyo MOU, Paris MOU, and APCIS detentions + Equasis/IHS ownership graphs to alert ship managers, insurers, or registries the moment a sister vessel gets detained.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="workloop" data-search="high-stakes message & nvc diplomat paste a frustrated draft (or speak it via ptt) -> flags judgmental/harsh phrasing and rewrites it into calm, firm nonviolent communication or formal diplomatic tone before you hit send. workloop hosted mesh node + pack">
+            <div class="app-top">
+              <span class="app-net">WORKLOOP.MESH</span>
+              <span class="app-mode">Hosted Mesh Node + Pack</span>
+            </div>
+            <h3 class="app-name">High-Stakes Message & NVC Diplomat</h3>
+            <p class="app-pitch">Paste a frustrated draft (or speak it via PTT) -> flags judgmental/harsh phrasing and rewrites it into calm, firm Nonviolent Communication or formal diplomatic tone before you hit send.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="maritime" data-search="auditor & regulator correspondence vault ingests scattered auditor questions and approved replies from email/whatsapp into a clean, versioned q&a knowledge base so future audits reuse verified answers in seconds. maritime train-your-own pack (b2b)">
+            <div class="app-top">
+              <span class="app-net">MARITIME.MESH</span>
+              <span class="app-mode">Train-Your-Own Pack (B2B)</span>
+            </div>
+            <h3 class="app-name">Auditor & Regulator Correspondence Vault</h3>
+            <p class="app-pitch">Ingests scattered auditor questions and approved replies from email/WhatsApp into a clean, versioned Q&A knowledge base so future audits reuse verified answers in seconds.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="financial" data-search="activist short & thesis stress-tester pulls sec xbrl financials, computes owner earnings & revenue concentration, then writes the sharpest adversarial short thesis backed by filings & transcripts. financial hosted mesh node">
+            <div class="app-top">
+              <span class="app-net">FINANCIAL.MESH</span>
+              <span class="app-mode">Hosted Mesh Node</span>
+            </div>
+            <h3 class="app-name">Activist Short & Thesis Stress-Tester</h3>
+            <p class="app-pitch">Pulls SEC XBRL financials, computes owner earnings & revenue concentration, then writes the sharpest adversarial short thesis backed by filings & transcripts.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="financial" data-search="vendor & pep beneficial-ownership tender graph automatically links municipal/government tender winners to shell companies, shared directors, and beneficial owners across panadata, hk cr, and qcc. financial hosted mesh node">
+            <div class="app-top">
+              <span class="app-net">FINANCIAL.MESH</span>
+              <span class="app-mode">Hosted Mesh Node</span>
+            </div>
+            <h3 class="app-name">Vendor & PEP Beneficial-Ownership Tender Graph</h3>
+            <p class="app-pitch">Automatically links municipal/government tender winners to shell companies, shared directors, and beneficial owners across Panadata, HK CR, and QCC.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="financial" data-search="zero-touch monthly close & audit-proof bookkeeper reconciles multi-bank statements, payment emails, and receipt pdfs, then auto-assembles an auditor-ready evidence binder with q&a precedent. financial train-your-own pack (smb)">
+            <div class="app-top">
+              <span class="app-net">FINANCIAL.MESH</span>
+              <span class="app-mode">Train-Your-Own Pack (SMB)</span>
+            </div>
+            <h3 class="app-name">Zero-Touch Monthly Close & Audit-Proof Bookkeeper</h3>
+            <p class="app-pitch">Reconciles multi-bank statements, payment emails, and receipt PDFs, then auto-assembles an auditor-ready evidence binder with Q&A precedent.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="workloop" data-search="physical approval deck for background agents streams every blocked approval, pr decision, and question from background claude/codex/antigravity agents straight to your desk buttons + vsn1 lcd. workloop open pack + hardware">
+            <div class="app-top">
+              <span class="app-net">WORKLOOP.MESH</span>
+              <span class="app-mode">Open Pack + Hardware</span>
+            </div>
+            <h3 class="app-name">Physical Approval Deck for Background Agents</h3>
+            <p class="app-pitch">Streams every blocked approval, PR decision, and question from background Claude/Codex/Antigravity agents straight to your desk buttons + VSN1 LCD.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="workloop" data-search="founder energy & calendar guardian correlates your hrv/recovery trends with *which meetings, work blocks, and habits* drain vs. workloop train-your-own pack (local)">
+            <div class="app-top">
+              <span class="app-net">WORKLOOP.MESH</span>
+              <span class="app-mode">Train-Your-Own Pack (Local)</span>
+            </div>
+            <h3 class="app-name">Founder Energy & Calendar Guardian</h3>
+            <p class="app-pitch">Correlates your HRV/recovery trends with *which meetings, work blocks, and habits* drain vs.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="financial" data-search="tariff, hs-code & landed-margin optimizer audits supplier boms, taobao/canton fair quotes, and customs manifests to catch misclassified hs codes, omitted items, and duty savings. financial hosted mesh node">
+            <div class="app-top">
+              <span class="app-net">FINANCIAL.MESH</span>
+              <span class="app-mode">Hosted Mesh Node</span>
+            </div>
+            <h3 class="app-name">Tariff, HS-Code & Landed-Margin Optimizer</h3>
+            <p class="app-pitch">Audits supplier BOMs, Taobao/Canton Fair quotes, and customs manifests to catch misclassified HS codes, omitted items, and duty savings.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="workloop" data-search="instant white-label client portal generator give it a client's website url + any csv/parquet dataset -> outputs a live, interactive client data portal wearing *their* exact brand css and components. workloop hosted mesh node">
+            <div class="app-top">
+              <span class="app-net">WORKLOOP.MESH</span>
+              <span class="app-mode">Hosted Mesh Node</span>
+            </div>
+            <h3 class="app-name">Instant White-Label Client Portal Generator</h3>
+            <p class="app-pitch">Give it a client's website URL + any CSV/Parquet dataset -> outputs a live, interactive client data portal wearing *their* exact brand CSS and components.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="workloop" data-search="watch-once browser-to-scraper factory record yourself clicking through any js-heavy or login-gated portal once -> compiles into a clean, repeatable scraper node (parquet + manifest.json + js-bridge api hook) with built-in cost attribution. workloop hosted mesh node + pack">
+            <div class="app-top">
+              <span class="app-net">WORKLOOP.MESH</span>
+              <span class="app-mode">Hosted Mesh Node + Pack</span>
+            </div>
+            <h3 class="app-name">Watch-Once Browser-to-Scraper Factory</h3>
+            <p class="app-pitch">Record yourself clicking through any JS-heavy or login-gated portal once -> compiles into a clean, repeatable scraper Node (Parquet + manifest.json + JS-bridge API hook) with built-in cost attribution.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="maritime" data-search="private m&a & roll-up target engine continuously builds a target universe for niche industry roll-ups (shipping agencies, corporate services, insurance brokers): maps client books, owner succession signals, and public filings into ranked acquisition dossiers. maritime hosted mesh node">
+            <div class="app-top">
+              <span class="app-net">MARITIME.MESH</span>
+              <span class="app-mode">Hosted Mesh Node</span>
+            </div>
+            <h3 class="app-name">Private M&A & Roll-Up Target Engine</h3>
+            <p class="app-pitch">Continuously builds a target universe for niche industry roll-ups (shipping agencies, corporate services, insurance brokers): maps client books, owner succession signals, and public filings into ranked acquisition dossiers.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="financial" data-search="wechat ↔ whatsapp cross-border factory bridge unifies chaotic shenzhen supplier threads on wechat with global buyer/team threads on whatsapp—auto-translating slang/specs, tracking sample/bom promises, and flagging delays before shipping deadlines. financial train-your-own pack + node">
+            <div class="app-top">
+              <span class="app-net">FINANCIAL.MESH</span>
+              <span class="app-mode">Train-Your-Own Pack + Node</span>
+            </div>
+            <h3 class="app-name">WeChat ↔ WhatsApp Cross-Border Factory Bridge</h3>
+            <p class="app-pitch">Unifies chaotic Shenzhen supplier threads on WeChat with global buyer/team threads on WhatsApp—auto-translating slang/specs, tracking sample/BOM promises, and flagging delays before shipping deadlines.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="financial" data-search="nfx network-effects & moat teardown drop any startup url or pitch deck -> systematically scores its real network effects (nfx taxonomy), switching costs, unit economics, and weakest assumptions using dimensionalize + antithesize. financial hosted mesh node">
+            <div class="app-top">
+              <span class="app-net">FINANCIAL.MESH</span>
+              <span class="app-mode">Hosted Mesh Node</span>
+            </div>
+            <h3 class="app-name">NFX Network-Effects & Moat Teardown</h3>
+            <p class="app-pitch">Drop any startup URL or pitch deck -> systematically scores its real network effects (NFX taxonomy), switching costs, unit economics, and weakest assumptions using Dimensionalize + Antithesize.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="workloop" data-search="pinboard + rss + video daily idea graph ingests your unread pinboard bookmarks, rss feeds, and youtube/x links -> transcribes, deduplicates, and renders a 5-minute daily visual idea graph ranked by *your* historical taste. workloop train-your-own pack + node">
+            <div class="app-top">
+              <span class="app-net">WORKLOOP.MESH</span>
+              <span class="app-mode">Train-Your-Own Pack + Node</span>
+            </div>
+            <h3 class="app-name">Pinboard + RSS + Video Daily Idea Graph</h3>
+            <p class="app-pitch">Ingests your unread Pinboard bookmarks, RSS feeds, and YouTube/X links -> transcribes, deduplicates, and renders a 5-minute daily visual idea graph ranked by *your* historical taste.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="workloop" data-search="warm-intro & relationship intelligence engine give it a target person or company -> pulls their recent linkedin posts, hn comments, past namecards, and shared email history to craft a hyper-specific, zero-cringe warm outreach note. workloop train-your-own pack (local)">
+            <div class="app-top">
+              <span class="app-net">WORKLOOP.MESH</span>
+              <span class="app-mode">Train-Your-Own Pack (Local)</span>
+            </div>
+            <h3 class="app-name">Warm-Intro & Relationship Intelligence Engine</h3>
+            <p class="app-pitch">Give it a target person or company -> pulls their recent LinkedIn posts, HN comments, past namecards, and shared email history to craft a hyper-specific, zero-cringe warm outreach note.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="workloop" data-search="ambient musical & led desk telemetry turns silent background mesh events (incoming mpp payout, eval pass, detention alert, urgent email) into subtle musical chimes, haptic ticks, and color-coded led pulses on your desk blocks—zero slack notification fatigue. workloop open pack + hardware">
+            <div class="app-top">
+              <span class="app-net">WORKLOOP.MESH</span>
+              <span class="app-mode">Open Pack + Hardware</span>
+            </div>
+            <h3 class="app-name">Ambient Musical & LED Desk Telemetry</h3>
+            <p class="app-pitch">Turns silent background Mesh events (incoming MPP payout, eval pass, detention alert, urgent email) into subtle musical chimes, haptic ticks, and color-coded LED pulses on your desk blocks—zero Slack notification fatigue.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="maritime" data-search="panama canal & chokepoint transit oracle tracks live panama canal transit queues, draft restrictions, booking slot costs, and vessel-class wait times—exposed as a pay-per-query mcp node for charterers, brokers, and commodity desks. maritime hosted mesh node">
+            <div class="app-top">
+              <span class="app-net">MARITIME.MESH</span>
+              <span class="app-mode">Hosted Mesh Node</span>
+            </div>
+            <h3 class="app-name">Panama Canal & Chokepoint Transit Oracle</h3>
+            <p class="app-pitch">Tracks live Panama Canal transit queues, draft restrictions, booking slot costs, and vessel-class wait times—exposed as a pay-per-query MCP Node for charterers, brokers, and commodity desks.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="workloop" data-search="audited disposable browser node (baas) gives any coding or research agent on the mesh a clean, geo-routed, disposable remote browser inside an isolated sandbox—with strict domain allowlists, proxy rotation, and full replay/screenshot audit logs. workloop hosted mesh node">
+            <div class="app-top">
+              <span class="app-net">WORKLOOP.MESH</span>
+              <span class="app-mode">Hosted Mesh Node</span>
+            </div>
+            <h3 class="app-name">Audited Disposable Browser Node (BaaS)</h3>
+            <p class="app-pitch">Gives any coding or research agent on The Mesh a clean, geo-routed, disposable remote browser inside an isolated sandbox—with strict domain allowlists, proxy rotation, and full replay/screenshot audit logs.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="financial" data-search="hardware bom-to-shenzhen landed-cost estimator upload a kicad bom + enclosure dims -> auto-prices lcsc, jlcpcb pcba, jlc3dp, and taobao components, flags single-source ic risks, and outputs a realistic batch #1 landed unit-cost table. financial hosted mesh node">
+            <div class="app-top">
+              <span class="app-net">FINANCIAL.MESH</span>
+              <span class="app-mode">Hosted Mesh Node</span>
+            </div>
+            <h3 class="app-name">Hardware BOM-to-Shenzhen Landed-Cost Estimator</h3>
+            <p class="app-pitch">Upload a KiCad BOM + enclosure dims -> auto-prices LCSC, JLCPCB PCBA, JLC3DP, and Taobao components, flags single-source IC risks, and outputs a realistic Batch #1 landed unit-cost table.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="workloop" data-search="voice-to-interactive-deck & diagram studio talk through a messy product thesis or paste a markdown spec -> generates a clean interactive html deck, mermaid architecture diagrams, and one-page web concept in your exact design system. workloop hosted mesh node + pack">
+            <div class="app-top">
+              <span class="app-net">WORKLOOP.MESH</span>
+              <span class="app-mode">Hosted Mesh Node + Pack</span>
+            </div>
+            <h3 class="app-name">Voice-to-Interactive-Deck & Diagram Studio</h3>
+            <p class="app-pitch">Talk through a messy product thesis or paste a Markdown spec -> generates a clean interactive HTML deck, Mermaid architecture diagrams, and one-page web concept in your exact design system.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="motherboard" data-search="one-tap dinner & guest-list concierge creates personalized doodle-style availability links for dinners or salons, tracks rsvps via whatsapp/email, balances seating, and builds a 1-page pre-dinner cheat sheet on every guest. motherboard train-your-own pack + node">
+            <div class="app-top">
+              <span class="app-net">MOTHERBOARD.MESH</span>
+              <span class="app-mode">Train-Your-Own Pack + Node</span>
+            </div>
+            <h3 class="app-name">One-Tap Dinner & Guest-List Concierge</h3>
+            <p class="app-pitch">Creates personalized Doodle-style availability links for dinners or salons, tracks RSVPs via WhatsApp/email, balances seating, and builds a 1-page pre-dinner cheat sheet on every guest.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="workloop" data-search="weekly personal p&l & blind-spot mirror every friday, privately reads your git commits, calendar, voice memos, todoist completions, and agent sessions to generate an honest plan-vs-reality p&l and surface recurring behavioral loops. workloop train-your-own pack (local)">
+            <div class="app-top">
+              <span class="app-net">WORKLOOP.MESH</span>
+              <span class="app-mode">Train-Your-Own Pack (Local)</span>
+            </div>
+            <h3 class="app-name">Weekly Personal P&L & Blind-Spot Mirror</h3>
+            <p class="app-pitch">Every Friday, privately reads your git commits, calendar, voice memos, Todoist completions, and agent sessions to generate an honest plan-vs-reality P&L and surface recurring behavioral loops.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="workloop" data-search="bilingual business & negotiation phrase coach focuses on high-stakes real conversations (shenzhen factory negotiation, hk dinners, latam officials)—captures what you actually struggled to say and drills natural, high-status phrasing via anki + esp32 audio. workloop train-your-own pack + hardware">
+            <div class="app-top">
+              <span class="app-net">WORKLOOP.MESH</span>
+              <span class="app-mode">Train-Your-Own Pack + Hardware</span>
+            </div>
+            <h3 class="app-name">Bilingual Business & Negotiation Phrase Coach</h3>
+            <p class="app-pitch">Focuses on high-stakes real conversations (Shenzhen factory negotiation, HK dinners, LatAm officials)—captures what you actually struggled to say and drills natural, high-status phrasing via Anki + ESP32 audio.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="financial" data-search="living deal-term & negotiation playbook turns every lease, msa, supplier quote, and term sheet you've ever negotiated into a structured deal playbook with your exact walk-away lines and auto-drafted counter-clauses. financial train-your-own pack + node">
+            <div class="app-top">
+              <span class="app-net">FINANCIAL.MESH</span>
+              <span class="app-mode">Train-Your-Own Pack + Node</span>
+            </div>
+            <h3 class="app-name">Living Deal-Term & Negotiation Playbook</h3>
+            <p class="app-pitch">Turns every lease, MSA, supplier quote, and term sheet you've ever negotiated into a structured Deal Playbook with your exact walk-away lines and auto-drafted counter-clauses.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="workloop" data-search="production-trace self-healing eval factory watches live signoz traces and user complaints in whatsapp/email, automatically mines failing runs into fluid eval cards, generates linter/prompt patches, and gates deploys on agreement rate. workloop hosted mesh node + pack">
+            <div class="app-top">
+              <span class="app-net">WORKLOOP.MESH</span>
+              <span class="app-mode">Hosted Mesh Node + Pack</span>
+            </div>
+            <h3 class="app-name">Production-Trace Self-Healing Eval Factory</h3>
+            <p class="app-pitch">Watches live SigNoz traces and user complaints in WhatsApp/email, automatically mines failing runs into Fluid Eval cards, generates linter/prompt patches, and gates deploys on agreement rate.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="motherboard" data-search="motherboard — the calm family os one private local node appliance running the whole household—school portals, helper hiring, bills, family calendar, recipes, and weekend plans—surfaced on a calm kitchen e-ink block. motherboard train-your-own pack + e-ink">
+            <div class="app-top">
+              <span class="app-net">MOTHERBOARD.MESH</span>
+              <span class="app-mode">Train-Your-Own Pack + E-Ink</span>
+            </div>
+            <h3 class="app-name">Motherboard — The Calm Family OS</h3>
+            <p class="app-pitch">One private Local Node appliance running the whole household—school portals, helper hiring, bills, family calendar, recipes, and weekend plans—surfaced on a calm kitchen e-ink block.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="motherboard" data-search="kids safe-video & bilingual curator downloads, screens, and curates calm, ad-free, bilingual (en/es/zh) video playlists for kids—scoring pacing and educational value so zero algorithmic junk ever reaches the screen. motherboard train-your-own pack (local)">
+            <div class="app-top">
+              <span class="app-net">MOTHERBOARD.MESH</span>
+              <span class="app-mode">Train-Your-Own Pack (Local)</span>
+            </div>
+            <h3 class="app-name">Kids Safe-Video & Bilingual Curator</h3>
+            <p class="app-pitch">Downloads, screens, and curates calm, ad-free, bilingual (EN/ES/ZH) video playlists for kids—scoring pacing and educational value so zero algorithmic junk ever reaches the screen.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="financial" data-search="rent-vs-buy & building yield scanner scrapes residential/commercial rental listings, cross-checks municipal building permits and property registry ownership, and calculates real net cap rates and hidden maintenance risks. financial hosted mesh node">
+            <div class="app-top">
+              <span class="app-net">FINANCIAL.MESH</span>
+              <span class="app-mode">Hosted Mesh Node</span>
+            </div>
+            <h3 class="app-name">Rent-vs-Buy & Building Yield Scanner</h3>
+            <p class="app-pitch">Scrapes residential/commercial rental listings, cross-checks municipal building permits and property registry ownership, and calculates real net cap rates and hidden maintenance risks.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="financial" data-search="latam bank, insurer & co-op solvency monitor scrapes regulated quarterly filings across panama banks (sbp), securities issuers (smv), insurers, and co-ops (ipacoop) into clean comparative league tables, capital-ratio alerts, and m&a screens. financial hosted mesh node">
+            <div class="app-top">
+              <span class="app-net">FINANCIAL.MESH</span>
+              <span class="app-mode">Hosted Mesh Node</span>
+            </div>
+            <h3 class="app-name">LatAm Bank, Insurer & Co-op Solvency Monitor</h3>
+            <p class="app-pitch">Scrapes regulated quarterly filings across Panama banks (SBP), securities issuers (SMV), insurers, and co-ops (IPACOOP) into clean comparative league tables, capital-ratio alerts, and M&A screens.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="workloop" data-search="tactile 80mm morning briefing printer every morning at 7 am, prints a crisp 80mm thermal paper slip on your desk with your top 3 priorities, meetings, one sharp reflection question, and a tiny ascii progress bar—start the day without touching a phone. workloop open pack + hardware">
+            <div class="app-top">
+              <span class="app-net">WORKLOOP.MESH</span>
+              <span class="app-mode">Open Pack + Hardware</span>
+            </div>
+            <h3 class="app-name">Tactile 80mm Morning Briefing Printer</h3>
+            <p class="app-pitch">Every morning at 7 AM, prints a crisp 80mm thermal paper slip on your desk with your top 3 priorities, meetings, one sharp reflection question, and a tiny ASCII progress bar—start the day without touching a phone.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="maritime" data-search="voice-to-signed-letterhead document engine speak what formal letter, certificate, or resolution you need -> generates exact institutional letterhead pdf (en/es), assigns a sequential registry number, stages electronic signature, and archives the signed copy. maritime train-your-own pack (b2b)">
+            <div class="app-top">
+              <span class="app-net">MARITIME.MESH</span>
+              <span class="app-mode">Train-Your-Own Pack (B2B)</span>
+            </div>
+            <h3 class="app-name">Voice-to-Signed-Letterhead Document Engine</h3>
+            <p class="app-pitch">Speak what formal letter, certificate, or resolution you need -> generates exact institutional letterhead PDF (EN/ES), assigns a sequential registry number, stages electronic signature, and archives the signed copy.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="maritime" data-search="sanctions & dark-fleet vessel screener combines purpletrac, equasis, ihs, and psc detention databases to flag dark-fleet tankers, flag-hopping, shell-owner webs, and sanctions exposure in 30 seconds. maritime hosted mesh node">
+            <div class="app-top">
+              <span class="app-net">MARITIME.MESH</span>
+              <span class="app-mode">Hosted Mesh Node</span>
+            </div>
+            <h3 class="app-name">Sanctions & Dark-Fleet Vessel Screener</h3>
+            <p class="app-pitch">Combines PurpleTRAC, Equasis, IHS, and PSC detention databases to flag dark-fleet tankers, flag-hopping, shell-owner webs, and sanctions exposure in 30 seconds.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="maritime" data-search="energy, canal & dry-bulk freight signal desk fuses eia energy data, panama canal transit queues, clarksons market data, and dry-bulk intelligence into a live pay-per-query desk for commodity traders and shipbrokers. maritime hosted mesh node">
+            <div class="app-top">
+              <span class="app-net">MARITIME.MESH</span>
+              <span class="app-mode">Hosted Mesh Node</span>
+            </div>
+            <h3 class="app-name">Energy, Canal & Dry-Bulk Freight Signal Desk</h3>
+            <p class="app-pitch">Fuses EIA energy data, Panama Canal transit queues, Clarksons market data, and dry-bulk intelligence into a live pay-per-query desk for commodity traders and shipbrokers.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="motherboard" data-search="health insurance claim & doctor autopilot snap a photo of a clinic receipt -> checks your exact policy limits, finds in-network specialists nearby, fills the insurer's claim pdf automatically, and tracks payout status. motherboard train-your-own pack (local)">
+            <div class="app-top">
+              <span class="app-net">MOTHERBOARD.MESH</span>
+              <span class="app-mode">Train-Your-Own Pack (Local)</span>
+            </div>
+            <h3 class="app-name">Health Insurance Claim & Doctor Autopilot</h3>
+            <p class="app-pitch">Snap a photo of a clinic receipt -> checks your exact policy limits, finds in-network specialists nearby, fills the insurer's claim PDF automatically, and tracks payout status.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="financial" data-search="xiaohongshu trend-to-shenzhen oem radar detects breakout consumer & hardware products trending on xiaohongshu/douyin *before* they hit western social feeds, finds the exact factory on taobao/1688, checks western meta ad saturation, and prices a test batch. financial hosted mesh node">
+            <div class="app-top">
+              <span class="app-net">FINANCIAL.MESH</span>
+              <span class="app-mode">Hosted Mesh Node</span>
+            </div>
+            <h3 class="app-name">Xiaohongshu Trend-to-Shenzhen OEM Radar</h3>
+            <p class="app-pitch">Detects breakout consumer & hardware products trending on Xiaohongshu/Douyin *before* they hit Western social feeds, finds the exact factory on Taobao/1688, checks Western Meta ad saturation, and prices a test batch.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="financial" data-search="50-year shareholder letter wisdom oracle indexes decades of berkshire, stripe, amazon, and top fund letters into an okf knowledge base so founders and investors can test capital-allocation or pricing dilemmas against real historical precedent. financial hosted mesh node">
+            <div class="app-top">
+              <span class="app-net">FINANCIAL.MESH</span>
+              <span class="app-mode">Hosted Mesh Node</span>
+            </div>
+            <h3 class="app-name">50-Year Shareholder Letter Wisdom Oracle</h3>
+            <p class="app-pitch">Indexes decades of Berkshire, Stripe, Amazon, and top fund letters into an OKF knowledge base so founders and investors can test capital-allocation or pricing dilemmas against real historical precedent.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="maritime" data-search="team workflow bottleneck & automation spotter with explicit staff consent, samples periodic workflow screenshots and task logs to spot repetitive copy-paste bottlenecks—then outputs a ranked roi list of exact appliances to build next. maritime train-your-own pack (b2b)">
+            <div class="app-top">
+              <span class="app-net">MARITIME.MESH</span>
+              <span class="app-mode">Train-Your-Own Pack (B2B)</span>
+            </div>
+            <h3 class="app-name">Team Workflow Bottleneck & Automation Spotter</h3>
+            <p class="app-pitch">With explicit staff consent, samples periodic workflow screenshots and task logs to spot repetitive copy-paste bottlenecks—then outputs a ranked ROI list of exact Appliances to build next.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="financial" data-search="local regulatory & policy change radar tracks municipal decrees, national gazettes, legislative bills, and key political stakeholders in a target jurisdiction—translating dry legal notices into 'what changes for your business this week.' financial hosted mesh node">
+            <div class="app-top">
+              <span class="app-net">FINANCIAL.MESH</span>
+              <span class="app-mode">Hosted Mesh Node</span>
+            </div>
+            <h3 class="app-name">Local Regulatory & Policy Change Radar</h3>
+            <p class="app-pitch">Tracks municipal decrees, national gazettes, legislative bills, and key political stakeholders in a target jurisdiction—translating dry legal notices into 'what changes for your business this week.'</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="workloop" data-search="prose rhythm & anti-slop linter lints landing pages, investor memos, and essays for cadence, ai-slop clichés, and structural bloat—combining mechanical style checks with side-by-side sharp rewrites. workloop hosted mesh node">
+            <div class="app-top">
+              <span class="app-net">WORKLOOP.MESH</span>
+              <span class="app-mode">Hosted Mesh Node</span>
+            </div>
+            <h3 class="app-name">Prose Rhythm & Anti-Slop Linter</h3>
+            <p class="app-pitch">Lints landing pages, investor memos, and essays for cadence, AI-slop clichés, and structural bloat—combining mechanical style checks with side-by-side sharp rewrites.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="workloop" data-search="lateral-thinking & metaphor studio when analytical frameworks hit a wall, uses cross-domain rhymes, structural metaphors, and symbolic prompts to force unexpected angles on a product, brand, or life decision. workloop hosted mesh node">
+            <div class="app-top">
+              <span class="app-net">WORKLOOP.MESH</span>
+              <span class="app-mode">Hosted Mesh Node</span>
+            </div>
+            <h3 class="app-name">Lateral-Thinking & Metaphor Studio</h3>
+            <p class="app-pitch">When analytical frameworks hit a wall, uses cross-domain rhymes, structural metaphors, and symbolic prompts to force unexpected angles on a product, brand, or life decision.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="maritime" data-search="signature & document authenticity verifier extracts signatures and stamps from incoming pdfs/scans, compares them against your organization's authorized specimen registry, and routes borderline cases to a 1-second fluid eval side-by-side check. maritime train-your-own pack + node">
+            <div class="app-top">
+              <span class="app-net">MARITIME.MESH</span>
+              <span class="app-mode">Train-Your-Own Pack + Node</span>
+            </div>
+            <h3 class="app-name">Signature & Document Authenticity Verifier</h3>
+            <p class="app-pitch">Extracts signatures and stamps from incoming PDFs/scans, compares them against your organization's authorized specimen registry, and routes borderline cases to a 1-second Fluid Eval side-by-side check.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="workloop" data-search="ble, rf & local-device hardware debugger connects to nearby ble peripherals, esp32 serial logs, flipper zero captures, and local network probes—translating cryptic gatt/packet/panic logs into plain-english root causes and next commands. workloop open pack + local node">
+            <div class="app-top">
+              <span class="app-net">WORKLOOP.MESH</span>
+              <span class="app-mode">Open Pack + Local Node</span>
+            </div>
+            <h3 class="app-name">BLE, RF & Local-Device Hardware Debugger</h3>
+            <p class="app-pitch">Connects to nearby BLE peripherals, ESP32 serial logs, Flipper Zero captures, and local network probes—translating cryptic GATT/packet/panic logs into plain-English root causes and next commands.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="workloop" data-search="personal data-sovereignty & backup auditor inventories every dataset, photo library, mailbox archive, and ai transcript across your mac, servers, dropbox, and b2—verifying encrypted offsite backups and spotting disk hogs or single points of failure. workloop train-your-own pack (local)">
+            <div class="app-top">
+              <span class="app-net">WORKLOOP.MESH</span>
+              <span class="app-mode">Train-Your-Own Pack (Local)</span>
+            </div>
+            <h3 class="app-name">Personal Data-Sovereignty & Backup Auditor</h3>
+            <p class="app-pitch">Inventories every dataset, photo library, mailbox archive, and AI transcript across your Mac, servers, Dropbox, and B2—verifying encrypted offsite backups and spotting disk hogs or single points of failure.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="maritime" data-search="small-team leave, commission & payout ops tracks staff leave approvals, computes monthly revenue/commission splits, verifies outgoing bank transfers in boc/bank feeds, and generates clean pdf payment receipts automatically. maritime train-your-own pack (smb)">
+            <div class="app-top">
+              <span class="app-net">MARITIME.MESH</span>
+              <span class="app-mode">Train-Your-Own Pack (SMB)</span>
+            </div>
+            <h3 class="app-name">Small-Team Leave, Commission & Payout Ops</h3>
+            <p class="app-pitch">Tracks staff leave approvals, computes monthly revenue/commission splits, verifies outgoing bank transfers in BOC/bank feeds, and generates clean PDF payment receipts automatically.</p>
+          </article>
+          
+          <article class="tactile-card app-card" data-net="workloop" data-search="multi-persona red-team decision council spawns 4 distinct ai personas (skeptic, operator, capital allocator, security engineer) over your fleet/cwr to debate a high-stakes decision in parallel, then distills the clash into one sharp decision graph. workloop hosted mesh node">
+            <div class="app-top">
+              <span class="app-net">WORKLOOP.MESH</span>
+              <span class="app-mode">Hosted Mesh Node</span>
+            </div>
+            <h3 class="app-name">Multi-Persona Red-Team Decision Council</h3>
+            <p class="app-pitch">Spawns 4 distinct AI personas (Skeptic, Operator, Capital Allocator, Security Engineer) over your fleet/CWR to debate a high-stakes decision in parallel, then distills the clash into one sharp decision graph.</p>
+          </article>
+          
+        </div>
+      </div>
+    </section>
+    
+
     <section class="section section--dark" id="connections">
       <div class="container">
         <div class="section-kicker"><span class="kicker-dot"></span>SUITE INTERFACES</div>
@@ -536,6 +1205,35 @@ $ mesh publish ./invoice-triage --price 0.02 --visibility public</pre>
         dd.classList.remove('is-open');
         trigger.setAttribute('aria-expanded', 'false');
       });
+    }
+
+    var grid = document.getElementById('appliance-grid');
+    if (grid) {
+      var activeNet = 'all';
+      var searchInput = document.getElementById('catalog-search');
+      var cards = Array.prototype.slice.call(grid.querySelectorAll('.app-card'));
+      var filterBtns = Array.prototype.slice.call(document.querySelectorAll('[data-net-filter]'));
+
+      function applyFilter() {
+        var q = (searchInput && searchInput.value || '').trim().toLowerCase();
+        cards.forEach(function (c) {
+          var matchNet = activeNet === 'all' || c.dataset.net === activeNet;
+          var matchQ = !q || (c.dataset.search || '').indexOf(q) !== -1;
+          c.classList.toggle('is-hidden', !(matchNet && matchQ));
+        });
+        filterBtns.forEach(function (b) {
+          b.classList.toggle('is-active', b.dataset.netFilter === activeNet);
+        });
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.dataset.netFilter;
+          activeNet = (btn.classList.contains('seed-net-card') && activeNet === target) ? 'all' : target;
+          applyFilter();
+        });
+      });
+      if (searchInput) searchInput.addEventListener('input', applyFilter);
     }
   })();
 </script>
