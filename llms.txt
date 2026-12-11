@@ -32,6 +32,12 @@ Moldable Appliances turns personal AI automations into durable, eval-backed tool
 
 - [Hero & Offer](https://moldableappliances.com/#web-01-hero)
 - [What You Get in Cohort #1](https://moldableappliances.com/#web-03-bundle)
+- [Software Suite Overview](https://moldableappliances.com/#web-03b-software)
+- [Local Node (NODE-01)](https://moldableappliances.com/software/local-node.html): Policy-enforced permission boundary for your machine's data, credentials, scripts, and local devices.
+- [Hardware Bridge (BRIDGE-01)](https://moldableappliances.com/software/hardware-bridge.html): Open, remixable desk-hardware bridge that molds firmware, LEDs, screens, and physical controls to any software.
+- [Fluid Eval (EVAL-01)](https://moldableappliances.com/software/fluid-eval.html): Remixable component library and framework for human decisions—built for keyboard, voice, and custom hardware.
+- [The Mesh (MESH-01)](https://moldableappliances.com/software/the-mesh.html): Nested private networks inside one global Public Mesh—with managed isolation, discovery, and sovereign machine payments.
+- [Appliances (APP-01)](https://moldableappliances.com/software/appliances.html): A new productive unit for the AI economy—folder, sandbox, trainable loop, and multi-protocol server in one.
 - [Concept Hardware Rev 01](https://moldableappliances.com/#web-04-hardware)
 - [The 5-Step Sequence](https://moldableappliances.com/#web-05-sequence)
 - [The Remix Economy](https://moldableappliances.com/#web-06-market)

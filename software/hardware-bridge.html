@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hardware Bridge (BRIDGE-01) — Moldable Appliances</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231A1A18'/%3E%3Ctext x='5' y='24' font-family='monospace' font-weight='700' font-size='22' fill='%23FF4F00'%3EM%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Open, remixable desk-hardware bridge that molds firmware, LEDs, screens, and physical controls to any software.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://moldableappliances.com/software/hardware-bridge.html">
+<meta property="og:title" content="Hardware Bridge (BRIDGE-01) — Moldable Appliances">
+<meta property="og:description" content="Open, remixable desk-hardware bridge that molds firmware, LEDs, screens, and physical controls to any software.">
+<meta property="og:image" content="https://moldableappliances.com/assets/og-preview.jpg">
+<link rel="canonical" href="https://moldableappliances.com/software/hardware-bridge.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<style>
+  :root {
+    --chalk: #F4F2EC;
+    --putty: #EAE7DF;
+    --charcoal: #1A1A18;
+    --orange: #FF4F00;
+    --orange-text: #B83700;
+    --yellow: #F5B700;
+    --sage: #236355;
+    --white: #FFFFFF;
+    --muted: #5B5A55;
+    --muted-dark: #A8A69E;
+    --surface-dark: #232320;
+
+    --bg-page: var(--chalk);
+    --bg-section-alt: var(--putty);
+    --bg-card: var(--white);
+    --fg-primary: var(--charcoal);
+    --fg-muted: var(--muted);
+    --border-strong: var(--charcoal);
+    --shadow-color: var(--charcoal);
+    --rule-subtle: rgba(26, 26, 24, 0.16);
+    --rule-dashed: rgba(26, 26, 24, 0.25);
+    --grid-line: rgba(26, 26, 24, 0.05);
+
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  [data-theme="dark"] {
+    --bg-page: var(--charcoal);
+    --bg-section-alt: #20201D;
+    --bg-card: var(--surface-dark);
+    --fg-primary: var(--chalk);
+    --fg-muted: var(--muted-dark);
+    --border-strong: var(--chalk);
+    --shadow-color: var(--orange);
+    --orange-text: var(--orange);
+    --rule-subtle: rgba(244, 242, 236, 0.2);
+    --rule-dashed: rgba(244, 242, 236, 0.28);
+    --grid-line: rgba(244, 242, 236, 0.05);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; background: var(--bg-page); color: var(--fg-primary); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  body { background: var(--bg-page); color: var(--fg-primary); overflow-x: hidden; line-height: 1.5; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; }
+
+  .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  /* Header + Services Dropdown */
+  .site-header { position: sticky; top: 0; z-index: 60; background: var(--bg-page); border-bottom: 2px solid var(--border-strong); }
+  .header-inner { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .brand-wordmark { font-size: 17px; font-weight: 700; letter-spacing: -0.04em; text-transform: uppercase; color: var(--orange-text); }
+  .header-nav { display: flex; align-items: center; gap: 22px; }
+  .nav-link { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; border-bottom: 2px solid transparent; padding: 4px 0; cursor: pointer; background: none; border-top: 0; border-left: 0; border-right: 0; color: var(--fg-primary); display: inline-flex; align-items: center; gap: 6px; }
+  .nav-link:hover, .nav-link.is-active { border-bottom-color: var(--orange); }
+  .header-actions { display: flex; align-items: center; gap: 10px; }
+
+  .nav-dropdown { position: relative; }
+  .nav-dropdown-panel {
+    position: absolute; top: calc(100% + 14px); left: 50%; transform: translateX(-50%);
+    width: 620px; max-width: calc(100vw - 32px);
+    background: var(--bg-card); border: 2px solid var(--border-strong); box-shadow: 6px 6px 0 var(--shadow-color);
+    padding: 18px; display: none; z-index: 80;
+  }
+  .nav-dropdown.is-open .nav-dropdown-panel,
+  .nav-dropdown:hover .nav-dropdown-panel,
+  .nav-dropdown:focus-within .nav-dropdown-panel { display: block; }
+  .nav-dd-group-label { font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 10px; display: flex; justify-content: space-between; }
+  .nav-dd-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+  .nav-dd-item {
+    display: flex; flex-direction: column; gap: 4px; padding: 11px 12px;
+    border: 1.5px solid var(--rule-subtle); background: var(--bg-page);
+    transition: border-color 120ms ease, transform 120ms ease;
+  }
+  .nav-dd-item:hover, .nav-dd-item.is-current { border-color: var(--orange); background: var(--bg-section-alt); }
+  .nav-dd-item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .nav-dd-title { font-size: 13px; font-weight: 700; color: var(--fg-primary); }
+  .nav-dd-code { font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--orange-text); }
+  .nav-dd-desc { font-size: 12px; line-height: 1.35; color: var(--fg-muted); }
+  .nav-dd-mesh { grid-column: 1 / -1; background: var(--charcoal); color: var(--chalk); border-color: var(--charcoal); }
+  .nav-dd-mesh:hover, .nav-dd-mesh.is-current { background: #262622; border-color: var(--orange); }
+  .nav-dd-mesh .nav-dd-title { color: var(--chalk); }
+  .nav-dd-mesh .nav-dd-code { color: var(--yellow); }
+  .nav-dd-mesh .nav-dd-desc { color: var(--muted-dark); }
+  .nav-dd-footer { padding-top: 12px; border-top: 1px dashed var(--rule-dashed); display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; color: var(--fg-muted); }
+  .nav-dd-footer a { color: var(--orange-text); font-weight: 700; }
+
+  /* Reusable primitives */
+  .mono-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-mono); font-size: 11px; line-height: 1; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 7px 13px; background: var(--bg-card); color: var(--fg-primary);
+    border: 2px solid var(--border-strong); border-radius: 10px 0 0 10px;
+    box-shadow: 3px 3px 0 var(--shadow-color);
+  }
+  .mono-tag--orange { background: var(--orange); color: var(--charcoal); border-color: var(--charcoal); box-shadow: 3px 3px 0 var(--charcoal); }
+  .mono-tag--yellow { background: var(--yellow); color: var(--charcoal); border-color: var(--charcoal); box-shadow: 3px 3px 0 var(--charcoal); }
+  .mono-tag--sage   { background: var(--sage); color: var(--white); border-color: var(--charcoal); box-shadow: 3px 3px 0 var(--charcoal); }
+  .mono-tag--dark   { background: var(--charcoal); color: var(--chalk); border-color: var(--border-strong); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 12px 18px; border: 2px solid var(--border-strong); box-shadow: 4px 4px 0 var(--shadow-color);
+    cursor: pointer; transition: transform 110ms ease, box-shadow 110ms ease; white-space: nowrap; background: var(--bg-card); color: var(--fg-primary);
+  }
+  .btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--shadow-color); }
+  .btn--orange { background: var(--orange); color: var(--charcoal); border-color: var(--charcoal); box-shadow: 4px 4px 0 var(--charcoal); }
+  .btn--yellow { background: var(--yellow); color: var(--charcoal); border-color: var(--charcoal); box-shadow: 4px 4px 0 var(--charcoal); }
+  .btn--sm { padding: 8px 13px; font-size: 11px; box-shadow: 3px 3px 0 var(--shadow-color); }
+
+  .tactile-card { background: var(--bg-card); border: 2px solid var(--border-strong); box-shadow: 5px 5px 0 var(--shadow-color); }
+  .section { padding: 72px 0; border-bottom: 2px solid var(--border-strong); }
+  .section--putty { background: var(--bg-section-alt); }
+  .section--dark {
+    background: var(--charcoal); color: var(--chalk);
+    border-bottom: 2px solid rgba(244, 242, 236, 0.2);
+    background-image: linear-gradient(to right, rgba(244,242,236,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(244,242,236,0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .section-kicker { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 12px; }
+  .section--dark .section-kicker { color: var(--muted-dark); }
+  .kicker-dot { width: 7px; height: 7px; background: var(--orange); display: inline-block; }
+  .section-title { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.08; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 12px; }
+  .section-lead { font-size: 16px; color: var(--fg-muted); max-width: 66ch; margin-bottom: 28px; }
+  .section--dark .section-lead { color: var(--muted-dark); }
+
+  /* Product Hero */
+  .breadcrumb { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 20px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .breadcrumb a:hover { color: var(--orange-text); }
+  .hero-split { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: start; }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
+  .status-pill { font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 6px 10px; border: 1.5px dashed var(--border-strong); color: var(--fg-muted); }
+  .hero-title { font-size: clamp(38px, 5vw, 58px); line-height: 1.02; font-weight: 700; letter-spacing: -0.035em; margin-bottom: 16px; }
+  .hero-tagline { font-size: 20px; font-weight: 600; line-height: 1.35; margin-bottom: 14px; color: var(--fg-primary); }
+  .hero-summary { font-size: 16px; line-height: 1.6; color: var(--fg-muted); margin-bottom: 24px; max-width: 60ch; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .repo-card { padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+  .repo-card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px dashed var(--rule-dashed); font-family: var(--font-mono); font-size: 11px; }
+  .repo-name { font-weight: 700; color: var(--orange-text); }
+  .cli-box { background: var(--charcoal); color: var(--chalk); border: 2px solid var(--border-strong); padding: 16px; font-family: var(--font-mono); font-size: 12px; line-height: 1.65; overflow-x: auto; white-space: pre; }
+  .repo-note { font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+  /* Highlights Strip */
+  .highlights-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 38px; }
+  .highlight-card { padding: 18px; }
+  .hl-label { font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 6px; }
+  .hl-val { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .hl-detail { font-size: 13px; color: var(--fg-muted); line-height: 1.45; }
+
+  /* Layers Grid */
+  .layers-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .layer-card { padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+  .layer-num { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--orange-text); letter-spacing: 0.06em; }
+  .layer-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+  .layer-desc { font-size: 14.5px; line-height: 1.55; color: var(--fg-muted); }
+
+  /* Suite Connections */
+  .conn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .conn-card { padding: 22px; background: var(--surface-dark); border: 2px solid var(--chalk); box-shadow: 4px 4px 0 var(--orange); display: flex; flex-direction: column; gap: 10px; transition: transform 120ms ease; }
+  .conn-card:hover { transform: translate(-2px, -2px); }
+  .conn-rel { font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: var(--yellow); text-transform: uppercase; }
+  .conn-target { font-size: 20px; font-weight: 700; color: var(--chalk); display: flex; justify-content: space-between; align-items: center; }
+  .conn-note { font-size: 14px; color: var(--muted-dark); line-height: 1.5; }
+  .conn-link { margin-top: auto; padding-top: 8px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--orange); text-transform: uppercase; }
+
+  /* Blueprint Grid */
+  .blueprint-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .bp-card { padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+  .bp-path { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--orange-text); }
+  .bp-role { font-size: 14px; color: var(--fg-muted); line-height: 1.45; }
+
+  /* Multi-Brand Banner + Prev/Next */
+  .platform-bar { margin-top: 28px; padding: 18px 22px; border: 2px dashed var(--border-strong); background: var(--bg-card); font-size: 14px; color: var(--fg-muted); display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .platform-bar strong { color: var(--fg-primary); font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  .pager-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .pager-card { padding: 22px; display: flex; flex-direction: column; gap: 6px; transition: transform 120ms ease; }
+  .pager-card:hover { transform: translate(-2px, -2px); }
+  .pager-dir { font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--fg-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .pager-title { font-size: 20px; font-weight: 700; }
+  .pager-sub { font-size: 13px; color: var(--fg-muted); }
+
+  .footer-bottom { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--rule-subtle); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); text-transform: uppercase; }
+
+  @media (max-width: 960px) {
+    .hero-split, .highlights-grid, .layers-grid, .conn-grid, .blueprint-grid, .pager-grid { grid-template-columns: 1fr; }
+    .header-nav { display: none; }
+  }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand-wordmark">MOLDABLE APPLIANCES</a>
+      <nav class="header-nav" aria-label="Primary Navigation">
+        <div class="nav-dropdown" id="software-dropdown">
+          <button type="button" class="nav-link is-active" aria-expanded="false" aria-haspopup="true">Software &#9662;</button>
+          <div class="nav-dropdown-panel" role="menu">
+            <div class="nav-dd-group-label">
+              <span>OPEN DESK &amp; CORE TOOLS</span>
+              <span>GITHUB.COM/MOLDABLE-APPLIANCES</span>
+            </div>
+            <div class="nav-dd-grid">
+              
+              <a href="./local-node.html" class="nav-dd-item" role="menuitem">
+                <div class="nav-dd-item-top">
+                  <span class="nav-dd-title">Local Node</span>
+                  <span class="nav-dd-code">NODE-01</span>
+                </div>
+                <span class="nav-dd-desc">Policy-enforced permission boundary for your machine's data, credentials, scripts, and local devices.</span>
+              </a>
+              
+              <a href="./hardware-bridge.html" class="nav-dd-item is-current" role="menuitem">
+                <div class="nav-dd-item-top">
+                  <span class="nav-dd-title">Hardware Bridge</span>
+                  <span class="nav-dd-code">BRIDGE-01</span>
+                </div>
+                <span class="nav-dd-desc">Open, remixable desk-hardware bridge that molds firmware, LEDs, screens, and physical controls to any software.</span>
+              </a>
+              
+              <a href="./fluid-eval.html" class="nav-dd-item" role="menuitem">
+                <div class="nav-dd-item-top">
+                  <span class="nav-dd-title">Fluid Eval</span>
+                  <span class="nav-dd-code">EVAL-01</span>
+                </div>
+                <span class="nav-dd-desc">Remixable component library and framework for human decisions—built for keyboard, voice, and custom hardware.</span>
+              </a>
+              
+              <a href="./appliances.html" class="nav-dd-item" role="menuitem">
+                <div class="nav-dd-item-top">
+                  <span class="nav-dd-title">Appliances</span>
+                  <span class="nav-dd-code">APP-01</span>
+                </div>
+                <span class="nav-dd-desc">A new productive unit for the AI economy—folder, sandbox, trainable loop, and multi-protocol server in one.</span>
+              </a>
+              
+            </div>
+            <div class="nav-dd-group-label">
+              <span>OPERATED NETWORK</span>
+              <span>CLOSED &middot; HOSTED</span>
+            </div>
+            <div class="nav-dd-grid" style="margin-bottom:12px;">
+              
+              <a href="./the-mesh.html" class="nav-dd-item nav-dd-mesh" role="menuitem">
+                <div class="nav-dd-item-top">
+                  <span class="nav-dd-title">The Mesh</span>
+                  <span class="nav-dd-code">MESH-01</span>
+                </div>
+                <span class="nav-dd-desc">Nested private networks inside one global Public Mesh—with managed isolation, discovery, and sovereign machine payments.</span>
+              </a>
+              
+            </div>
+            <div class="nav-dd-footer">
+              <span>Open on your desk. Operated in the network. Shared across brands.</span>
+              <a href="../index.html#web-03b-software">Full Suite &rarr;</a>
+            </div>
+          </div>
+        </div>
+        <a href="../index.html#web-04-hardware" class="nav-link">Hardware</a>
+        <a href="../index.html#web-05-sequence" class="nav-link">Sequence</a>
+        <a href="../cohort.html" class="nav-link">Cohort #1</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn btn--sm" id="theme-toggle">Theme</button>
+        <a href="../cohort.html" class="btn btn--orange btn--sm">Cohort #1</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section grid-bg">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../index.html">Moldable Appliances</a>
+          <span>/</span>
+          <a href="../index.html#web-03b-software">Software Suite</a>
+          <span>/</span>
+          <span>BRIDGE-01</span>
+        </div>
+
+        <div class="hero-split">
+          <div>
+            <div class="hero-badges">
+              <span class="mono-tag mono-tag--yellow">BRIDGE-01 // OPEN SOURCE // HARDWARE + FIRMWARE</span>
+              <span class="status-pill">WORKING PROTOTYPE // REPO STAGING</span>
+            </div>
+            <h1 class="hero-title">Hardware Bridge</h1>
+            <p class="hero-tagline">Open, remixable desk hardware that molds to any software — governed by your Local Node.</p>
+            <p class="hero-summary">Turn off-the-shelf controllers (Intech Grid, M-VAVE FM-1, MIDI pads, ESP32 boards) or our Rev 01 snap-together blocks into live, context-aware instruments for AI workflows. Every hardware schematic, firmware image, and bridge mapping is open source from day one so makers hack, remix, and invent new blocks that plug straight into the ecosystem.</p>
+            <div class="hero-ctas">
+              <a href="#architecture" class="btn btn--orange">Explore Layers &darr;</a>
+              <a href="../cohort.html" class="btn btn--yellow">Build With It in Cohort #1 &rarr;</a>
+            </div>
+          </div>
+
+          <div class="tactile-card repo-card">
+            <div class="repo-card-head">
+              <span class="repo-name">moldable-appliances/hardware-bridge</span>
+              <span>OPEN REPO (STAGING)</span>
+            </div>
+            <pre class="cli-box">$ bridge status --devices
+$ bridge firmware check && bridge firmware flash --ota
+$ bridge map --surface http://127.0.0.1:8799/affordances.json
+$ bridge serve --node-token $LOCAL_NODE_GRANT</pre>
+            <div class="repo-note">
+              <span>ORG: github.com/moldable-appliances</span>
+              <span>PRE-RELEASE CONCEPT</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="highlights-grid">
+          
+          <div class="tactile-card highlight-card">
+            <div class="hl-label">HARDWARE</div>
+            <div class="hl-val">Open Contract</div>
+            <div class="hl-detail">Start with Grid, MIDI, or ESP32 today; upgrade to Rev 01 blocks anytime.</div>
+          </div>
+          
+          <div class="tactile-card highlight-card">
+            <div class="hl-label">PERMISSION MODEL</div>
+            <div class="hl-val">Node-Gated</div>
+            <div class="hl-detail">Hardware + Bridge behave like an appliance under Local Node's token grants.</div>
+          </div>
+          
+          <div class="tactile-card highlight-card">
+            <div class="hl-label">FEEDBACK</div>
+            <div class="hl-val">Bidirectional</div>
+            <div class="hl-detail">Software pushes live RGB LEDs and LCD/e-ink legends back to the desk.</div>
+          </div>
+          
+          <div class="tactile-card highlight-card">
+            <div class="hl-label">LICENSE</div>
+            <div class="hl-val">Open Source</div>
+            <div class="hl-detail">Full hardware lessons, firmware, and bridge code in the open.</div>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--putty" id="architecture">
+      <div class="container">
+        <div class="section-kicker"><span class="kicker-dot"></span>ARCHITECTURE &amp; LAYERS</div>
+        <h2 class="section-title">How Hardware Bridge works by layer.</h2>
+        <p class="section-lead">Sane defaults at the top so anyone can start immediately—inspectable, hackable boundaries underneath so builders and agents can intervene at any layer.</p>
+        <div class="layers-grid">
+          
+          <div class="tactile-card layer-card">
+            <span class="layer-num">LAYER 01</span>
+            <h3 class="layer-title">Extremely Open-Source Hardware Flywheel</h3>
+            <p class="layer-desc">Hardware schematics, ESP32/LVGL firmware, and bridge code are open and remixable from day one. We want builders creating new physical modules and sharing modifications—making it effortless to default into our network of trusted appliances.</p>
+          </div>
+          
+          <div class="tactile-card layer-card">
+            <span class="layer-num">LAYER 02</span>
+            <h3 class="layer-title">Layered Molding With Sane Defaults</h3>
+            <p class="layer-desc">Works out of the box with default OTA firmware, default mappings, and default bridge commands. Want to go deeper? Intervene and share changes at any layer: swap device firmware, live-edit hardware-to-bridge mappings, or hack the bridge command code itself.</p>
+          </div>
+          
+          <div class="tactile-card layer-card">
+            <span class="layer-num">LAYER 03</span>
+            <h3 class="layer-title">Three-Tier Software Binding</h3>
+            <p class="layer-desc">Tier 1 auto-binds to any device-enabled Moldable surface (Fluid Eval, Appliances) with live LED colors and LCD legends. Tier 2 drives everyday OS apps via declarative profiles. Tier 3 falls back to dynamic mapping for bespoke screens.</p>
+          </div>
+          
+          <div class="tactile-card layer-card">
+            <span class="layer-num">LAYER 04</span>
+            <h3 class="layer-title">Voice Is Its Own Appliance (Zero Bloat)</h3>
+            <p class="layer-desc">Hardware Bridge stays strictly tactile and hardware-focused. Voice capture and trainable dictation (like Yap or Quill) live as their own dedicated appliance requesting mic and system audio permissions from Local Node.</p>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark" id="connections">
+      <div class="container">
+        <div class="section-kicker"><span class="kicker-dot"></span>SUITE INTERFACES</div>
+        <h2 class="section-title">How Hardware Bridge connects to the rest of the suite.</h2>
+        <p class="section-lead">Each product is cleanly segregated with explicit contracts so you can adopt one piece standalone or snap the full stack together.</p>
+        <div class="conn-grid">
+          
+          
+          <a href="./local-node.html" class="conn-card">
+            <span class="conn-rel">GOVERNED BY</span>
+            <div class="conn-target">
+              <span>Local Node</span>
+              <span style="font-family:var(--font-mono); font-size:12px; color:var(--orange);">NODE-01</span>
+            </div>
+            <p class="conn-note">Authenticates to Local Node with a scoped token; no Node grant means zero OS access.</p>
+            <span class="conn-link">Open Local Node &rarr;</span>
+          </a>
+          
+          
+          <a href="./fluid-eval.html" class="conn-card">
+            <span class="conn-rel">DRIVES TACTILELY</span>
+            <div class="conn-target">
+              <span>Fluid Eval</span>
+              <span style="font-family:var(--font-mono); font-size:12px; color:var(--orange);">EVAL-01</span>
+            </div>
+            <p class="conn-note">Reads Fluid Eval's device-enabled Affordance Manifest to light up keys, dials, and legends.</p>
+            <span class="conn-link">Open Fluid Eval &rarr;</span>
+          </a>
+          
+          
+          <a href="./appliances.html" class="conn-card">
+            <span class="conn-rel">TRIGGERS & STEERS</span>
+            <div class="conn-target">
+              <span>Appliances</span>
+              <span style="font-family:var(--font-mono); font-size:12px; color:var(--orange);">APP-01</span>
+            </div>
+            <p class="conn-note">Triggers Voice appliances, steers Era training loops, and displays live Appliance telemetry.</p>
+            <span class="conn-link">Open Appliances &rarr;</span>
+          </a>
+          
+        </div>
+      </div>
+    </section>
+
+    <section class="section grid-bg" id="blueprint">
+      <div class="container">
+        <div class="section-kicker"><span class="kicker-dot"></span>GITHUB REPOSITORY BLUEPRINT</div>
+        <h2 class="section-title">Inside moldable-appliances/hardware-bridge</h2>
+        <p class="section-lead">
+          
+          Planned open-source repository layout under <strong>github.com/moldable-appliances</strong> (currently in active internal prototyping—not yet published).
+          
+        </p>
+        <div class="blueprint-grid">
+          
+          <div class="tactile-card bp-card">
+            <div class="bp-path">hardware/</div>
+            <div class="bp-role">Open schematics, BOMs, Shenzhen JLCPCB/LCSC manufacturing lessons, and enclosure CAD.</div>
+          </div>
+          
+          <div class="tactile-card bp-card">
+            <div class="bp-path">firmware/</div>
+            <div class="bp-role">Safe OTA base firmware + selectable LVGL/ESP32 device apps and recovery bootloaders.</div>
+          </div>
+          
+          <div class="tactile-card bp-card">
+            <div class="bp-path">bridge/</div>
+            <div class="bp-role">CoreMIDI/USB/BLE runtime, Affordance Manifest binder, and live LED/LCD renderers.</div>
+          </div>
+          
+          <div class="tactile-card bp-card">
+            <div class="bp-path">profiles/</div>
+            <div class="bp-role">Shareable declarative per-app mappings and community hardware presets.</div>
+          </div>
+          
+        </div>
+
+        <div class="platform-bar">
+          <div>
+            <strong>SHARED CORE // MULTI-BRAND PLATFORM</strong>
+            <div style="margin-top:4px;">Moldable Appliances is one branding package for this architecture. Future brands will ship tailored hardware, bridge, and software mixes for different audiences—sharing these exact open core tools and connecting to the same operated Mesh network.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--putty">
+      <div class="container">
+        <div class="pager-grid">
+          <a href="./local-node.html" class="tactile-card pager-card">
+            <span class="pager-dir">&larr; Previous Product (NODE-01)</span>
+            <span class="pager-title">Local Node</span>
+            <span class="pager-sub">Policy-enforced permission boundary for your machine's data, credentials, scripts, and local devices.</span>
+          </a>
+          <a href="./fluid-eval.html" class="tactile-card pager-card" style="text-align:right;">
+            <span class="pager-dir">Next Product (EVAL-01) &rarr;</span>
+            <span class="pager-title">Fluid Eval</span>
+            <span class="pager-sub">Remixable component library and framework for human decisions—built for keyboard, voice, and custom hardware.</span>
+          </a>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 MOLDABLE APPLIANCES // BRIDGE-01 CONCEPT SPEC</span>
+          <div style="display:flex; gap:18px; flex-wrap:wrap;">
+            <a href="../index.html">HOME</a>
+            <a href="../index.html#web-03b-software">SOFTWARE SUITE</a>
+            <a href="../cohort.html">COHORT #1</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('theme-toggle');
+    var saved = localStorage.getItem('ma-theme');
+    if (saved === 'dark') root.setAttribute('data-theme', 'dark');
+    function sync() {
+      btn.textContent = root.getAttribute('data-theme') === 'dark' ? 'Theme: Light' : 'Theme: Dark';
+    }
+    sync();
+    btn.addEventListener('click', function () {
+      var dark = root.getAttribute('data-theme') === 'dark';
+      if (dark) { root.removeAttribute('data-theme'); localStorage.setItem('ma-theme', 'light'); }
+      else { root.setAttribute('data-theme', 'dark'); localStorage.setItem('ma-theme', 'dark'); }
+      sync();
+    });
+
+    var dd = document.getElementById('software-dropdown');
+    if (dd) {
+      var trigger = dd.querySelector('button');
+      trigger.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var open = dd.classList.toggle('is-open');
+        trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      document.addEventListener('click', function () {
+        dd.classList.remove('is-open');
+        trigger.setAttribute('aria-expanded', 'false');
+      });
+    }
+  })();
+</script>
+</body>
+</html>

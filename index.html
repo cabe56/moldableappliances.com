@@ -235,7 +235,7 @@
   .footer-bottom { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--rule-subtle); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); text-transform: uppercase; }
 
   @media (max-width: 1020px) {
-    .hero-grid, .split-specs, .market-split, .footer-box { grid-template-columns: 1fr; }
+    .hero-grid, .split-specs, .market-split, .footer-box, .suite-open-grid, .suite-mesh-card { grid-template-columns: 1fr; }
     .hw-grid, .sequence-grid { grid-template-columns: repeat(2, 1fr); }
     .pillars-cols, .metric-cards { grid-template-columns: 1fr; }
     .header-nav { display: none; }
@@ -249,6 +249,52 @@
     .section-title { font-size: 32px; }
   }
 
+  /* Software Services Dropdown */
+  .nav-dropdown { position: relative; }
+  .nav-link--btn { background: none; border-top: 0; border-left: 0; border-right: 0; color: var(--fg-primary); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .nav-dropdown-panel {
+    position: absolute; top: calc(100% + 14px); left: 50%; transform: translateX(-50%);
+    width: 620px; max-width: calc(100vw - 32px);
+    background: var(--bg-card); border: 2px solid var(--border-strong); box-shadow: 6px 6px 0 var(--shadow-color);
+    padding: 18px; display: none; z-index: 80;
+  }
+  .nav-dropdown.is-open .nav-dropdown-panel,
+  .nav-dropdown:hover .nav-dropdown-panel,
+  .nav-dropdown:focus-within .nav-dropdown-panel { display: block; }
+  .nav-dd-group-label { font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 10px; display: flex; justify-content: space-between; }
+  .nav-dd-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+  .nav-dd-item { display: flex; flex-direction: column; gap: 4px; padding: 11px 12px; border: 1.5px solid var(--rule-subtle); background: var(--bg-page); transition: border-color 120ms ease; }
+  .nav-dd-item:hover { border-color: var(--orange); background: var(--bg-section-alt); }
+  .nav-dd-item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .nav-dd-title { font-size: 13px; font-weight: 700; color: var(--fg-primary); }
+  .nav-dd-code { font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--orange-text); }
+  .nav-dd-desc { font-size: 12px; line-height: 1.35; color: var(--fg-muted); }
+  .nav-dd-mesh { grid-column: 1 / -1; background: var(--charcoal); color: var(--chalk); border-color: var(--charcoal); }
+  .nav-dd-mesh:hover { background: #262622; border-color: var(--orange); }
+  .nav-dd-mesh .nav-dd-title { color: var(--chalk); }
+  .nav-dd-mesh .nav-dd-code { color: var(--yellow); }
+  .nav-dd-mesh .nav-dd-desc { color: var(--muted-dark); }
+  .nav-dd-footer { padding-top: 12px; border-top: 1px dashed var(--rule-dashed); display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; color: var(--fg-muted); }
+  .nav-dd-footer a { color: var(--orange-text); font-weight: 700; }
+
+  /* Software Suite Section */
+  .suite-group-label { margin-top: 28px; margin-bottom: 14px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .suite-open-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .suite-card { padding: 24px; display: flex; flex-direction: column; gap: 12px; transition: transform 120ms ease; }
+  .suite-card:hover { transform: translate(-2px, -2px); }
+  .suite-card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .suite-repo { font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); }
+  .suite-title { font-size: 24px; font-weight: 700; letter-spacing: -0.025em; }
+  .suite-desc { font-size: 15px; line-height: 1.5; color: var(--fg-muted); }
+  .suite-foot { margin-top: auto; padding-top: 14px; border-top: 1px dashed var(--rule-dashed); display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 11px; font-weight: 700; text-transform: uppercase; }
+  .suite-cta { color: var(--orange-text); }
+  .suite-mesh-card { margin-top: 20px; padding: 26px; background: var(--charcoal); color: var(--chalk); border: 2px solid var(--charcoal); box-shadow: 6px 6px 0 var(--orange); display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 24px; align-items: center; transition: transform 120ms ease; }
+  .suite-mesh-card:hover { transform: translate(-2px, -2px); }
+  .suite-mesh-card .suite-desc { color: var(--muted-dark); }
+  .suite-mesh-card .suite-repo { color: var(--yellow); }
+  .suite-org-bar { margin-top: 24px; padding: 16px 20px; border: 2px dashed var(--border-strong); background: var(--bg-card); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 13.5px; color: var(--fg-muted); }
+  .suite-org-bar strong { font-family: var(--font-mono); font-size: 11px; color: var(--fg-primary); text-transform: uppercase; letter-spacing: 0.06em; }
+
   #__morphBar, #__morphBubble, #__morphGridHud {
     left: 50% !important;
     transform: translateX(-50%) !important;
@@ -261,6 +307,71 @@
     <div class="container header-inner">
       <a href="#" class="brand-wordmark">MOLDABLE APPLIANCES</a>
       <nav class="header-nav" aria-label="Primary Navigation">
+        
+        <div class="nav-dropdown" id="software-dropdown">
+          <button type="button" class="nav-link nav-link--btn" aria-expanded="false" aria-haspopup="true">Software &#9662;</button>
+          <div class="nav-dropdown-panel" role="menu">
+            <div class="nav-dd-group-label">
+              <span>OPEN DESK &amp; CORE TOOLS</span>
+              <span>GITHUB.COM/MOLDABLE-APPLIANCES</span>
+            </div>
+            <div class="nav-dd-grid">
+              
+              <a href="./software/local-node.html" class="nav-dd-item" role="menuitem">
+                <div class="nav-dd-item-top">
+                  <span class="nav-dd-title">Local Node</span>
+                  <span class="nav-dd-code">NODE-01</span>
+                </div>
+                <span class="nav-dd-desc">Policy-enforced permission boundary for your machine's data, credentials, scripts, and local devices.</span>
+              </a>
+              
+              <a href="./software/hardware-bridge.html" class="nav-dd-item" role="menuitem">
+                <div class="nav-dd-item-top">
+                  <span class="nav-dd-title">Hardware Bridge</span>
+                  <span class="nav-dd-code">BRIDGE-01</span>
+                </div>
+                <span class="nav-dd-desc">Open, remixable desk-hardware bridge that molds firmware, LEDs, screens, and physical controls to any software.</span>
+              </a>
+              
+              <a href="./software/fluid-eval.html" class="nav-dd-item" role="menuitem">
+                <div class="nav-dd-item-top">
+                  <span class="nav-dd-title">Fluid Eval</span>
+                  <span class="nav-dd-code">EVAL-01</span>
+                </div>
+                <span class="nav-dd-desc">Remixable component library and framework for human decisions—built for keyboard, voice, and custom hardware.</span>
+              </a>
+              
+              <a href="./software/appliances.html" class="nav-dd-item" role="menuitem">
+                <div class="nav-dd-item-top">
+                  <span class="nav-dd-title">Appliances</span>
+                  <span class="nav-dd-code">APP-01</span>
+                </div>
+                <span class="nav-dd-desc">A new productive unit for the AI economy—folder, sandbox, trainable loop, and multi-protocol server in one.</span>
+              </a>
+              
+            </div>
+            <div class="nav-dd-group-label">
+              <span>OPERATED NETWORK</span>
+              <span>CLOSED &middot; HOSTED</span>
+            </div>
+            <div class="nav-dd-grid" style="margin-bottom:12px;">
+              
+              <a href="./software/the-mesh.html" class="nav-dd-item nav-dd-mesh" role="menuitem">
+                <div class="nav-dd-item-top">
+                  <span class="nav-dd-title">The Mesh</span>
+                  <span class="nav-dd-code">MESH-01</span>
+                </div>
+                <span class="nav-dd-desc">Nested private networks inside one global Public Mesh—with managed isolation, discovery, and sovereign machine payments.</span>
+              </a>
+              
+            </div>
+            <div class="nav-dd-footer">
+              <span>Open on your desk. Operated in the network. Shared across brands.</span>
+              <a href="#web-03b-software">Full Suite &rarr;</a>
+            </div>
+          </div>
+        </div>
+        
         <a href="#web-04-hardware" class="nav-link">Hardware</a>
         <a href="#web-05-sequence" class="nav-link">Sequence</a>
         <a href="#web-06-market" class="nav-link">Remix</a>
@@ -453,6 +564,111 @@
             <div class="diagram-foot"><span>STARTS IN SOFTWARE</span><span style="color:var(--sage); font-weight:700;">⇄ HARDWARE OPTIONAL</span></div>
           </div>
         </div>
+
+      
+
+      </div>
+    </section>
+  
+    
+    
+    <section class="section section--putty grid-bg" id="web-03b-software">
+      <div class="container">
+
+      
+        <div class="section-kicker"><span class="kicker-dot"></span>THE SOFTWARE SUITE // 5 DISTINCT PRODUCTS</div>
+        <h2 class="section-title">Open on your desk. Operated in the network.</h2>
+        <p class="section-lead">Four open-source, remixable core tools you can hack and run standalone—connected through one operated Mesh network. Click any product to inspect its architecture and planned repo.</p>
+        
+        <div class="suite-group-label">
+          <span>01 // OPEN DESK &amp; CORE TOOLS (HACKABLE &middot; REMIXABLE)</span>
+          <span>GITHUB.COM/MOLDABLE-APPLIANCES (STAGING)</span>
+        </div>
+        <div class="suite-open-grid">
+          
+          <a href="./software/local-node.html" class="tactile-card suite-card">
+            <div class="suite-card-top">
+              <span class="mono-tag mono-tag--orange">NODE-01</span>
+              <span class="suite-repo">moldable-appliances/local-node</span>
+            </div>
+            <h3 class="suite-title">Local Node</h3>
+            <p class="suite-desc">Policy-enforced permission boundary for your machine's data, credentials, scripts, and local devices.</p>
+            <div class="suite-foot">
+              <span style="color:var(--fg-muted);">OPEN SOURCE // CORE TOOL</span>
+              <span class="suite-cta">Concept Page &rarr;</span>
+            </div>
+          </a>
+          
+          <a href="./software/hardware-bridge.html" class="tactile-card suite-card">
+            <div class="suite-card-top">
+              <span class="mono-tag mono-tag--yellow">BRIDGE-01</span>
+              <span class="suite-repo">moldable-appliances/hardware-bridge</span>
+            </div>
+            <h3 class="suite-title">Hardware Bridge</h3>
+            <p class="suite-desc">Open, remixable desk-hardware bridge that molds firmware, LEDs, screens, and physical controls to any software.</p>
+            <div class="suite-foot">
+              <span style="color:var(--fg-muted);">OPEN SOURCE // HARDWARE + FIRMWARE</span>
+              <span class="suite-cta">Concept Page &rarr;</span>
+            </div>
+          </a>
+          
+          <a href="./software/fluid-eval.html" class="tactile-card suite-card">
+            <div class="suite-card-top">
+              <span class="mono-tag mono-tag--sage">EVAL-01</span>
+              <span class="suite-repo">moldable-appliances/fluid-eval</span>
+            </div>
+            <h3 class="suite-title">Fluid Eval</h3>
+            <p class="suite-desc">Remixable component library and framework for human decisions—built for keyboard, voice, and custom hardware.</p>
+            <div class="suite-foot">
+              <span style="color:var(--fg-muted);">OPEN SOURCE // DECISION LIBRARY</span>
+              <span class="suite-cta">Concept Page &rarr;</span>
+            </div>
+          </a>
+          
+          <a href="./software/appliances.html" class="tactile-card suite-card">
+            <div class="suite-card-top">
+              <span class="mono-tag mono-tag--sage">APP-01</span>
+              <span class="suite-repo">moldable-appliances/appliances</span>
+            </div>
+            <h3 class="suite-title">Appliances</h3>
+            <p class="suite-desc">A new productive unit for the AI economy—folder, sandbox, trainable loop, and multi-protocol server in one.</p>
+            <div class="suite-foot">
+              <span style="color:var(--fg-muted);">OPEN FORMAT // PRODUCTIVE UNIT</span>
+              <span class="suite-cta">Concept Page &rarr;</span>
+            </div>
+          </a>
+          
+        </div>
+        <div class="suite-group-label" style="margin-top:32px;">
+          <span>02 // OPERATED NETWORK (CLOSED &middot; SELF-SUSTAINING)</span>
+          <span>MANAGED HOSTING &middot; TRUST &middot; PAYMENTS</span>
+        </div>
+        
+        <a href="./software/the-mesh.html" class="suite-mesh-card">
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div class="suite-card-top">
+              <span class="mono-tag mono-tag--orange">MESH-01 // OPERATED NETWORK</span>
+              <span class="suite-repo">MANAGED PLATFORM // PHASE 2 ROLLOUT</span>
+            </div>
+            <h3 class="suite-title" style="color:var(--chalk);">The Mesh</h3>
+            <p class="suite-desc">Nested private networks inside one global Public Mesh—with managed isolation, discovery, and sovereign machine payments.</p>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px; align-items:flex-start;">
+            <div style="font-family:var(--font-mono); font-size:11px; color:var(--muted-dark); line-height:1.5;">
+              Nested private networks &middot; Managed isolated VMs &middot; Public Agent Registry &middot; Stripe MPP &amp; sovereign credits
+            </div>
+            <span class="btn btn--orange btn--sm">Explore The Mesh &rarr;</span>
+          </div>
+        </a>
+        
+        <div class="suite-org-bar">
+          <div>
+            <strong>SHARED CORE // MULTI-BRAND ARCHITECTURE</strong>
+            <div style="margin-top:4px;">Moldable Appliances is one branding package for this architecture. Future brands will ship tailored hardware, bridge, and software mixes for different audiences—sharing these exact open core tools and connecting to the same operated Mesh network.</div>
+          </div>
+          <span class="mono-tag">ORG: GITHUB.COM/MOLDABLE-APPLIANCES</span>
+        </div>
+        
 
       
 
@@ -678,6 +894,19 @@
       });
     });
     document.querySelectorAll('.interest-tag').forEach(function (t) { t.addEventListener('click', function () { t.classList.toggle('is-checked'); }); });
+    var dd = document.getElementById('software-dropdown');
+    if (dd) {
+      var ddBtn = dd.querySelector('button');
+      ddBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var open = dd.classList.toggle('is-open');
+        ddBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      document.addEventListener('click', function () {
+        dd.classList.remove('is-open');
+        ddBtn.setAttribute('aria-expanded', 'false');
+      });
+    }
     var form = document.getElementById('waitlist-form');
     if (form) {
       form.addEventListener('submit', function (e) {
