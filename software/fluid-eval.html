@@ -453,9 +453,10 @@
               <span class="repo-name">moldable-appliances/fluid-eval</span>
               <span>OPEN REPO (STAGING)</span>
             </div>
-            <pre class="cli-box">$ uvx fluid-eval decision-ui items.jsonl --format compare.json --out review.html
-$ uvx fluid-eval serve items.jsonl --bridge http://127.0.0.1:8799
-$ uvx fluid-eval agreement labels.jsonl --per-class</pre>
+            <pre class="cli-box">$ fluid-eval init ./inbox-review --template pairwise
+$ fluid-eval serve ./inbox-review --bridge http://127.0.0.1:8781 --port 8782
+$ fluid-eval build ./inbox-review --out ./inbox-review/review.html
+$ fluid-eval score ./inbox-review/decisions.jsonl --per-class</pre>
             <div class="repo-note">
               <span>ORG: github.com/moldable-appliances</span>
               <span>PRE-RELEASE CONCEPT</span>

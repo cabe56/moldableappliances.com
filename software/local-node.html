@@ -453,10 +453,10 @@
               <span class="repo-name">moldable-appliances/local-node</span>
               <span>OPEN REPO (STAGING)</span>
             </div>
-            <pre class="cli-box">$ node init --from-folder ~/Clients/Acme
-$ node policy add --deny "clients/acme/internal/**" --redact "*.key"
-$ node simulate --principal friend-carlos --action read
-$ node serve --interfaces mcp,openai,openapi</pre>
+            <pre class="cli-box">$ node init ./clients-acme --source folder
+$ node policy add ./clients-acme --deny "internal/**" --redact "*.key"
+$ node check ./clients-acme --principal friend-carlos --action read
+$ node serve ./clients-acme --interfaces mcp,openai,openapi --port 8780</pre>
             <div class="repo-note">
               <span>ORG: github.com/moldable-appliances</span>
               <span>PRE-RELEASE CONCEPT</span>

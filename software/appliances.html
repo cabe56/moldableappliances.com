@@ -453,10 +453,10 @@
               <span class="repo-name">moldable-appliances/appliances</span>
               <span>OPEN REPO (STAGING)</span>
             </div>
-            <pre class="cli-box">$ appliance new inbox-triage --template era-lens
-$ appliance train inbox-triage --era 1 --eval-ui
-$ appliance serve inbox-triage --protocols mcp,openai,coworker,chat-ui
-$ appliance deploy inbox-triage --mesh acme-ops</pre>
+            <pre class="cli-box">$ appliance init ./inbox-triage --template era-lens
+$ appliance train ./inbox-triage --era 1 --eval-url http://127.0.0.1:8782
+$ appliance serve ./inbox-triage --interfaces mcp,openai,coworker,chat-ui --port 8783
+$ appliance deploy ./inbox-triage --network workloop</pre>
             <div class="repo-note">
               <span>ORG: github.com/moldable-appliances</span>
               <span>PRE-RELEASE CONCEPT</span>

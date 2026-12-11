@@ -454,9 +454,9 @@
               <span>OPEN REPO (STAGING)</span>
             </div>
             <pre class="cli-box">$ bridge status --devices
-$ bridge firmware check && bridge firmware flash --ota
-$ bridge map --surface http://127.0.0.1:8799/affordances.json
-$ bridge serve --node-token $LOCAL_NODE_GRANT</pre>
+$ bridge firmware sync --ota
+$ bridge bind --surface http://127.0.0.1:8782/affordances.json
+$ bridge serve --node-url http://127.0.0.1:8780 --token "${NODE_GRANT:-demo-grant}" --port 8781</pre>
             <div class="repo-note">
               <span>ORG: github.com/moldable-appliances</span>
               <span>PRE-RELEASE CONCEPT</span>

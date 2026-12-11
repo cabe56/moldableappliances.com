@@ -454,9 +454,9 @@
               <span>OPERATED PLATFORM</span>
             </div>
             <pre class="cli-box">$ mesh login
-$ mesh network create acme-ops --domain ops.acme.mesh
-$ mesh bridge acme-ops/registry -> consulate-hk --scope read
-$ mesh publish ./invoice-triage --price 0.02 --visibility public</pre>
+$ mesh network init workloop --domain workloop.mesh
+$ mesh bridge maritime/archive-qa --to workloop --scope read
+$ mesh publish ./inbox-triage --network workloop --price 0.02</pre>
             <div class="repo-note">
               <span>HOSTED ON MOLDABLEAPPLIANCES.COM</span>
               <span>PRE-RELEASE CONCEPT</span>
