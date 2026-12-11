@@ -1090,8 +1090,28 @@
     if (form) {
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        document.getElementById('waitlist-feedback').textContent = 'RESERVED FOR ' + document.getElementById('waitlist-email').value.trim().toUpperCase() + ' // COHORT #1 QUEUED.';
-        form.reset();
+        var emailEl = document.getElementById('waitlist-email');
+        var fbEl = document.getElementById('waitlist-feedback');
+        var btnEl = form.querySelector('button[type="submit"]');
+        var email = emailEl.value.trim();
+        var apiBase = (location.hostname === '127.0.0.1' || location.hostname === 'localhost') ? 'http://127.0.0.1:8796' : 'https://viewer-emphasis-seminar-sleeps.trycloudflare.com';
+        btnEl.disabled = true;
+        fbEl.textContent = 'SAVING...';
+        fetch(apiBase + '/waitlist', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email, page: location.pathname })
+        }).then(function (r) {
+          return r.json().then(function (d) { return { ok: r.ok, data: d }; });
+        }).then(function (res) {
+          if (!res.ok) { fbEl.textContent = (res.data && res.data.error) || 'COULD NOT SAVE.'; return; }
+          fbEl.textContent = 'SAVED FOR ' + email.toUpperCase() + ' // WE WILL KEEP YOU POSTED.';
+          form.reset();
+        }).catch(function () {
+          fbEl.textContent = 'COULD NOT REACH SERVER. PLEASE TRY AGAIN.';
+        }).finally(function () {
+          btnEl.disabled = false;
+        });
       });
     }
   })();
