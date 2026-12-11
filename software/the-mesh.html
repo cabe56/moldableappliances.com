@@ -494,6 +494,8 @@ $ mesh publish ./inbox-triage --network workloop --price 0.02</pre>
       </div>
     </section>
 
+    
+
     <section class="section section--putty" id="architecture">
       <div class="container">
         <div class="section-kicker"><span class="kicker-dot"></span>ARCHITECTURE &amp; LAYERS</div>
@@ -1345,6 +1347,43 @@ $ mesh publish ./inbox-triage --network workloop --price 0.02</pre>
         });
       });
       if (searchInput) searchInput.addEventListener('input', applyFilter);
+    }
+
+    var feCard = document.getElementById('fe-sim-card');
+    if (feCard) {
+      var feEmails = [
+        { from: 'billing@acme.io', subj: 'Invoice #4821 ($6,400) overdue 14d', guess: 'AI guess: Archive? (Low confidence)', acc: 64 },
+        { from: 'newsletter@saas.co', subj: 'Monthly product roundup — 12 tips', guess: 'AI guess: Archive (91% confident)', acc: 82 },
+        { from: 'ceo@partner.com', subj: 'Can we move Friday signing to 2 PM?', guess: 'AI guess: Draft reply (94% confident)', acc: 93 }
+      ];
+      var feIdx = 0;
+      var feAcc = document.getElementById('fe-sim-acc');
+      var feBar = document.getElementById('fe-sim-bar');
+      var feKeys = document.getElementById('fe-sim-keys');
+      function renderFeSim() {
+        if (feIdx >= feEmails.length) {
+          feAcc.textContent = 'EVAL: 98% AUTONOMOUS ✓';
+          feBar.style.width = '98%';
+          feBar.style.background = '#236355';
+          feCard.innerHTML = '<div style="font-family:var(--font-mono);font-size:11px;color:#236355;font-weight:700;margin-bottom:4px;">✓ 3/3 GRADED IN SECONDS</div><strong>Email Triage graduated to Autonomous.</strong><br><span style="color:var(--fg-muted);">That is how effortless evals feel on a Moldable Appliance.</span>';
+          feKeys.innerHTML = '<button type="button" id="fe-sim-reset" style="grid-column:1/-1;padding:10px;border:2px solid #1A1A18;background:#1A1A18;color:#F4F2EC;font-family:var(--font-mono);font-size:11px;font-weight:700;cursor:pointer;">REPLAY 3 EMAILS</button>';
+          document.getElementById('fe-sim-reset').addEventListener('click', function () { feIdx = 0; renderFeSim(); });
+          return;
+        }
+        var e = feEmails[feIdx];
+        feAcc.textContent = 'EVAL: ' + e.acc + '%';
+        feBar.style.width = e.acc + '%';
+        feBar.style.background = '#FF4F00';
+        feCard.innerHTML = '<div style="font-family:var(--font-mono);font-size:10px;color:var(--orange-text);font-weight:700;margin-bottom:4px;">EMAIL ' + (feIdx + 1) + ' OF 3</div><strong>From:</strong> ' + e.from + '<br><strong>Subj:</strong> ' + e.subj + '<br><span style="font-size:12px;color:var(--fg-muted);">' + e.guess + '</span>';
+        feKeys.innerHTML =
+          '<button type="button" style="padding:11px 4px;border:2px solid #1A1A18;box-shadow:0 3px 0 #1A1A18;background:#EAE7DF;color:#1A1A18;font-family:var(--font-mono);font-size:10.5px;font-weight:700;cursor:pointer;">[1] ARCHIVE</button>' +
+          '<button type="button" style="padding:11px 4px;border:2px solid #1A1A18;box-shadow:0 3px 0 #1A1A18;background:#FF4F00;color:#1A1A18;font-family:var(--font-mono);font-size:10.5px;font-weight:700;cursor:pointer;">[2] ESCALATE</button>' +
+          '<button type="button" style="padding:11px 4px;border:2px solid #1A1A18;box-shadow:0 3px 0 #1A1A18;background:#F5B700;color:#1A1A18;font-family:var(--font-mono);font-size:10.5px;font-weight:700;cursor:pointer;">[3] DRAFT</button>';
+        feKeys.querySelectorAll('button').forEach(function (b) {
+          b.addEventListener('click', function () { feIdx++; renderFeSim(); });
+        });
+      }
+      renderFeSim();
     }
   })();
 </script>

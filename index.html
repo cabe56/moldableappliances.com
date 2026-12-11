@@ -539,50 +539,32 @@
             
           </div>
           <div class="tactile-card workbench-frame" id="fig01-card">
-            <div class="workbench-head"><span>FIG 01 // EMAIL TRIAGE APPLIANCE</span><span>INTERACTIVE DEMO</span></div>
-            <div class="era-pain-bar">&times; IDE prompt scripts break silently &mdash; nobody writes evals in a spreadsheet.</div>
+            <div class="workbench-head"><span>FIG 01 // THE NEW UNIT</span><span>NOT JUST AN AGENT</span></div>
 
-            <div class="era-ladder" role="tablist" aria-label="Email Triage Graduation Eras">
-              <button type="button" class="era-step is-active" data-era="1" role="tab" aria-selected="true">
-                <div>
-                  <div class="era-step-title">ERA 1 // TEACH BY BUTTON &amp; VOICE</div>
-                  <div class="era-step-sub">Grade 20 real emails in 2 min &mdash; zero IDE</div>
-                </div>
-                <span class="era-badge era-badge--1">64%</span>
-              </button>
-              <button type="button" class="era-step" data-era="2" role="tab" aria-selected="false">
-                <div>
-                  <div class="era-step-title">ERA 2 // DRAFT-ONLY LIVE</div>
-                  <div class="era-step-sub">Routes &amp; writes drafts; tap 1 key to approve</div>
-                </div>
-                <span class="era-badge era-badge--2">89%</span>
-              </button>
-              <button type="button" class="era-step" data-era="3" role="tab" aria-selected="false">
-                <div>
-                  <div class="era-step-title">ERA 3 // AUTONOMOUS COWORKER</div>
-                  <div class="era-step-sub">Runs 24/7 on The Mesh &middot; verifiable eval proof</div>
-                </div>
-                <span class="era-badge era-badge--3">98% &check;</span>
-              </button>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;">
+              <div style="padding:12px;border:2px solid var(--border-strong);background:var(--bg-page);">
+                <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--orange-text);">MOLDABLE <span style="color:var(--fg-muted);font-weight:500;">(adj.)</span></div>
+                <div style="font-size:12.5px;line-height:1.45;margin-top:5px;color:var(--fg-primary);">Adapts to how you actually work&mdash;not the other way around. You reshape its behavior, interface, and physical controls directly instead of settling for rigid software.</div>
+              </div>
+              <div style="padding:12px;border:2px solid var(--border-strong);background:var(--charcoal);color:var(--chalk);">
+                <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--yellow);">APPLIANCE <span style="color:#A8A69E;font-weight:500;">(n.)</span></div>
+                <div style="font-size:12.5px;line-height:1.45;margin-top:5px;color:var(--chalk);">A new productive unit in the AI economy: one portable folder, isolated sandbox, trainable loop, and multi-protocol server.</div>
+              </div>
             </div>
 
-            <div class="era-stage" aria-live="polite">
-              <div class="era-email" id="era-email-box">
-                <div class="era-email-meta"><span>INCOMING EMAIL // EDGE CASE</span><span>AI GUESS: ARCHIVE?</span></div>
-                <strong>From:</strong> billing@acme.io &mdash; <strong>Invoice #4821 ($6,400) overdue 14d</strong>
+            <div style="border:2px solid var(--border-strong);background:var(--bg-section-alt);padding:12px;display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:10px;font-weight:700;gap:8px;flex-wrap:wrap;">
+                <span>ANATOMY OF AN APPLIANCE</span>
+                <span style="color:var(--orange-text);">TAP TO INSPECT</span>
               </div>
-              <div class="era-keys" id="era-keys-box">
-                <button type="button" class="era-key" data-next="2">[1] ARCHIVE</button>
-                <button type="button" class="era-key era-key--orange" data-next="2">[2] ESCALATE</button>
-                <button type="button" class="era-key era-key--yellow" data-next="2">[HOLD] RULE</button>
+              <div id="lex-pills" style="display:flex;flex-wrap:wrap;gap:6px;">
+                <button type="button" data-part="folder" style="padding:7px 9px;border:2px solid #1A1A18;background:#FF4F00;color:#1A1A18;font-family:var(--font-mono);font-size:10px;font-weight:700;cursor:pointer;">01 FOLDER</button>
+                <button type="button" data-part="sandbox" style="padding:7px 9px;border:2px solid var(--border-strong);background:var(--bg-card);color:var(--fg-primary);font-family:var(--font-mono);font-size:10px;font-weight:700;cursor:pointer;">02 SANDBOX</button>
+                <button type="button" data-part="loop" style="padding:7px 9px;border:2px solid var(--border-strong);background:var(--bg-card);color:var(--fg-primary);font-family:var(--font-mono);font-size:10px;font-weight:700;cursor:pointer;">03 TRAINABLE LOOP</button>
+                <button type="button" data-part="proto" style="padding:7px 9px;border:2px solid var(--border-strong);background:var(--bg-card);color:var(--fg-primary);font-family:var(--font-mono);font-size:10px;font-weight:700;cursor:pointer;">04 MULTI-PROTOCOL</button>
+                <button type="button" data-part="mesh" style="padding:7px 9px;border:2px solid var(--border-strong);background:var(--bg-card);color:var(--fg-primary);font-family:var(--font-mono);font-size:10px;font-weight:700;cursor:pointer;">05 NODE &amp; MESH</button>
               </div>
-              <div class="era-ramp">
-                <div class="era-ramp-top">
-                  <span id="era-ramp-label">AGREEMENT TRUST RAMP // ERA 1</span>
-                  <span id="era-ramp-pct" style="color:var(--orange-text);">64%</span>
-                </div>
-                <div class="era-ramp-track"><div class="era-ramp-fill" id="era-ramp-fill"></div></div>
-              </div>
+              <div id="lex-body" aria-live="polite" style="padding:11px;border:1.5px solid var(--border-strong);background:var(--bg-card);font-size:12.5px;line-height:1.5;"></div>
             </div>
           </div>
         </div>
@@ -1026,75 +1008,29 @@
 
 <script>
   (function () {
-    var eraStates = {
-      1: {
-        email: '<div class="era-email-meta"><span>INCOMING EMAIL // EDGE CASE</span><span>AI GUESS: ARCHIVE?</span></div><strong>From:</strong> billing@acme.io &mdash; <strong>Invoice #4821 ($6,400) overdue 14d</strong>',
-        keys: [
-          { label: '[1] ARCHIVE', cls: '', next: '2' },
-          { label: '[2] ESCALATE', cls: 'era-key--orange', next: '2' },
-          { label: '[HOLD] RULE', cls: 'era-key--yellow', next: '2' }
-        ],
-        rampLabel: 'AGREEMENT TRUST RAMP // ERA 1',
-        pct: '64%',
-        width: '64%',
-        color: '#5B5A55'
-      },
-      2: {
-        email: '<div class="era-email-meta"><span>RULE LOCKED: &gt;$5K &rarr; CFO</span><span style="color:var(--sage);">DRAFT READY</span></div><strong>Draft to CFO:</strong> "Flagging Acme Invoice #4821 ($6,400, 14d overdue) for immediate review."',
-        keys: [
-          { label: '[1] APPROVE &check;', cls: 'era-key--sage', next: '3' },
-          { label: '[2] EDIT', cls: 'era-key--yellow', next: '3' },
-          { label: '[HOLD] TWEAK', cls: 'era-key--orange', next: '3' }
-        ],
-        rampLabel: 'AGREEMENT TRUST RAMP // ERA 2',
-        pct: '89%',
-        width: '89%',
-        color: '#F5B700'
-      },
-      3: {
-        email: '<div class="era-email-meta"><span style="color:var(--sage);">&check; AUTONOMOUS ON THE MESH</span><span>18/18 EVALS PASS</span></div><strong>Live Coworker:</strong> Auto-routes invoices &gt;$5k to CFO, archives noise, shareable or $0.02/run.',
-        keys: [
-          { label: 'REPLAY ERA 1', cls: '', next: '1' },
-          { label: 'VIEW MESH &rarr;', cls: 'era-key--orange', href: './software/the-mesh.html' },
-          { label: 'FLUID EVAL &rarr;', cls: 'era-key--sage', href: './software/fluid-eval.html' }
-        ],
-        rampLabel: 'VERIFIED AUTONOMY // ERA 3',
-        pct: '98% ✓',
-        width: '98%',
-        color: '#236355'
-      }
+    var lexParts = {
+      folder: '<div style="font-family:var(--font-mono);font-size:10.5px;color:var(--orange-text);font-weight:700;margin-bottom:4px;">PORTABLE &amp; INSPECTABLE</div>A single directory holding instructions, code, skills, and tests&mdash;versioned in git, forkable, and readable by both humans and AI.',
+      sandbox: '<div style="font-family:var(--font-mono);font-size:10.5px;color:var(--orange-text);font-weight:700;margin-bottom:4px;">ISOLATED MACHINE</div>Runs inside its own dedicated environment with separate disk, memory, and permissions&mdash;so one appliance never leaks credentials or state into another.',
+      loop: '<div style="font-family:var(--font-mono);font-size:10.5px;color:var(--orange-text);font-weight:700;margin-bottom:4px;">IMPROVES THROUGH REAL USE</div>Measures outputs against your real judgments, learns from corrections, and gets more reliable every cycle instead of staying a static prompt.',
+      proto: '<div style="font-family:var(--font-mono);font-size:10.5px;color:var(--orange-text);font-weight:700;margin-bottom:4px;">ONE UNIT, MANY INTERFACES</div>Exposes the exact same capability over REST API, MCP, chat UI, messaging, or CLI&mdash;so both humans and other AI agents can plug right in.',
+      mesh: '<div style="font-family:var(--font-mono);font-size:10.5px;color:var(--orange-text);font-weight:700;margin-bottom:4px;">PRIVATE BY DEFAULT, SHAREABLE ANYTIME</div>Accesses your local data strictly through your permission boundary, and deploys to The Mesh when you want friends, teams, or paying agents to call it.'
     };
-    function setEra(num) {
-      var st = eraStates[num];
-      if (!st) return;
-      document.querySelectorAll('.era-step').forEach(function (btn) {
-        var on = btn.dataset.era === String(num);
-        btn.classList.toggle('is-active', on);
-        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    var lexBody = document.getElementById('lex-body');
+    var lexPills = document.querySelectorAll('#lex-pills button');
+    function setLexPart(k) {
+      if (!lexBody || !lexParts[k]) return;
+      lexBody.innerHTML = lexParts[k];
+      lexPills.forEach(function (p) {
+        var on = p.dataset.part === k;
+        p.style.background = on ? '#FF4F00' : 'var(--bg-card)';
+        p.style.color = on ? '#1A1A18' : 'var(--fg-primary)';
+        p.style.borderColor = on ? '#1A1A18' : 'var(--border-strong)';
       });
-      var emailBox = document.getElementById('era-email-box');
-      var keysBox = document.getElementById('era-keys-box');
-      var fill = document.getElementById('era-ramp-fill');
-      var lbl = document.getElementById('era-ramp-label');
-      var pct = document.getElementById('era-ramp-pct');
-      if (emailBox) emailBox.innerHTML = st.email;
-      if (lbl) lbl.textContent = st.rampLabel;
-      if (pct) pct.textContent = st.pct;
-      if (fill) { fill.style.width = st.width; fill.style.background = st.color; }
-      if (keysBox) {
-        keysBox.innerHTML = st.keys.map(function (k) {
-          if (k.href) return '<a href="' + k.href + '" class="era-key ' + k.cls + '">' + k.label + '</a>';
-          return '<button type="button" class="era-key ' + k.cls + '" data-next="' + k.next + '">' + k.label + '</button>';
-        }).join('');
-        keysBox.querySelectorAll('button[data-next]').forEach(function (b) {
-          b.addEventListener('click', function () { setEra(b.dataset.next); });
-        });
-      }
     }
-    document.querySelectorAll('.era-step').forEach(function (btn) {
-      btn.addEventListener('click', function () { setEra(btn.dataset.era); });
+    lexPills.forEach(function (p) {
+      p.addEventListener('click', function () { setLexPart(p.dataset.part); });
     });
-    setEra('1');
+    setLexPart('folder');
     var hwCards = document.querySelectorAll('.hw-card');
     hwCards.forEach(function (card) {
       card.addEventListener('click', function () {
