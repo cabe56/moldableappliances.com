@@ -756,6 +756,17 @@ $ appliance deploy ./inbox-triage --network workloop</pre>
       }
       renderFeSim();
     }
+
+    var q = new URLSearchParams(location.search);
+    var tok = q.get('review');
+    if (tok) {
+      var api = q.get('api') || (location.hostname === '127.0.0.1' || location.hostname === 'localhost' ? 'http://127.0.0.1:8796' : 'https://joses-macbook-pro-2.tail5ec574.ts.net:10010');
+      window.__MA_REVIEW = { token: tok, api: api };
+      var rs = document.createElement('script');
+      rs.src = '../assets/review-bubble.js';
+      rs.defer = true;
+      document.head.appendChild(rs);
+    }
   })();
 </script>
 </body>
