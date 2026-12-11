@@ -234,19 +234,55 @@
   .waitlist-feedback { margin-top: 12px; font-family: var(--font-mono); font-size: 11px; color: var(--sage); min-height: 16px; }
   .footer-bottom { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--rule-subtle); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); text-transform: uppercase; }
 
+  .mobile-menu-btn { display: none; }
+  .mobile-drawer {
+    display: none; position: fixed; top: 60px; left: 0; right: 0; bottom: 0; z-index: 90;
+    background: var(--bg-page); border-top: 2px solid var(--border-strong);
+    padding: 18px 16px 32px; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  }
+  .mobile-drawer.is-open { display: flex; flex-direction: column; gap: 14px; }
+  .mobile-drawer-label { font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-muted); }
+  .mobile-drawer-list { display: flex; flex-direction: column; gap: 8px; }
+  .mobile-drawer-link {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 12px 14px; background: var(--bg-card); border: 2px solid var(--border-strong);
+    box-shadow: 3px 3px 0 var(--shadow-color); font-size: 14px; font-weight: 700;
+  }
+  .mobile-drawer-link.is-mesh { background: var(--charcoal); color: var(--chalk); border-color: var(--charcoal); box-shadow: 3px 3px 0 var(--orange); }
+  .mobile-drawer-code { font-family: var(--font-mono); font-size: 10px; color: var(--orange-text); }
+  .mobile-drawer-link.is-mesh .mobile-drawer-code { color: var(--yellow); }
+
+  .tactile-card, .hero-grid > *, .split-specs > *, .market-split > *, .suite-open-grid > *, .suite-mesh-card > * { min-width: 0; }
+
   @media (max-width: 1020px) {
     .hero-grid, .split-specs, .market-split, .footer-box, .suite-open-grid, .suite-mesh-card { grid-template-columns: 1fr; }
     .hw-grid, .sequence-grid { grid-template-columns: repeat(2, 1fr); }
     .pillars-cols, .metric-cards { grid-template-columns: 1fr; }
     .header-nav { display: none; }
-    .hero-wordmark { font-size: 42px; }
+    .mobile-menu-btn { display: inline-flex; }
+    .hero-wordmark { font-size: 38px; }
   }
   @media (max-width: 600px) {
-    .container { padding: 0 20px; }
+    .container { padding: 0 16px; }
+    .section { padding: 48px 0; }
+    .header-inner { height: 60px; gap: 10px; }
+    .brand-wordmark { font-size: 14px; }
+    .header-cta-hide-sm { display: none; }
     .hw-grid, .sequence-grid { grid-template-columns: 1fr; }
+    .hero-wordmark { font-size: 32px; }
+    .hero-sub { font-size: 16px; }
+    .hero-ctas { flex-direction: column; }
+    .hero-ctas .btn { width: 100%; white-space: normal; text-align: center; }
+    .workbench-controls { grid-template-columns: 1fr; }
+    .workbench-eink { flex-direction: column; gap: 6px; }
+    .mono-tag { white-space: normal; line-height: 1.3; font-size: 10px; padding: 6px 10px; max-width: 100%; }
+    .suite-card, .suite-mesh-card, .suite-org-bar { padding: 18px; }
+    .suite-title { font-size: 21px; }
+    .suite-repo { font-size: 10px; word-break: break-all; }
     .waitlist-row { flex-direction: column; }
-    .waitlist-input { flex: none; width: 100%; height: 48px; }
-    .section-title { font-size: 32px; }
+    .waitlist-input { flex: none; width: 100%; height: 48px; font-size: 16px; }
+    .section-title { font-size: 28px; }
+    .section-lead { font-size: 15px; }
   }
 
   /* Software Services Dropdown */
@@ -380,10 +416,57 @@
         
       </nav>
       <div class="header-actions">
-        <a href="./cohort.html" class="btn btn--orange btn--sm">Explore Cohort #1</a>
+        <a href="./cohort.html" class="btn btn--orange btn--sm header-cta-hide-sm">Explore Cohort #1</a>
+        <button type="button" class="btn btn--sm mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer">Menu &#9776;</button>
       </div>
     </div>
   </header>
+
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
+    
+    <div class="mobile-drawer-label">Open Desk &amp; Core Tools</div>
+    <div class="mobile-drawer-list">
+      
+      <a href="./software/local-node.html" class="mobile-drawer-link">
+        <span>Local Node</span>
+        <span class="mobile-drawer-code">NODE-01</span>
+      </a>
+      
+      <a href="./software/hardware-bridge.html" class="mobile-drawer-link">
+        <span>Hardware Bridge</span>
+        <span class="mobile-drawer-code">BRIDGE-01</span>
+      </a>
+      
+      <a href="./software/fluid-eval.html" class="mobile-drawer-link">
+        <span>Fluid Eval</span>
+        <span class="mobile-drawer-code">EVAL-01</span>
+      </a>
+      
+      <a href="./software/appliances.html" class="mobile-drawer-link">
+        <span>Appliances</span>
+        <span class="mobile-drawer-code">APP-01</span>
+      </a>
+      
+    </div>
+    <div class="mobile-drawer-label">Operated Network</div>
+    <div class="mobile-drawer-list">
+      
+      <a href="./software/the-mesh.html" class="mobile-drawer-link is-mesh">
+        <span>The Mesh</span>
+        <span class="mobile-drawer-code">MESH-01</span>
+      </a>
+      
+    </div>
+    
+    <div class="mobile-drawer-label">Sections</div>
+    <div class="mobile-drawer-list">
+      <a href="#web-03b-software" class="mobile-drawer-link"><span>Software Suite</span><span class="mobile-drawer-code">5 PRODUCTS</span></a>
+      <a href="#web-04-hardware" class="mobile-drawer-link"><span>Hardware Rev 01</span><span class="mobile-drawer-code">BLOCKS</span></a>
+      <a href="#web-05-sequence" class="mobile-drawer-link"><span>5-Step Sequence</span><span class="mobile-drawer-code">FLOW</span></a>
+      <a href="#web-07-pricing" class="mobile-drawer-link"><span>Founding 25 Pricing</span><span class="mobile-drawer-code">$3,200</span></a>
+      <a href="./cohort.html" class="mobile-drawer-link" style="background:var(--orange); color:var(--charcoal); border-color:var(--charcoal);"><span>Explore Cohort #1</span><span class="mobile-drawer-code" style="color:var(--charcoal);">&rarr;</span></a>
+    </div>
+  </nav>
 
   <main>
   
@@ -905,6 +988,24 @@
       document.addEventListener('click', function () {
         dd.classList.remove('is-open');
         ddBtn.setAttribute('aria-expanded', 'false');
+      });
+    }
+    var mBtn = document.getElementById('mobile-menu-btn');
+    var mDrawer = document.getElementById('mobile-drawer');
+    if (mBtn && mDrawer) {
+      mBtn.addEventListener('click', function () {
+        var open = mDrawer.classList.toggle('is-open');
+        mBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        mBtn.innerHTML = open ? 'Close &times;' : 'Menu &#9776;';
+        document.body.style.overflow = open ? 'hidden' : '';
+      });
+      mDrawer.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          mDrawer.classList.remove('is-open');
+          mBtn.setAttribute('aria-expanded', 'false');
+          mBtn.innerHTML = 'Menu &#9776;';
+          document.body.style.overflow = '';
+        });
       });
     }
     var form = document.getElementById('waitlist-form');
