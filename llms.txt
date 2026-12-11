@@ -23,9 +23,9 @@ Moldable Appliances turns personal AI automations into durable, eval-backed tool
 - **CTRL-01 (Control Dial Block):** Knurled detent dial for tuning thresholds and grading runs without opening an IDE.
 - **VIEW-01 (E-Ink Status Block):** Glanceable paper-white screen for live run counts, eval pass rates, and incoming MPP payouts.
 
-## The Founding 25 Co-Creators ($2,500 All-In · 25 Seats Max)
+## The Founding 25 Co-Creators ($3,200 All-In · 25 Seats Max)
 
-- **Founding 25 Co-Creator ($2,500):** Limited to 25 builders. Includes a Day-1 Intech Grid tactile desk rig shipped Week 1, a finished Batch #1 Rev 01 custom hardware kit co-built in Shenzhen, full Software Suite access + Founding Mesh Credits, and the 4-week live build-along.
+- **Founding 25 Co-Creator ($3,200):** Limited to 25 builders. Includes a Day-1 Intech Grid tactile desk rig shipped Week 1, a finished Batch #1 Rev 01 custom hardware kit co-built in Shenzhen, $1,000 in Founding Mesh Credits, day-1 access to 2 years of battle-tested production Appliances seeded onto The Mesh, founding builder fee terms & priority Registry placement, and the 4-week live build-along.
 
 ## Sections
 
