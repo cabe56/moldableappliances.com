@@ -344,6 +344,45 @@
     .footer-box { padding: 20px; }
   }
 
+  /* Interactive FIG 01 — 3-Era Email Triage Graduation Card */
+  .era-pain-bar { padding: 8px 10px; border: 1.5px dashed #B83700; background: rgba(255, 79, 0, 0.06); font-family: var(--font-mono); font-size: 10.5px; color: #B83700; font-weight: 700; }
+  .era-ladder { display: flex; flex-direction: column; gap: 6px; }
+  .era-step {
+    width: 100%; text-align: left; padding: 9px 11px;
+    border: 2px solid var(--border-strong); background: var(--bg-page); color: var(--fg-primary);
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer;
+    transition: transform 100ms ease, background 120ms ease;
+  }
+  .era-step:hover { background: var(--bg-section-alt); }
+  .era-step.is-active { background: var(--charcoal); color: var(--chalk); border-color: var(--charcoal); box-shadow: 3px 3px 0 var(--orange); }
+  .era-step-title { font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.04em; }
+  .era-step.is-active .era-step-title { color: var(--orange); }
+  .era-step-sub { font-size: 12px; color: var(--fg-muted); margin-top: 2px; }
+  .era-step.is-active .era-step-sub { color: var(--muted-dark); }
+  .era-badge { font-family: var(--font-mono); font-size: 11px; font-weight: 700; padding: 3px 7px; border: 1.5px solid var(--charcoal); flex-shrink: 0; }
+  .era-badge--1 { background: var(--putty); color: var(--charcoal); }
+  .era-badge--2 { background: var(--yellow); color: var(--charcoal); }
+  .era-badge--3 { background: var(--sage); color: var(--white); }
+
+  .era-stage { padding: 12px; border: 2px solid var(--border-strong); background: var(--bg-section-alt); display: flex; flex-direction: column; gap: 10px; }
+  .era-email { padding: 10px; border: 1.5px solid var(--border-strong); background: var(--bg-card); font-size: 12.5px; line-height: 1.45; }
+  .era-email-meta { font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--orange-text); margin-bottom: 4px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .era-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .era-key {
+    padding: 9px 4px; border: 2px solid var(--charcoal); box-shadow: 0 3px 0 var(--charcoal);
+    font-family: var(--font-mono); font-size: 10px; font-weight: 700; text-transform: uppercase;
+    cursor: pointer; background: var(--bg-card); color: var(--charcoal); text-align: center;
+  }
+  .era-key:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--charcoal); }
+  .era-key--orange { background: var(--orange); color: var(--charcoal); }
+  .era-key--yellow { background: var(--yellow); color: var(--charcoal); }
+  .era-key--sage { background: var(--sage); color: var(--white); }
+
+  .era-ramp { display: flex; flex-direction: column; gap: 5px; font-family: var(--font-mono); font-size: 10.5px; }
+  .era-ramp-top { display: flex; justify-content: space-between; font-weight: 700; }
+  .era-ramp-track { height: 10px; background: var(--putty); border: 1.5px solid var(--charcoal); overflow: hidden; }
+  .era-ramp-fill { height: 100%; width: 64%; background: var(--orange); transition: width 260ms ease, background 260ms ease; }
+
   #__morphBar, #__morphBubble, #__morphGridHud {
     left: 50% !important;
     transform: translateX(-50%) !important;
@@ -499,17 +538,51 @@
             </div>
             
           </div>
-          <div class="tactile-card workbench-frame">
-            <div class="workbench-head"><span>FIG 01 // 3-BLOCK CONCEPT CLUSTER</span><span>REV 01 // INTERACTIVE</span></div>
-            <div class="workbench-img-wrap"><img src="assets/snapped-cluster.webp" alt="FIG 01 // 3-BLOCK CONCEPT CLUSTER" width="1008" height="567" fetchpriority="high" decoding="async"></div>
-            <div class="workbench-controls">
-              <button type="button" class="wb-btn is-active" data-mode="voice">01 PTT: TEACH</button>
-              <button type="button" class="wb-btn" data-mode="eval">02 DIAL: EVAL</button>
-              <button type="button" class="wb-btn" data-mode="publish">03 NET: PUBLISH</button>
+          <div class="tactile-card workbench-frame" id="fig01-card">
+            <div class="workbench-head"><span>FIG 01 // EMAIL TRIAGE APPLIANCE</span><span>INTERACTIVE DEMO</span></div>
+            <div class="era-pain-bar">&times; IDE prompt scripts break silently &mdash; nobody writes evals in a spreadsheet.</div>
+
+            <div class="era-ladder" role="tablist" aria-label="Email Triage Graduation Eras">
+              <button type="button" class="era-step is-active" data-era="1" role="tab" aria-selected="true">
+                <div>
+                  <div class="era-step-title">ERA 1 // TEACH BY BUTTON &amp; VOICE</div>
+                  <div class="era-step-sub">Grade 20 real emails in 2 min &mdash; zero IDE</div>
+                </div>
+                <span class="era-badge era-badge--1">64%</span>
+              </button>
+              <button type="button" class="era-step" data-era="2" role="tab" aria-selected="false">
+                <div>
+                  <div class="era-step-title">ERA 2 // DRAFT-ONLY LIVE</div>
+                  <div class="era-step-sub">Routes &amp; writes drafts; tap 1 key to approve</div>
+                </div>
+                <span class="era-badge era-badge--2">89%</span>
+              </button>
+              <button type="button" class="era-step" data-era="3" role="tab" aria-selected="false">
+                <div>
+                  <div class="era-step-title">ERA 3 // AUTONOMOUS COWORKER</div>
+                  <div class="era-step-sub">Runs 24/7 on The Mesh &middot; verifiable eval proof</div>
+                </div>
+                <span class="era-badge era-badge--3">98% &check;</span>
+              </button>
             </div>
-            <div class="workbench-eink" aria-live="polite">
-              <span id="wb-log">&gt; VOICE-01: "Flag filings with new directors."</span>
-              <span class="workbench-eink__status" id="wb-status">EVAL: 98%</span>
+
+            <div class="era-stage" aria-live="polite">
+              <div class="era-email" id="era-email-box">
+                <div class="era-email-meta"><span>INCOMING EMAIL // EDGE CASE</span><span>AI GUESS: ARCHIVE?</span></div>
+                <strong>From:</strong> billing@acme.io &mdash; <strong>Invoice #4821 ($6,400) overdue 14d</strong>
+              </div>
+              <div class="era-keys" id="era-keys-box">
+                <button type="button" class="era-key" data-next="2">[1] ARCHIVE</button>
+                <button type="button" class="era-key era-key--orange" data-next="2">[2] ESCALATE</button>
+                <button type="button" class="era-key era-key--yellow" data-next="2">[HOLD] RULE</button>
+              </div>
+              <div class="era-ramp">
+                <div class="era-ramp-top">
+                  <span id="era-ramp-label">AGREEMENT TRUST RAMP // ERA 1</span>
+                  <span id="era-ramp-pct" style="color:var(--orange-text);">64%</span>
+                </div>
+                <div class="era-ramp-track"><div class="era-ramp-fill" id="era-ramp-fill"></div></div>
+              </div>
             </div>
           </div>
         </div>
@@ -953,19 +1026,75 @@
 
 <script>
   (function () {
-    var wbData = {
-      voice: { log: '> VOICE-01: "Flag filings with new directors."', status: 'EVAL: 98%' },
-      eval: { log: '> CTRL-01: Threshold 0.92 · 14 cases passed.', status: 'PASS: 14/14' },
-      publish: { log: '> NET: Live via MCP · $0.04/run (MPP).', status: 'LIVE: MCP' }
+    var eraStates = {
+      1: {
+        email: '<div class="era-email-meta"><span>INCOMING EMAIL // EDGE CASE</span><span>AI GUESS: ARCHIVE?</span></div><strong>From:</strong> billing@acme.io &mdash; <strong>Invoice #4821 ($6,400) overdue 14d</strong>',
+        keys: [
+          { label: '[1] ARCHIVE', cls: '', next: '2' },
+          { label: '[2] ESCALATE', cls: 'era-key--orange', next: '2' },
+          { label: '[HOLD] RULE', cls: 'era-key--yellow', next: '2' }
+        ],
+        rampLabel: 'AGREEMENT TRUST RAMP // ERA 1',
+        pct: '64%',
+        width: '64%',
+        color: '#5B5A55'
+      },
+      2: {
+        email: '<div class="era-email-meta"><span>RULE LOCKED: &gt;$5K &rarr; CFO</span><span style="color:var(--sage);">DRAFT READY</span></div><strong>Draft to CFO:</strong> "Flagging Acme Invoice #4821 ($6,400, 14d overdue) for immediate review."',
+        keys: [
+          { label: '[1] APPROVE &check;', cls: 'era-key--sage', next: '3' },
+          { label: '[2] EDIT', cls: 'era-key--yellow', next: '3' },
+          { label: '[HOLD] TWEAK', cls: 'era-key--orange', next: '3' }
+        ],
+        rampLabel: 'AGREEMENT TRUST RAMP // ERA 2',
+        pct: '89%',
+        width: '89%',
+        color: '#F5B700'
+      },
+      3: {
+        email: '<div class="era-email-meta"><span style="color:var(--sage);">&check; AUTONOMOUS ON THE MESH</span><span>18/18 EVALS PASS</span></div><strong>Live Coworker:</strong> Auto-routes invoices &gt;$5k to CFO, archives noise, shareable or $0.02/run.',
+        keys: [
+          { label: 'REPLAY ERA 1', cls: '', next: '1' },
+          { label: 'VIEW MESH &rarr;', cls: 'era-key--orange', href: './software/the-mesh.html' },
+          { label: 'FLUID EVAL &rarr;', cls: 'era-key--sage', href: './software/fluid-eval.html' }
+        ],
+        rampLabel: 'VERIFIED AUTONOMY // ERA 3',
+        pct: '98% ✓',
+        width: '98%',
+        color: '#236355'
+      }
     };
-    document.querySelectorAll('.wb-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        document.querySelectorAll('.wb-btn').forEach(function (b) { b.classList.remove('is-active'); });
-        btn.classList.add('is-active');
-        var d = wbData[btn.dataset.mode];
-        if (d) { document.getElementById('wb-log').textContent = d.log; document.getElementById('wb-status').textContent = d.status; }
+    function setEra(num) {
+      var st = eraStates[num];
+      if (!st) return;
+      document.querySelectorAll('.era-step').forEach(function (btn) {
+        var on = btn.dataset.era === String(num);
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
       });
+      var emailBox = document.getElementById('era-email-box');
+      var keysBox = document.getElementById('era-keys-box');
+      var fill = document.getElementById('era-ramp-fill');
+      var lbl = document.getElementById('era-ramp-label');
+      var pct = document.getElementById('era-ramp-pct');
+      if (emailBox) emailBox.innerHTML = st.email;
+      if (lbl) lbl.textContent = st.rampLabel;
+      if (pct) pct.textContent = st.pct;
+      if (fill) { fill.style.width = st.width; fill.style.background = st.color; }
+      if (keysBox) {
+        keysBox.innerHTML = st.keys.map(function (k) {
+          if (k.href) return '<a href="' + k.href + '" class="era-key ' + k.cls + '">' + k.label + '</a>';
+          return '<button type="button" class="era-key ' + k.cls + '" data-next="' + k.next + '">' + k.label + '</button>';
+        }).join('');
+        keysBox.querySelectorAll('button[data-next]').forEach(function (b) {
+          b.addEventListener('click', function () { setEra(b.dataset.next); });
+        });
+      }
+    }
+    document.querySelectorAll('.era-step').forEach(function (btn) {
+      btn.addEventListener('click', function () { setEra(btn.dataset.era); });
     });
+    setEra('1');
     var hwCards = document.querySelectorAll('.hw-card');
     hwCards.forEach(function (card) {
       card.addEventListener('click', function () {
