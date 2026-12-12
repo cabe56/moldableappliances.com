@@ -16,6 +16,8 @@
 <meta name="twitter:description" content="Composable automations. Hardware included. Build, evaluate, and compose real AI appliances in a 4-week live cohort.">
 <meta name="twitter:image" content="https://moldableappliances.com/assets/og-preview.jpg">
 <link rel="canonical" href="https://moldableappliances.com/">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0H2DFQW3JH"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0H2DFQW3JH');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -1127,6 +1129,7 @@
           return r.json().then(function (d) { return { ok: r.ok, data: d }; });
         }).then(function (res) {
           if (!res.ok) { fbEl.textContent = (res.data && res.data.error) || 'COULD NOT SAVE.'; return; }
+          if (window.gtag) gtag('event', 'generate_lead', { page: location.pathname });
           fbEl.textContent = 'SAVED FOR ' + email.toUpperCase() + ' // WE WILL KEEP YOU POSTED.';
           form.reset();
         }).catch(function () {
@@ -1152,6 +1155,31 @@
     }
     var q = new URLSearchParams(location.search);
     var tok = q.get('review');
+    var trackBase = (location.hostname === '127.0.0.1' || location.hostname === 'localhost') ? 'http://127.0.0.1:8796' : 'https://viewer-emphasis-seminar-sleeps.trycloudflare.com';
+    var sid = sessionStorage.getItem('ma_sid') || (Math.random().toString(36).slice(2) + Date.now().toString(36));
+    sessionStorage.setItem('ma_sid', sid);
+    var t0 = Date.now();
+    function sendEv(ev, extra) {
+      var p = Object.assign({ event: ev, page: location.pathname, session_id: sid, token: tok || '', referrer: document.referrer || '', viewport: window.innerWidth + 'x' + window.innerHeight }, extra || {});
+      var blob = new Blob([JSON.stringify(p)], { type: 'text/plain' });
+      if (navigator.sendBeacon) navigator.sendBeacon(trackBase + '/track', blob);
+    }
+    sendEv('pageview');
+    var maxPct = 0, marks = [25, 50, 75, 100], seenM = {};
+    window.addEventListener('scroll', function () {
+      var docH = document.documentElement.scrollHeight - window.innerHeight;
+      if (docH <= 0) return;
+      var pct = Math.round((window.scrollY / docH) * 100);
+      if (pct > maxPct) maxPct = pct;
+      marks.forEach(function (m) { if (pct >= m && !seenM[m]) { seenM[m] = 1; sendEv('scroll', { scroll_pct: m }); } });
+    }, { passive: true });
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest('a.btn, .nav-link, .wb-btn, .hw-card, .market-card');
+      if (!el) return;
+      var sec = el.closest('section[id]');
+      sendEv('click', { label: (el.innerText || el.getAttribute('href') || '').trim().slice(0, 80), section_id: sec ? sec.id : 'nav' });
+    }, true);
+    window.addEventListener('pagehide', function () { sendEv('leave', { duration_ms: Date.now() - t0, scroll_pct: maxPct }); });
     if (!tok) return;
     var api = q.get('api') || (location.hostname === '127.0.0.1' || location.hostname === 'localhost' ? 'http://127.0.0.1:8796' : 'https://viewer-emphasis-seminar-sleeps.trycloudflare.com');
     window.__MA_REVIEW = { token: tok, api: api };
