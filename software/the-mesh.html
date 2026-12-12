@@ -89,7 +89,11 @@
     background: var(--bg-card); border: 2px solid var(--border-strong); box-shadow: 6px 6px 0 var(--shadow-color);
     padding: 18px; display: none; z-index: 80;
   }
+  .nav-dropdown-panel::before {
+    content: ""; position: absolute; top: -16px; left: 0; right: 0; height: 16px;
+  }
   .nav-dropdown.is-open .nav-dropdown-panel,
+  .nav-dropdown.is-hover .nav-dropdown-panel,
   .nav-dropdown:hover .nav-dropdown-panel,
   .nav-dropdown:focus-within .nav-dropdown-panel { display: block; }
   .nav-dd-group-label { font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 10px; display: flex; justify-content: space-between; }
@@ -498,7 +502,6 @@ $ mesh publish ./inbox-triage --network workloop --price 0.02</pre>
 
     <section class="section section--putty" id="architecture">
       <div class="container">
-        <div class="section-kicker"><span class="kicker-dot"></span>ARCHITECTURE &amp; LAYERS</div>
         <h2 class="section-title">How The Mesh works by layer.</h2>
         <p class="section-lead">Sane defaults at the top so anyone can start immediately—inspectable, hackable boundaries underneath so builders and agents can intervene at any layer.</p>
         <div class="layers-grid">
@@ -534,7 +537,6 @@ $ mesh publish ./inbox-triage --network workloop --price 0.02</pre>
     
     <section class="section grid-bg" id="seed-networks">
       <div class="container">
-        <div class="section-kicker"><span class="kicker-dot"></span>THE 4 SEED NETWORKS // KICKSTARTING THE MESH</div>
         <h2 class="section-title">Four vertical networks seeding The Mesh on day one.</h2>
         <p class="section-lead">Instead of launching an empty network, The Mesh opens with four real mini-networks—Maritime, Financial, Workloop, and Motherboard—stocked with <strong>61 trainable Appliances</strong> you can call, bridge, or fork immediately.</p>
 
@@ -1164,7 +1166,6 @@ $ mesh publish ./inbox-triage --network workloop --price 0.02</pre>
 
     <section class="section section--dark" id="connections">
       <div class="container">
-        <div class="section-kicker"><span class="kicker-dot"></span>SUITE INTERFACES</div>
         <h2 class="section-title">How The Mesh connects to the rest of the suite.</h2>
         <p class="section-lead">Each product is cleanly segregated with explicit contracts so you can adopt one piece standalone or snap the full stack together.</p>
         <div class="conn-grid">
@@ -1208,7 +1209,6 @@ $ mesh publish ./inbox-triage --network workloop --price 0.02</pre>
 
     <section class="section grid-bg" id="blueprint">
       <div class="container">
-        <div class="section-kicker"><span class="kicker-dot"></span>OPERATED PLATFORM MODULES</div>
         <h2 class="section-title">What Moldable Appliances operates in The Mesh</h2>
         <p class="section-lead">
           
@@ -1309,14 +1309,40 @@ $ mesh publish ./inbox-triage --network workloop --price 0.02</pre>
     var dd = document.getElementById('software-dropdown');
     if (dd) {
       var trigger = dd.querySelector('button');
+      var ddHoverTimer = null;
+      dd.addEventListener('mouseenter', function () {
+        clearTimeout(ddHoverTimer);
+        dd.classList.add('is-hover');
+      });
+      dd.addEventListener('mouseleave', function () {
+        clearTimeout(ddHoverTimer);
+        ddHoverTimer = setTimeout(function () {
+          dd.classList.remove('is-hover');
+        }, 200);
+      });
       trigger.addEventListener('click', function (e) {
         e.stopPropagation();
         var open = dd.classList.toggle('is-open');
+        if (!open) dd.classList.remove('is-hover');
         trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
-      document.addEventListener('click', function () {
-        dd.classList.remove('is-open');
-        trigger.setAttribute('aria-expanded', 'false');
+      dd.querySelectorAll('.nav-dropdown-panel a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          dd.classList.remove('is-open', 'is-hover');
+          trigger.setAttribute('aria-expanded', 'false');
+        });
+      });
+      document.addEventListener('click', function (e) {
+        if (!dd.contains(e.target)) {
+          dd.classList.remove('is-open', 'is-hover');
+          trigger.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          dd.classList.remove('is-open', 'is-hover');
+          trigger.setAttribute('aria-expanded', 'false');
+        }
       });
     }
 

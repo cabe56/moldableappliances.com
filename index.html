@@ -256,6 +256,7 @@
 
   @media (max-width: 1020px) {
     .hero-grid, .split-specs, .market-split, .footer-box, .suite-open-grid, .suite-mesh-card { grid-template-columns: 1fr; }
+    #fig01-card { display: none; }
     .hw-grid, .sequence-grid { grid-template-columns: repeat(2, 1fr); }
     .pillars-cols, .metric-cards { grid-template-columns: 1fr; }
     .header-nav { display: none; }
@@ -294,7 +295,11 @@
     background: var(--bg-card); border: 2px solid var(--border-strong); box-shadow: 6px 6px 0 var(--shadow-color);
     padding: 18px; display: none; z-index: 80;
   }
+  .nav-dropdown-panel::before {
+    content: ""; position: absolute; top: -16px; left: 0; right: 0; height: 16px;
+  }
   .nav-dropdown.is-open .nav-dropdown-panel,
+  .nav-dropdown.is-hover .nav-dropdown-panel,
   .nav-dropdown:hover .nav-dropdown-panel,
   .nav-dropdown:focus-within .nav-dropdown-panel { display: block; }
   .nav-dd-group-label { font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 10px; display: flex; justify-content: space-between; }
@@ -315,7 +320,7 @@
 
   /* Software Suite Section */
   .suite-group-label { margin-top: 28px; margin-bottom: 14px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-  .suite-open-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .suite-open-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 28px; }
   .suite-card { padding: 24px; display: flex; flex-direction: column; gap: 12px; transition: transform 120ms ease; }
   .suite-card:hover { transform: translate(-2px, -2px); }
   .suite-card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -324,7 +329,7 @@
   .suite-desc { font-size: 15px; line-height: 1.5; color: var(--fg-muted); }
   .suite-foot { margin-top: auto; padding-top: 14px; border-top: 1px dashed var(--rule-dashed); display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 11px; font-weight: 700; text-transform: uppercase; }
   .suite-cta { color: var(--orange-text); }
-  .suite-mesh-card { margin-top: 20px; padding: 26px; background: var(--charcoal); color: var(--chalk); border: 2px solid var(--charcoal); box-shadow: 6px 6px 0 var(--orange); display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 24px; align-items: center; transition: transform 120ms ease; }
+  .suite-mesh-card { margin-top: 24px; padding: 26px; background: var(--charcoal); color: var(--chalk); border: 2px solid var(--charcoal); box-shadow: 6px 6px 0 var(--orange); display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 24px; align-items: center; transition: transform 120ms ease; }
   .suite-mesh-card:hover { transform: translate(-2px, -2px); }
   .suite-mesh-card .suite-desc { color: var(--muted-dark); }
   .suite-mesh-card .suite-repo { color: var(--yellow); }
@@ -727,14 +732,9 @@
       <div class="container">
 
       
-        <div class="section-kicker"><span class="kicker-dot"></span>THE SOFTWARE SUITE // 5 DISTINCT PRODUCTS</div>
         <h2 class="section-title">Open on your desk. Operated in the network.</h2>
         <p class="section-lead">Four open-source, remixable core tools you can hack and run standalone—connected through one operated Mesh network. Click any product to inspect its architecture and planned repo.</p>
         
-        <div class="suite-group-label">
-          <span>01 // OPEN DESK &amp; CORE TOOLS (HACKABLE &middot; REMIXABLE)</span>
-          <span>GITHUB.COM/MOLDABLE-APPLIANCES (STAGING)</span>
-        </div>
         <div class="suite-open-grid">
           
           <a href="./software/local-node.html" class="tactile-card suite-card">
@@ -789,10 +789,6 @@
             </div>
           </a>
           
-        </div>
-        <div class="suite-group-label" style="margin-top:32px;">
-          <span>02 // OPERATED NETWORK (CLOSED &middot; SELF-SUSTAINING)</span>
-          <span>MANAGED HOSTING &middot; TRUST &middot; PAYMENTS</span>
         </div>
         
         <a href="./software/the-mesh.html" class="suite-mesh-card">
@@ -1058,14 +1054,40 @@
     var dd = document.getElementById('software-dropdown');
     if (dd) {
       var ddBtn = dd.querySelector('button');
+      var ddHoverTimer = null;
+      dd.addEventListener('mouseenter', function () {
+        clearTimeout(ddHoverTimer);
+        dd.classList.add('is-hover');
+      });
+      dd.addEventListener('mouseleave', function () {
+        clearTimeout(ddHoverTimer);
+        ddHoverTimer = setTimeout(function () {
+          dd.classList.remove('is-hover');
+        }, 200);
+      });
       ddBtn.addEventListener('click', function (e) {
         e.stopPropagation();
         var open = dd.classList.toggle('is-open');
+        if (!open) dd.classList.remove('is-hover');
         ddBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
-      document.addEventListener('click', function () {
-        dd.classList.remove('is-open');
-        ddBtn.setAttribute('aria-expanded', 'false');
+      dd.querySelectorAll('.nav-dropdown-panel a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          dd.classList.remove('is-open', 'is-hover');
+          ddBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+      document.addEventListener('click', function (e) {
+        if (!dd.contains(e.target)) {
+          dd.classList.remove('is-open', 'is-hover');
+          ddBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          dd.classList.remove('is-open', 'is-hover');
+          ddBtn.setAttribute('aria-expanded', 'false');
+        }
       });
     }
     var mBtn = document.getElementById('mobile-menu-btn');
