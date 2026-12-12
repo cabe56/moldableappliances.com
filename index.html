@@ -258,7 +258,6 @@
 
   @media (max-width: 1020px) {
     .hero-grid, .split-specs, .market-split, .footer-box, .suite-open-grid, .suite-mesh-card { grid-template-columns: 1fr; }
-    #fig01-card { display: none; }
     .hw-grid, .sequence-grid { grid-template-columns: repeat(2, 1fr); }
     .pillars-cols, .metric-cards { grid-template-columns: 1fr; }
     .header-nav { display: none; }
@@ -546,32 +545,13 @@
             
           </div>
           <div class="tactile-card workbench-frame" id="fig01-card">
-            <div class="workbench-head"><span>FIG 01 // THE NEW UNIT</span><span>NOT JUST AN AGENT</span></div>
-
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;">
-              <div style="padding:12px;border:2px solid var(--border-strong);background:var(--bg-page);">
-                <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--orange-text);">MOLDABLE <span style="color:var(--fg-muted);font-weight:500;">(adj.)</span></div>
-                <div style="font-size:12.5px;line-height:1.45;margin-top:5px;color:var(--fg-primary);">Adapts to how you actually work&mdash;not the other way around. You reshape its behavior, interface, and physical controls directly instead of settling for rigid software.</div>
-              </div>
-              <div style="padding:12px;border:2px solid var(--border-strong);background:var(--charcoal);color:var(--chalk);">
-                <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--yellow);">APPLIANCE <span style="color:#A8A69E;font-weight:500;">(n.)</span></div>
-                <div style="font-size:12.5px;line-height:1.45;margin-top:5px;color:var(--chalk);">A new productive unit in the AI economy: one portable folder, isolated sandbox, trainable loop, and multi-protocol server.</div>
-              </div>
+            <div class="workbench-head"><span>FIG 01 // 3-BLOCK CONCEPT CLUSTER</span><span>MAGNETIC HARDWARE</span></div>
+            <div class="workbench-img-wrap">
+              <img src="assets/snapped-cluster.webp" alt="Moldable Appliances 3-block hardware cluster" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;">
             </div>
-
-            <div style="border:2px solid var(--border-strong);background:var(--bg-section-alt);padding:12px;display:flex;flex-direction:column;gap:10px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:10px;font-weight:700;gap:8px;flex-wrap:wrap;">
-                <span>ANATOMY OF AN APPLIANCE</span>
-                <span style="color:var(--orange-text);">TAP TO INSPECT</span>
-              </div>
-              <div id="lex-pills" style="display:flex;flex-wrap:wrap;gap:6px;">
-                <button type="button" data-part="folder" style="padding:7px 9px;border:2px solid #1A1A18;background:#FF4F00;color:#1A1A18;font-family:var(--font-mono);font-size:10px;font-weight:700;cursor:pointer;">01 FOLDER</button>
-                <button type="button" data-part="sandbox" style="padding:7px 9px;border:2px solid var(--border-strong);background:var(--bg-card);color:var(--fg-primary);font-family:var(--font-mono);font-size:10px;font-weight:700;cursor:pointer;">02 SANDBOX</button>
-                <button type="button" data-part="loop" style="padding:7px 9px;border:2px solid var(--border-strong);background:var(--bg-card);color:var(--fg-primary);font-family:var(--font-mono);font-size:10px;font-weight:700;cursor:pointer;">03 TRAINABLE LOOP</button>
-                <button type="button" data-part="proto" style="padding:7px 9px;border:2px solid var(--border-strong);background:var(--bg-card);color:var(--fg-primary);font-family:var(--font-mono);font-size:10px;font-weight:700;cursor:pointer;">04 MULTI-PROTOCOL</button>
-                <button type="button" data-part="mesh" style="padding:7px 9px;border:2px solid var(--border-strong);background:var(--bg-card);color:var(--fg-primary);font-family:var(--font-mono);font-size:10px;font-weight:700;cursor:pointer;">05 NODE &amp; MESH</button>
-              </div>
-              <div id="lex-body" aria-live="polite" style="padding:11px;border:1.5px solid var(--border-strong);background:var(--bg-card);font-size:12.5px;line-height:1.5;"></div>
+            <div class="workbench-eink">
+              <span>SCREEN + VOICE PTT + ROTARY DIAL</span>
+              <span class="workbench-eink__status">1 FOLDER &rarr; MCP</span>
             </div>
           </div>
         </div>
@@ -1006,29 +986,6 @@
 
 <script>
   (function () {
-    var lexParts = {
-      folder: '<div style="font-family:var(--font-mono);font-size:10.5px;color:var(--orange-text);font-weight:700;margin-bottom:4px;">PORTABLE &amp; INSPECTABLE</div>A single directory holding instructions, code, skills, and tests&mdash;versioned in git, forkable, and readable by both humans and AI.',
-      sandbox: '<div style="font-family:var(--font-mono);font-size:10.5px;color:var(--orange-text);font-weight:700;margin-bottom:4px;">ISOLATED MACHINE</div>Runs inside its own dedicated environment with separate disk, memory, and permissions&mdash;so one appliance never leaks credentials or state into another.',
-      loop: '<div style="font-family:var(--font-mono);font-size:10.5px;color:var(--orange-text);font-weight:700;margin-bottom:4px;">IMPROVES THROUGH REAL USE</div>Measures outputs against your real judgments, learns from corrections, and gets more reliable every cycle instead of staying a static prompt.',
-      proto: '<div style="font-family:var(--font-mono);font-size:10.5px;color:var(--orange-text);font-weight:700;margin-bottom:4px;">ONE UNIT, MANY INTERFACES</div>Exposes the exact same capability over REST API, MCP, chat UI, messaging, or CLI&mdash;so both humans and other AI agents can plug right in.',
-      mesh: '<div style="font-family:var(--font-mono);font-size:10.5px;color:var(--orange-text);font-weight:700;margin-bottom:4px;">PRIVATE BY DEFAULT, SHAREABLE ANYTIME</div>Accesses your local data strictly through your permission boundary, and deploys to The Mesh when you want friends, teams, or paying agents to call it.'
-    };
-    var lexBody = document.getElementById('lex-body');
-    var lexPills = document.querySelectorAll('#lex-pills button');
-    function setLexPart(k) {
-      if (!lexBody || !lexParts[k]) return;
-      lexBody.innerHTML = lexParts[k];
-      lexPills.forEach(function (p) {
-        var on = p.dataset.part === k;
-        p.style.background = on ? '#FF4F00' : 'var(--bg-card)';
-        p.style.color = on ? '#1A1A18' : 'var(--fg-primary)';
-        p.style.borderColor = on ? '#1A1A18' : 'var(--border-strong)';
-      });
-    }
-    lexPills.forEach(function (p) {
-      p.addEventListener('click', function () { setLexPart(p.dataset.part); });
-    });
-    setLexPart('folder');
     var hwCards = document.querySelectorAll('.hw-card');
     hwCards.forEach(function (card) {
       card.addEventListener('click', function () {
