@@ -1417,7 +1417,7 @@ $ mesh publish ./inbox-triage --network workloop --price 0.02</pre>
     var q = new URLSearchParams(location.search);
     var tok = q.get('review');
     if (tok) {
-      var api = q.get('api') || (location.hostname === '127.0.0.1' || location.hostname === 'localhost' ? 'http://127.0.0.1:8796' : 'https://viewer-emphasis-seminar-sleeps.trycloudflare.com');
+      var api = q.get('api') || (location.hostname === '127.0.0.1' || location.hostname === 'localhost' ? 'http://127.0.0.1:8796' : 'https://dev.moldableappliances.com');
       window.__MA_REVIEW = { token: tok, api: api };
       var rs = document.createElement('script');
       rs.src = '../assets/review-bubble.js';
