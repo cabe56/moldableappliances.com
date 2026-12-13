@@ -64,21 +64,17 @@
   // Map homepage section IDs to human-readable ordered story steps & thesis pillars
   var homeStepNames = {
     'web-01-hero': '01_hero',
-    'web-05-sequence': '02_sequence',
+    'web-06-market': '02_examples',
     'web-02-pain': '03_pain',
-    'web-03-bundle': '04_bundle',
-    'web-03b-software': '05_software',
-    'web-04-hardware': '06_hardware',
-    'web-06-market': '07_mesh_remix',
-    'web-07-pricing': '08_pricing',
-    'web-08-footer': '09_footer_signup'
+    'web-05-sequence': '04_how_it_works',
+    'web-07-pricing': '05_founding_25',
+    'web-08-footer': '06_footer_invite'
   };
 
   var sectionPillars = {
     'web-03b-software': 'software',
     'web-04-hardware': 'hardware',
     'web-06-market': 'mesh',
-    'web-03-bundle': 'cohort',
     'web-07-pricing': 'cohort'
   };
 
