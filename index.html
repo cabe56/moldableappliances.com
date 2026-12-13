@@ -537,7 +537,7 @@
         <div class="hero-grid">
           <div>
             <h1 class="hero-wordmark">Your best AI automations die in a local folder.</h1>
-            <p class="hero-sub">You already create workflows that friends and everyone else could use. Turning a personal workflow into something reliable, shareable, and paid is where momentum dies.</p>
+            <p class="hero-sub">You already create workflows that friends and everyone else could use. Turning a personal workflow into something reliable, shareable, and profitable is hard work.</p>
             <div class="hero-ctas">
               <a href="#web-05-sequence" class="btn btn--orange">See How It Works ↓</a>
               
@@ -1082,7 +1082,8 @@
           return r.json().then(function (d) { return { ok: r.ok, data: d }; });
         }).then(function (res) {
           if (!res.ok) { fbEl.textContent = (res.data && res.data.error) || 'COULD NOT SAVE.'; return; }
-          if (window.gtag) gtag('event', 'generate_lead', { page: location.pathname });
+          if (window.__maSignup) window.__maSignup('home_footer');
+          else if (window.gtag) gtag('event', 'newsletter_signup', { signup_surface: 'home_footer' });
           fbEl.textContent = 'SAVED FOR ' + email.toUpperCase() + ' // WE WILL KEEP YOU POSTED.';
           form.reset();
         }).catch(function () {
@@ -1094,53 +1095,6 @@
     }
   })();
 </script>
-<script>
-  (function () {
-    if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') {
-      var prevSig = null;
-      setInterval(function () {
-        fetch(location.pathname, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
-          var sig = (r.headers.get('Last-Modified') || '') + '|' + (r.headers.get('Content-Length') || '');
-          if (prevSig && sig !== prevSig) location.reload();
-          prevSig = sig;
-        }).catch(function () {});
-      }, 1500);
-    }
-    var q = new URLSearchParams(location.search);
-    var tok = q.get('review');
-    var trackBase = (location.hostname === '127.0.0.1' || location.hostname === 'localhost') ? 'http://127.0.0.1:8796' : 'https://dev.moldableappliances.com';
-    var sid = sessionStorage.getItem('ma_sid') || (Math.random().toString(36).slice(2) + Date.now().toString(36));
-    sessionStorage.setItem('ma_sid', sid);
-    var t0 = Date.now();
-    function sendEv(ev, extra) {
-      var p = Object.assign({ event: ev, page: location.pathname, session_id: sid, token: tok || '', referrer: document.referrer || '', viewport: window.innerWidth + 'x' + window.innerHeight }, extra || {});
-      var blob = new Blob([JSON.stringify(p)], { type: 'text/plain' });
-      if (navigator.sendBeacon) navigator.sendBeacon(trackBase + '/track', blob);
-    }
-    sendEv('pageview');
-    var maxPct = 0, marks = [25, 50, 75, 100], seenM = {};
-    window.addEventListener('scroll', function () {
-      var docH = document.documentElement.scrollHeight - window.innerHeight;
-      if (docH <= 0) return;
-      var pct = Math.round((window.scrollY / docH) * 100);
-      if (pct > maxPct) maxPct = pct;
-      marks.forEach(function (m) { if (pct >= m && !seenM[m]) { seenM[m] = 1; sendEv('scroll', { scroll_pct: m }); } });
-    }, { passive: true });
-    document.addEventListener('click', function (e) {
-      var el = e.target.closest('a.btn, .nav-link, .wb-btn, .hw-card, .market-card');
-      if (!el) return;
-      var sec = el.closest('section[id]');
-      sendEv('click', { label: (el.innerText || el.getAttribute('href') || '').trim().slice(0, 80), section_id: sec ? sec.id : 'nav' });
-    }, true);
-    window.addEventListener('pagehide', function () { sendEv('leave', { duration_ms: Date.now() - t0, scroll_pct: maxPct }); });
-    if (!tok) return;
-    var api = q.get('api') || (location.hostname === '127.0.0.1' || location.hostname === 'localhost' ? 'http://127.0.0.1:8796' : 'https://dev.moldableappliances.com');
-    window.__MA_REVIEW = { token: tok, api: api };
-    var s = document.createElement('script');
-    s.src = 'assets/review-bubble.js';
-    s.defer = true;
-    document.head.appendChild(s);
-  })();
-</script>
+<script src="assets/analytics.js" defer></script>
 </body>
 </html>
