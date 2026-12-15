@@ -1,32 +1,32 @@
 # Moldable Appliances
 
-> Step into the Entry Room and connect your AI agent (ChatGPT, Claude, Codex, Antigravity—or use built-in Web Chat & WhatsApp). Try tested Starter Appliances immediately, then spin up your own private Mesh and connect the tools and groups you care about.
+> Shared AI tools for your home, friends, and team. One person sets it up; everyone else uses it in ChatGPT, Claude, built-in Web Chat, or WhatsApp—with no new app and no $20/mo seat per person.
 
 Website: https://moldableappliances.com/
-Entry Room Mesh: https://mesh.moldableappliances.com/
-Entry Room 1-Step MCP: https://mesh.moldableappliances.com/mcp
+Live Shared Mesh: https://mesh.moldableappliances.com/
+1-Step MCP Endpoint: https://mesh.moldableappliances.com/mcp
 
 ## Overview
 
-Moldable Appliances gives builders and everyday groups one recursive Mesh primitive. Start in the shared Entry Room with zero local install, create your own private /m/<slug> Mesh in seconds, connect Starter Appliances, other Meshes, or your own files via Local Node, and graduate at your own pace.
+Moldable Appliances lets one builder connect or create a tested AI tool once so their whole family, friend group, or office can use it immediately across ChatGPT/Claude (/mcp), built-in Web Chat (/chat), or WhatsApp—sharing one pooled budget and isolated group memory.
 
 ## Graduation Ladder
 
-1. **Enter & Use (Entry Room):** Connect via 1-step /mcp (ChatGPT, Claude, Codex, Antigravity), built-in /chat, or WhatsApp and run tested Starter Library Appliances.
-2. **Create Your Mesh & Connect:** Spin up a private /m/<slug> Mesh ($0 server setup), mount Starter Appliances, bridge other Meshes, or join your own files via Local Node, and invite your group.
-3. **Shape With Examples & Remix:** Capture real examples from live tasks, save reusable multi-tool recipes inside your own Mesh, and share tested eval packs.
-4. **Operate, Earn & Go Sovereign:** Publish always-on Appliances (1–2% direct clients / 15–20% directory discovery) or move your Mesh to your own domain and rules.
+1. **Try Live Tools:** Connect via 1-step /mcp (ChatGPT, Claude, Codex), built-in /chat, or WhatsApp and run tested starter tools immediately.
+2. **Start Your Group:** Spin up a private /m/<slug> Mesh in seconds ($0 server setup), plug in starter tools, friends' tools, or your own files, and invite your circle.
+3. **Shape & Remix:** Capture real examples from live tasks, save reusable multi-tool recipes for your circle, and share tested recipes across groups.
+4. **Publish & Go Sovereign:** Open your best tools to paying users (1–2% direct clients / 15–20% directory discovery) or move your group to your own domain.
 
-## Founding 25 Fast-Track ($3,200 · Stage 5 Accelerator)
+## Founding 25 Fast-Track ($3,200 · Hands-On Accelerator)
 
 - **Founding 25 Co-Creator ($3,200):** Optional guided accelerator capped at 25 builders. Includes 30-min live 1-on-1 setup, 4-week live build-along, Day-1 access to the Starter Library, $1,000 closed-loop Mesh Credits, Day-1 Intech Grid tactile desk rig, and founding builder terms (1–2% direct / 15% directory discovery).
 
 ## Sections
 
-- [Hero — Enter & Connect Your Agent](https://moldableappliances.com/#web-01-hero)
-- [Inside the Entry Room (Starter Appliances)](https://moldableappliances.com/#web-02-entry-room)
-- [Make It Yours — Create Your Mesh & Connect Appliances](https://moldableappliances.com/#web-03-create-mesh)
-- [Graduation Ladder](https://moldableappliances.com/#web-04-ladder)
+- [Hero — Shared AI Tools for Your Home, Friends & Team](https://moldableappliances.com/#web-01-hero)
+- [Live Shared Tools](https://moldableappliances.com/#web-02-entry-room)
+- [Private Group Meshes](https://moldableappliances.com/#web-03-create-mesh)
+- [How You Grow](https://moldableappliances.com/#web-04-ladder)
 - [Local Node (NODE-01)](https://moldableappliances.com/software/local-node.html): Policy-enforced permission boundary for your machine's data, credentials, scripts, and local devices.
 - [Hardware Bridge (BRIDGE-01)](https://moldableappliances.com/software/hardware-bridge.html): Open, remixable desk-hardware bridge that molds firmware, LEDs, screens, and physical controls to any software.
 - [Fluid Eval (EVAL-01)](https://moldableappliances.com/software/fluid-eval.html): Remixable component library and framework for human decisions—built for keyboard, voice, and custom hardware.
@@ -34,4 +34,4 @@ Moldable Appliances gives builders and everyday groups one recursive Mesh primit
 - [Appliances (APP-01)](https://moldableappliances.com/software/appliances.html): A new productive unit for the AI economy—folder, sandbox, trainable loop, and multi-protocol server in one.
 - [Founding 25 Fast-Track](https://moldableappliances.com/#web-05-founding25)
 - [Founding 25 Syllabus (4 Weeks)](https://moldableappliances.com/cohort.html)
-- [Request Entry Room Invite](https://moldableappliances.com/#web-06-footer)
+- [Request Invite](https://moldableappliances.com/#web-06-footer)
