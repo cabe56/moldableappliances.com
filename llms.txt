@@ -1,45 +1,37 @@
 # Moldable Appliances
 
-> Composable automations. Hardware included. Modular tactile hardware, single-player AI automations, verifiable evals, and an MCP + Stripe MPP agent marketplace.
+> Step into the Entry Room and connect your AI agent (ChatGPT, Claude, Codex, Antigravity—or use built-in Web Chat & WhatsApp). Try tested Starter Appliances immediately, then spin up your own private Mesh and connect the tools and groups you care about.
 
 Website: https://moldableappliances.com/
+Entry Room Mesh: https://mesh.moldableappliances.com/
+Entry Room 1-Step MCP: https://mesh.moldableappliances.com/mcp
 
 ## Overview
 
-Moldable Appliances turns personal AI automations into durable, eval-backed tools—and optionally pay-per-run MCP endpoints—with an optional Rev 01 modular hardware kit built in Shenzhen.
+Moldable Appliances gives builders and everyday groups one recursive Mesh primitive. Start in the shared Entry Room with zero local install, create your own private /m/<slug> Mesh in seconds, connect Starter Appliances, other Meshes, or your own files via Local Node, and graduate at your own pace.
 
-## 5-Step Sequence
+## Graduation Ladder
 
-1. **Create (Single-Player):** Build a bespoke automation for your own personal or business workflow.
-2. **Train (Data & Evals):** Capture real edge cases and generate verifiable eval proof.
-3. **Publish (Network Toggle):** Flip one switch to turn a private appliance into a discoverable endpoint.
-4. **Monetize (MCP + Stripe MPP):** Set your margin; AI agents pay per run automatically via machine payments.
-5. **Consume & Remix (Humans + Agents):** Other humans and agents discover, call, and remix your appliance.
+1. **Enter & Use (Entry Room):** Connect via 1-step /mcp (ChatGPT, Claude, Codex, Antigravity), built-in /chat, or WhatsApp and run tested Starter Library Appliances.
+2. **Create Your Mesh & Connect:** Spin up a private /m/<slug> Mesh ($0 server setup), mount Starter Appliances, bridge other Meshes, or join your own files via Local Node, and invite your group.
+3. **Shape With Examples & Remix:** Capture real examples from live tasks, save reusable multi-tool recipes inside your own Mesh, and share tested eval packs.
+4. **Operate, Earn & Go Sovereign:** Publish always-on Appliances (1–2% direct clients / 15–20% directory discovery) or move your Mesh to your own domain and rules.
 
-## Rev 01 Concept Hardware Blocks (Optional)
+## Founding 25 Fast-Track ($3,200 · Stage 5 Accelerator)
 
-- **CORE-01 (Core Compute Block):** Hosts the local appliance runtime, auto-updating open firmware, and magnetic pogo-pin bus.
-- **VOICE-01 (Voice PTT Block):** Hold the physical orange button to teach workflows, narrate corrections, or log evals out loud.
-- **CTRL-01 (Control Dial Block):** Knurled detent dial for tuning thresholds and grading runs without opening an IDE.
-- **VIEW-01 (E-Ink Status Block):** Glanceable paper-white screen for live run counts, eval pass rates, and incoming MPP payouts.
-
-## The Founding 25 Co-Creators ($3,200 All-In · 25 Seats Max)
-
-- **Founding 25 Co-Creator ($3,200):** Limited to 25 builders. Includes a Day-1 Intech Grid tactile desk rig shipped Week 1, a finished Batch #1 Rev 01 custom hardware kit co-built in Shenzhen, $1,000 in Founding Mesh Credits, day-1 access to 2 years of battle-tested production Appliances seeded onto The Mesh, founding builder fee terms & priority Registry placement, and the 4-week live build-along.
+- **Founding 25 Co-Creator ($3,200):** Optional guided accelerator capped at 25 builders. Includes 30-min live 1-on-1 setup, 4-week live build-along, Day-1 access to the Starter Library, $1,000 closed-loop Mesh Credits, Day-1 Intech Grid tactile desk rig, and founding builder terms (1–2% direct / 15% directory discovery).
 
 ## Sections
 
-- [Hero & Offer](https://moldableappliances.com/#web-01-hero)
-- [What You Get in Cohort #1](https://moldableappliances.com/#web-03-bundle)
-- [Software Suite Overview](https://moldableappliances.com/#web-03b-software)
+- [Hero — Enter & Connect Your Agent](https://moldableappliances.com/#web-01-hero)
+- [Inside the Entry Room (Starter Appliances)](https://moldableappliances.com/#web-02-entry-room)
+- [Make It Yours — Create Your Mesh & Connect Appliances](https://moldableappliances.com/#web-03-create-mesh)
+- [Graduation Ladder](https://moldableappliances.com/#web-04-ladder)
 - [Local Node (NODE-01)](https://moldableappliances.com/software/local-node.html): Policy-enforced permission boundary for your machine's data, credentials, scripts, and local devices.
 - [Hardware Bridge (BRIDGE-01)](https://moldableappliances.com/software/hardware-bridge.html): Open, remixable desk-hardware bridge that molds firmware, LEDs, screens, and physical controls to any software.
 - [Fluid Eval (EVAL-01)](https://moldableappliances.com/software/fluid-eval.html): Remixable component library and framework for human decisions—built for keyboard, voice, and custom hardware.
 - [The Mesh (MESH-01)](https://moldableappliances.com/software/the-mesh.html): Nested private mini-networks inside one curated Public Mesh—1-step ChatGPT/Claude.ai MCP URLs, 24/7 /dev/kvm microVMs, objective eval canaries, and bifurcated Stripe MPP settlement.
 - [Appliances (APP-01)](https://moldableappliances.com/software/appliances.html): A new productive unit for the AI economy—folder, sandbox, trainable loop, and multi-protocol server in one.
-- [Concept Hardware Rev 01](https://moldableappliances.com/#web-04-hardware)
-- [The 5-Step Sequence](https://moldableappliances.com/#web-05-sequence)
-- [The Remix Economy](https://moldableappliances.com/#web-06-market)
-- [Batch #1 Pricing & Guarantee](https://moldableappliances.com/#web-07-pricing)
-- [Cohort #1 Curriculum & Syllabus (4 Weeks)](https://moldableappliances.com/cohort.html)
-- [Join Cohort #1 Waitlist](https://moldableappliances.com/#web-08-footer)
+- [Founding 25 Fast-Track](https://moldableappliances.com/#web-05-founding25)
+- [Founding 25 Syllabus (4 Weeks)](https://moldableappliances.com/cohort.html)
+- [Request Entry Room Invite](https://moldableappliances.com/#web-06-footer)

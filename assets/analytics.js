@@ -1,7 +1,9 @@
-/* Google Analytics 4 instrumentation for Moldable Appliances:
- *   Goal:         newsletter_signup (with signup_surface + form_start)
- *   Diagnostic 1: pillar_engage (pillar in {software, hardware, mesh, cohort}, engagement_type, item_label)
- *   Diagnostic 2: story_section_read (DOM-ordered section_step for top-to-bottom story drop-off)
+/* Google Analytics 4 instrumentation for Moldable Appliances (Entry Room & Graduation Funnel):
+ *   Goals:        newsletter_signup (signup_surface, intent_track) + entry_room_cta_click (cta_surface)
+ *   Diagnostics:  entry_appliance_preview (appliance_key, surface_preview),
+ *                 ladder_stage_view + story_section_read (DOM-ordered section_step),
+ *                 founding25_fasttrack_click (source_section),
+ *                 pillar_engage (pillar in {mesh, software, cohort, hardware})
  *   Plus:         sticky review bubble loader across subpages for ?review=<token>
  */
 (function () {
@@ -54,36 +56,39 @@
     window.gtag('event', eventName, params || {});
   }
 
-  // Expose goal helper for newsletter / email signup forms
-  window.__maSignup = function (surface) {
-    ga('newsletter_signup', { signup_surface: surface || 'home_footer' });
+  // Expose goal helper for Entry Room invite / newsletter email signup forms
+  window.__maSignup = function (surface, intentTrack) {
+    ga('newsletter_signup', {
+      signup_surface: surface || 'home_footer',
+      intent_track: intentTrack || 'entry_room'
+    });
   };
 
   var path = location.pathname || '/';
 
-  // Map homepage section IDs to human-readable ordered story steps & thesis pillars
+  // Map homepage section IDs to ordered graduation ladder steps & thesis pillars
   var homeStepNames = {
-    'web-01-hero': '01_hero',
-    'web-06-market': '02_examples',
-    'web-02-pain': '03_pain',
-    'web-05-sequence': '04_how_it_works',
-    'web-07-pricing': '05_founding_25',
-    'web-08-footer': '06_footer_invite'
+    'web-01-hero': '01_hero_entry_room',
+    'web-02-entry-room': '02_inside_entry_room',
+    'web-03-create-mesh': '03_create_connect_mesh',
+    'web-04-ladder': '04_graduation_ladder',
+    'web-05-founding25': '05_founding_25_fasttrack',
+    'web-06-footer': '06_footer_invite'
   };
 
   var sectionPillars = {
-    'web-03b-software': 'software',
-    'web-04-hardware': 'hardware',
-    'web-06-market': 'mesh',
-    'web-07-pricing': 'cohort'
+    'web-02-entry-room': 'mesh',
+    'web-03-create-mesh': 'mesh',
+    'web-04-ladder': 'software',
+    'web-05-founding25': 'cohort'
   };
 
   function pillarForHref(href) {
     if (!href) return '';
-    if (href.indexOf('the-mesh') !== -1 || href.indexOf('#web-06-market') !== -1) return 'mesh';
-    if (href.indexOf('hardware-bridge') !== -1 || href.indexOf('#web-04-hardware') !== -1) return 'hardware';
-    if (href.indexOf('/software/') !== -1 || href.indexOf('#web-03b-software') !== -1) return 'software';
-    if (href.indexOf('cohort') !== -1 || href.indexOf('#web-07-pricing') !== -1 || href.indexOf('#web-03-bundle') !== -1) return 'cohort';
+    if (href.indexOf('mesh.moldableappliances.com') !== -1 || href.indexOf('the-mesh') !== -1 || href.indexOf('#web-02-entry-room') !== -1 || href.indexOf('#web-03-create-mesh') !== -1) return 'mesh';
+    if (href.indexOf('hardware-bridge') !== -1) return 'hardware';
+    if (href.indexOf('/software/') !== -1 || href.indexOf('#web-04-ladder') !== -1) return 'software';
+    if (href.indexOf('cohort') !== -1 || href.indexOf('#web-05-founding25') !== -1) return 'cohort';
     return '';
   }
 
@@ -118,10 +123,12 @@
       accumMs[id] = (accumMs[id] || 0) + Math.max(0, now - start);
       visibleSince[id] = now;
 
-      // Story drop-off milestone: actively viewed >= 1.8s
+      // Story / ladder drop-off milestone: actively viewed >= 1.8s
       if (accumMs[id] >= 1800 && !storySent[id]) {
         storySent[id] = 1;
-        ga('story_section_read', { section_step: stepLabelById[id] || id });
+        var stepName = stepLabelById[id] || id;
+        ga('ladder_stage_view', { section_step: stepName });
+        ga('story_section_read', { section_step: stepName });
       }
       // Pillar passive resonance: actively read a pillar section >= 3.5s
       var p = sectionPillars[id];
@@ -166,10 +173,50 @@
       return;
     }
 
-    // Remix Economy MCP terminal -> mesh pillar
+    // Entry Room primary CTA clicks
+    var entryCta = target.closest('[data-entry-cta]');
+    if (entryCta) {
+      var ctaSurface = entryCta.dataset.entryCta || 'hero';
+      ga('entry_room_cta_click', { cta_surface: ctaSurface });
+      ga('pillar_engage', { pillar: 'mesh', engagement_type: 'click', item_label: 'entry_room:' + ctaSurface });
+      return;
+    }
+
+    // Founding 25 Fast-Track clicks
+    var fastTrack = target.closest('[data-fasttrack-source]');
+    if (fastTrack) {
+      var srcSection = fastTrack.dataset.fasttrackSource || 'unknown';
+      ga('founding25_fasttrack_click', { source_section: srcSection });
+      ga('pillar_engage', { pillar: 'cohort', engagement_type: 'click', item_label: 'fasttrack:' + srcSection });
+      return;
+    }
+
+    // Entry Room Appliance preview card click
     var mkt = target.closest('.market-card');
     if (mkt) {
-      ga('pillar_engage', { pillar: 'mesh', engagement_type: 'widget_interact', item_label: 'remix:' + (mkt.dataset.app || 'tab') });
+      var activeSurfBtn = document.querySelector('[data-surface-preview].is-active');
+      var surfKey = (activeSurfBtn && activeSurfBtn.dataset.surfacePreview) || 'mcp';
+      var appKey = mkt.dataset.app || 'home';
+      ga('entry_appliance_preview', { appliance_key: appKey, surface_preview: surfKey });
+      ga('pillar_engage', { pillar: 'mesh', engagement_type: 'widget_interact', item_label: 'entry_room:' + appKey + ':' + surfKey });
+      return;
+    }
+
+    // Entry Room preview surface toggle (mcp / chat / whatsapp)
+    var surfToggle = target.closest('[data-surface-preview]');
+    if (surfToggle) {
+      var activeCard = document.querySelector('.market-card.is-active');
+      var curApp = (activeCard && activeCard.dataset.app) || 'home';
+      var nextSurf = surfToggle.dataset.surfacePreview || 'mcp';
+      ga('entry_appliance_preview', { appliance_key: curApp, surface_preview: nextSurf });
+      ga('pillar_engage', { pillar: 'mesh', engagement_type: 'widget_interact', item_label: 'surface:' + nextSurf + ':' + curApp });
+      return;
+    }
+
+    // Hero front-door surface tabs
+    var heroSurf = target.closest('[data-hero-surface]');
+    if (heroSurf) {
+      ga('entry_appliance_preview', { appliance_key: 'hero_front_door', surface_preview: heroSurf.dataset.heroSurface || 'mcp' });
       return;
     }
 

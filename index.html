@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Moldable Appliances — Shared AI Tools for Your Home, Friends & Team</title>
+<title>Moldable Appliances — Enter the Mesh & Connect Your AI Agent</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231A1A18'/%3E%3Ctext x='5' y='24' font-family='monospace' font-weight='700' font-size='22' fill='%23FF4F00'%3EM%3C/text%3E%3C/svg%3E">
-<meta name="description" content="Moldable Appliances: give your home, friends, and team their own shared AI tools right inside ChatGPT and Claude. One builder sets it up; everyone else just chats.">
+<meta name="description" content="Moldable Appliances: step into the Entry Room, connect ChatGPT, Claude, Codex, or Antigravity in one step (or use built-in Web Chat), try tested Starter Appliances, and spin up your own private Mesh.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://moldableappliances.com/">
-<meta property="og:title" content="Moldable Appliances — Shared AI Tools for Your Home, Friends & Team">
-<meta property="og:description" content="Your home, friends, and team—each with their own shared AI tools inside ChatGPT &amp; Claude. One builder sets it up; everyone else just chats.">
+<meta property="og:title" content="Moldable Appliances — Enter the Mesh & Connect Your AI Agent">
+<meta property="og:description" content="Step into the Entry Room and connect your AI agent to real shared tools—then create your own private Mesh and connect Appliances.">
 <meta property="og:image" content="https://moldableappliances.com/assets/og-preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Moldable Appliances — Shared AI Tools for Your Home, Friends & Team">
-<meta name="twitter:description" content="Your home, friends, and team—each with their own shared AI tools inside ChatGPT &amp; Claude. One builder sets it up; everyone else just chats.">
+<meta name="twitter:title" content="Moldable Appliances — Enter the Mesh & Connect Your AI Agent">
+<meta name="twitter:description" content="Step into the Entry Room and connect your AI agent to real shared tools—then create your own private Mesh and connect Appliances.">
 <meta name="twitter:image" content="https://moldableappliances.com/assets/og-preview.jpg">
 <link rel="canonical" href="https://moldableappliances.com/">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0H2DFQW3JH"></script>
@@ -215,6 +215,10 @@
   .agent-terminal { background: var(--charcoal); color: var(--chalk); border: 2px solid var(--border-strong); box-shadow: 5px 5px 0 var(--orange); padding: 24px; font-family: var(--font-mono); font-size: 12px; line-height: 1.9; }
   .term-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid rgba(244,242,236,0.22); color: var(--muted-dark); font-size: 11px; }
   .term-led { width: 9px; height: 9px; background: var(--orange); display: inline-block; }
+  .term-surfaces { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .term-surface-btn { font-family: var(--font-mono); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 6px 10px; background: var(--surface-dark); color: var(--muted-dark); border: 1.5px solid rgba(244,242,236,0.28); cursor: pointer; }
+  .term-surface-btn.is-active, .term-surface-btn:hover { background: var(--orange); color: var(--charcoal); border-color: var(--orange); }
+  .term-footer { margin-top: 16px; padding-top: 12px; border-top: 1px dashed rgba(244,242,236,0.22); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 
   /* Formula Cards */
   .formula-bar { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: var(--bg-section-alt); border: 2px solid var(--border-strong); padding: 12px 18px; font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; }
@@ -466,14 +470,15 @@
           </div>
         </div>
         
-        <a href="#web-06-market" class="nav-link">Examples</a>
-        <a href="#web-05-sequence" class="nav-link">How It Works</a>
-        <a href="#web-07-pricing" class="nav-link">Founding 25</a>
-        <a href="./cohort.html" class="nav-link">Syllabus</a>
+        <a href="#web-02-entry-room" class="nav-link">Entry Room</a>
+        <a href="#web-03-create-mesh" class="nav-link">Make It Yours</a>
+        <a href="#web-04-ladder" class="nav-link">How You Grow</a>
+        <a href="#web-05-founding25" class="nav-link" data-fasttrack-source="nav">Founding 25</a>
+        <a href="./cohort.html" class="nav-link" data-fasttrack-source="nav">Syllabus</a>
         
       </nav>
       <div class="header-actions">
-        <a href="./cohort.html#reserve" class="btn btn--orange btn--sm header-cta-hide-sm">Apply: Founding 25</a>
+        <a href="https://mesh.moldableappliances.com" class="btn btn--orange btn--sm header-cta-hide-sm" data-entry-cta="nav">Enter the Mesh &rarr;</a>
         <button type="button" class="btn btn--sm mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer">Menu &#9776;</button>
       </div>
     </div>
@@ -482,10 +487,11 @@
   <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
     <div class="mobile-drawer-label">Page</div>
     <div class="mobile-drawer-list">
-      <a href="#web-06-market" class="mobile-drawer-link"><span>Real Examples</span><span class="mobile-drawer-code">HOME · FRIENDS · WORK</span></a>
-      <a href="#web-05-sequence" class="mobile-drawer-link"><span>How It Works</span><span class="mobile-drawer-code">5 STEPS</span></a>
-      <a href="#web-07-pricing" class="mobile-drawer-link"><span>Founding 25</span><span class="mobile-drawer-code">$3,200</span></a>
-      <a href="./cohort.html#reserve" class="mobile-drawer-link" style="background:var(--orange); color:var(--charcoal); border-color:var(--charcoal);"><span>Apply for Founding 25</span><span class="mobile-drawer-code" style="color:var(--charcoal);">&rarr;</span></a>
+      <a href="https://mesh.moldableappliances.com" class="mobile-drawer-link" data-entry-cta="nav" style="background:var(--orange); color:var(--charcoal); border-color:var(--charcoal);"><span>Enter &amp; Connect Your Agent</span><span class="mobile-drawer-code" style="color:var(--charcoal);">&rarr;</span></a>
+      <a href="#web-02-entry-room" class="mobile-drawer-link"><span>Inside the Entry Room</span><span class="mobile-drawer-code">5 APPLIANCES</span></a>
+      <a href="#web-03-create-mesh" class="mobile-drawer-link"><span>Make It Yours</span><span class="mobile-drawer-code">OWN MESH</span></a>
+      <a href="#web-04-ladder" class="mobile-drawer-link"><span>How You Grow</span><span class="mobile-drawer-code">4 STAGES</span></a>
+      <a href="./cohort.html#reserve" class="mobile-drawer-link" data-fasttrack-source="nav"><span>Founding 25 Fast-Track</span><span class="mobile-drawer-code">$3,200</span></a>
     </div>
     
     <div class="mobile-drawer-label">Under the Hood (Architecture)</div>
@@ -525,26 +531,42 @@
   
     
     
-    <section class="section grid-bg" id="web-01-hero" data-part="web-01-hero" data-label="SHARED AI TOOLBOXES // FOUNDING 25">
+    <section class="section grid-bg" id="web-01-hero" data-part="web-01-hero" data-label="ENTRY ROOM // CONNECT YOUR AGENT">
       <div class="container">
 
       
         <div class="hero-grid">
           <div data-part="hero-copy" data-label="Hero Copy &amp; CTAs">
-            <h1 class="hero-wordmark">Your home, friends, and team — each with their own shared AI tools.</h1>
-            <p class="hero-sub">Right now, ChatGPT and Claude don't know your family budget, your office contracts, or your friend's China sourcing tool. One person sets up and tests a tool once; everyone else accepts one invite and uses it just by chatting.</p>
+            <div style="margin-bottom:18px;"><span class="mono-tag mono-tag--orange">ENTRY ROOM OPEN · CONNECT YOUR AGENT OR JUST CHAT</span></div>
+            <h1 class="hero-wordmark">Step into the Entry Room. Connect your AI agent to real shared tools.</h1>
+            <p class="hero-sub">Connect ChatGPT, Claude, Codex, or Antigravity in one step—or use our built-in Web Chat with no AI subscription required. Try tested Starter Appliances immediately, then spin up your own private Mesh and connect the tools and groups you care about.</p>
             <div class="hero-ctas">
-              <a href="#web-06-market" class="btn btn--orange">See Real Examples ↓</a>
-              <a href="./cohort.html#reserve" class="btn btn--ghost">Apply for Founding 25 →</a>
+              <a href="https://mesh.moldableappliances.com" class="btn btn--orange" data-entry-cta="hero">Enter & Connect Your Agent →</a>
+              <a href="./cohort.html#reserve" class="btn btn--ghost" data-fasttrack-source="hero">Founding 25 Fast-Track →</a>
               
             </div>
-            <div class="hero-meta-note"><span class="kicker-dot"></span><span>WORKS INSIDE CHATGPT & CLAUDE · NO NEW APP FOR YOUR GROUP · POWERED BY MCP & ALWAYS-ON SANDBOXES</span></div>
+            <div class="hero-meta-note"><span class="kicker-dot"></span><span>1-STEP /MCP FOR CHATGPT, CLAUDE & CODEX · BUILT-IN /CHAT & WHATSAPP FOR EVERYONE ELSE · ZERO LOCAL INSTALL</span></div>
           </div>
           <div class="tactile-card workbench-frame" id="fig01-card" data-part="hero-visual" data-label="Hero Visual Card (FIG 01)">
-            <div class="workbench-head"><span>FIG 01 // BUILD ONCE -> SHARE WITH YOUR GROUP</span><span style="white-space:nowrap;flex-shrink:0;">TRAINED BY REAL USAGE</span></div>
+            <div class="workbench-head"><span>FIG 01 // ENTRY ROOM FRONT DOORS</span><span style="white-space:nowrap;flex-shrink:0;">MESH.MOLDABLEAPPLIANCES.COM</span></div>
             <div class="workbench-img-wrap">
-              <img src="assets/hero-appliance-cycle.webp" alt="01 Chat to 02 Appliance to 03 Reuse (You, Friends, Agents), trained by real usage" loading="eager" style="width:100%;aspect-ratio:3/2;object-fit:contain;display:block;background:#F4F2EC;">
+              <img src="assets/hero-appliance-cycle.webp" alt="Enter the Mesh, connect your AI agent, run tested Appliances, and grow into your own private Mesh" loading="eager" style="width:100%;aspect-ratio:3/2;object-fit:contain;display:block;background:#F4F2EC;">
             </div>
+            
+            <div class="workbench-controls" id="hero-surface-tabs">
+              
+              <button type="button" class="wb-btn is-active" data-hero-surface="mcp" data-hero-cmd="https://mesh.moldableappliances.com/mcp" data-hero-status="1-STEP OAUTH · CHATGPT / CLAUDE / CODEX">Agent (/mcp)</button>
+              
+              <button type="button" class="wb-btn" data-hero-surface="chat" data-hero-cmd="https://mesh.moldableappliances.com/chat" data-hero-status="PASSKEY LOGIN · ZERO AI SUB REQUIRED">Web Chat (/chat)</button>
+              
+              <button type="button" class="wb-btn" data-hero-surface="whatsapp" data-hero-cmd="@moldable check our monthly budget" data-hero-status="1 BOT · ISOLATED PER GROUP">WhatsApp Group</button>
+              
+            </div>
+            <div class="workbench-eink" aria-live="polite">
+              <span id="hero-eink-cmd">https://mesh.moldableappliances.com/mcp</span>
+              <span class="workbench-eink__status" id="hero-eink-status">1-STEP OAUTH · CHATGPT / CLAUDE / CODEX</span>
+            </div>
+            
           </div>
         </div>
 
@@ -555,16 +577,17 @@
   
     
     
-    <section class="section section--putty" id="web-06-market" data-part="web-06-market" data-label="REAL EXAMPLES INSIDE CHATGPT & CLAUDE">
+    <section class="section section--putty" id="web-02-entry-room" data-part="web-02-entry-room" data-label="STAGE 01 // INSIDE THE ENTRY ROOM">
       <div class="container">
 
       
-        <h2 class="section-title">One invite per group. Real tools people actually use.</h2>
-        <p class="section-lead">Give your home, friend group, or office its own private AI toolbox—and plug in our live starter library of tested, always-on research and work tools from Day 1. Click an example to preview the chat.</p>
+        <div class="section-kicker"><span class="kicker-dot"></span><span>STAGE 01 // INSIDE THE ENTRY ROOM</span></div>
+        <h2 class="section-title">Try real, always-on Appliances before you set up a single server.</h2>
+        <p class="section-lead">Sign in with one passkey into the Entry Room (mesh.moldableappliances.com) and run tested Starter Library tools right away across ChatGPT/Claude /mcp, built-in /chat, or WhatsApp—backed by objective test rates, never 1–5 star ratings. Click an Appliance or switch surfaces to preview a run.</p>
         <div class="market-split">
           <div class="market-list">
             
-            <article class="tactile-card market-card is-active" data-app="home" data-part="node-home" data-label="Seeded Node: Family Budget & Home Assistant" tabindex="0">
+            <article class="tactile-card market-card is-active" data-app="home" data-part="node-home" data-label="Entry Room Appliance: Family Budget & Home Assistant" tabindex="0">
               <div>
                 <span class="mono-tag mono-tag--orange">HOME GROUP // PRIVATE</span>
                 <h3 class="market-title">Family Budget & Home Assistant</h3>
@@ -573,34 +596,61 @@
               <div class="market-price">PRIVATE GROUP</div>
             </article>
             
-            <article class="tactile-card market-card" data-app="china" data-part="node-china" data-label="Seeded Node: China Research & Factory Sourcing" tabindex="0">
+            <article class="tactile-card market-card" data-app="china" data-part="node-china" data-label="Entry Room Appliance: China Research & Factory Sourcing" tabindex="0">
               <div>
-                <span class="mono-tag mono-tag--yellow">FRIENDS → PUBLIC // SOURCING</span>
+                <span class="mono-tag mono-tag--yellow">SOURCING // VERIFIED B2B</span>
                 <h3 class="market-title">China Research & Factory Sourcing</h3>
-                <div class="market-remix">BUILT ONCE, BRIDGED ACROSS GROUPS · TAOBAO, CANTON FAIR & SUPPLIERS · 97.8% TESTED</div>
+                <div class="market-remix">TAOBAO, CANTON FAIR & LANDED FACTORY QUOTES · 97.8% TESTED</div>
               </div>
               <div class="market-price">$0.50–$2.50 / USE</div>
             </article>
             
-            <article class="tactile-card market-card" data-app="office" data-part="node-office" data-label="Seeded Node: Office Contracts & Company Checks" tabindex="0">
+            <article class="tactile-card market-card" data-app="social" data-part="node-social" data-label="Entry Room Appliance: Social & Video Link Reader" tabindex="0">
               <div>
-                <span class="mono-tag mono-tag--sage">OFFICE & PRO // CONTRACTS + DD</span>
-                <h3 class="market-title">Office Contracts & Company Checks</h3>
-                <div class="market-remix">PRIVATE OFFICE FILES + VERIFIED CORPORATE & MARITIME RECORDS · 98.4% TESTED</div>
+                <span class="mono-tag mono-tag--sage">QUICK UTILITY // LINKS</span>
+                <h3 class="market-title">Social & Video Link Reader</h3>
+                <div class="market-remix">X THREADS, INSTAGRAM REELS, LINKEDIN & YOUTUBE TRANSCRIPTS · 98.9% TESTED</div>
               </div>
-              <div class="market-price">PRIVATE OR $2.00 / USE</div>
+              <div class="market-price">$0.05 / USE</div>
+            </article>
+            
+            <article class="tactile-card market-card" data-app="reel" data-part="node-reel" data-label="Entry Room Appliance: Reel & Motion Video Studio" tabindex="0">
+              <div>
+                <span class="mono-tag mono-tag--orange">CREATIVE // SANDBOXED RENDER</span>
+                <h3 class="market-title">Reel & Motion Video Studio</h3>
+                <div class="market-remix">BRAND EXTRACT + SANDBOXED 9:16 MP4 RENDER WITH QA STILLS · 96.4% TESTED</div>
+              </div>
+              <div class="market-price">FREE / $0.05 RENDER</div>
+            </article>
+            
+            <article class="tactile-card market-card" data-app="office" data-part="node-office" data-label="Entry Room Appliance: Office Contracts & Market Oracles" tabindex="0">
+              <div>
+                <span class="mono-tag mono-tag--sage">OFFICE & PRO // CONTRACTS + ORACLES</span>
+                <h3 class="market-title">Office Contracts & Market Oracles</h3>
+                <div class="market-remix">PRIVATE OFFICE DOCS + SEC XBRL & CORPORATE DD · 98.4% TESTED</div>
+              </div>
+              <div class="market-price">PRIVATE OR $0.50–$2.50</div>
             </article>
             
           </div>
-          <div class="agent-terminal" aria-live="polite" data-part="mcp-terminal" data-label="ChatGPT &amp; Claude Shared Tool Preview">
-            <div class="term-head"><span>INSIDE CHATGPT &amp; CLAUDE // REAL EXAMPLE</span><span class="term-led"></span></div>
+          <div class="agent-terminal" aria-live="polite" data-part="mcp-terminal" data-label="Entry Room Appliance Preview">
+            <div class="term-head"><span>ENTRY ROOM // LIVE APPLIANCE PREVIEW</span><span class="term-led"></span></div>
+            <div class="term-surfaces" role="tablist" aria-label="Preview Surface">
+              <button type="button" class="term-surface-btn is-active" data-surface-preview="mcp">ChatGPT / Claude (/mcp)</button>
+              <button type="button" class="term-surface-btn" data-surface-preview="chat">Web Chat (/chat)</button>
+              <button type="button" class="term-surface-btn" data-surface-preview="whatsapp">WhatsApp Group</button>
+            </div>
             <div id="term-body">
-              <div>&gt; CHATGPT (PRIVATE HOME GROUP)</div>
-              <div>&gt; SPOUSE: "How much did we spend on groceries &amp; travel this month vs. budget?"</div>
-              <div>&gt; TOOL: home-budget v1.4 (TESTED ACCURACY: 99.1%)</div>
-              <div>&gt; ACCESS: HOUSEHOLD MEMBERS ONLY &middot; PRIVATE FILES SEALED</div>
-              <div>&gt; ANSWER: Monthly totals, remaining budget &amp; top 5 charges returned.</div>
-              <div style="color:var(--muted-dark);">&gt; ZERO NEW APP INSTALLED. JUST ASKED CHATGPT.</div>
+              <div>&gt; CHATGPT / CLAUDE (1-STEP /MCP &rarr; ENTRY ROOM)</div>
+              <div>&gt; MEMBER: "How much did we spend on groceries &amp; travel this month vs. budget?"</div>
+              <div>&gt; APPLIANCE: home-budget v1.4 (OBJECTIVE TEST PASS RATE: 99.1%)</div>
+              <div>&gt; BOUNDARY: HOUSEHOLD MESH ONLY &middot; PRIVATE LEDGER SEALED</div>
+              <div>&gt; RESULT: Monthly totals, remaining budget &amp; top 5 charges returned.</div>
+              <div style="color:var(--muted-dark);">&gt; ZERO LOCAL INSTALL. SAME TOOL ACROSS /MCP, /CHAT &amp; WHATSAPP.</div>
+            </div>
+            <div class="term-footer">
+              <span style="font-size:10px; color:var(--muted-dark);">OBJECTIVE EVAL TELEMETRY &middot; ZERO 1-5 STAR RATINGS</span>
+              <a href="https://mesh.moldableappliances.com" class="btn btn--orange btn--sm" data-entry-cta="examples">Try in Entry Room &rarr;</a>
             </div>
           </div>
         </div>
@@ -612,37 +662,38 @@
   
     
     
-    <section class="section section--dark" id="web-02-pain" data-part="web-02-pain" data-label="WHY AI STAYS STUCK SOLO">
+    <section class="section section--dark" id="web-03-create-mesh" data-part="web-03-create-mesh" data-label="STAGE 03 // MAKE IT YOURS">
       <div class="container">
 
       
-        <h2 class="section-title">Why great AI setups never leave one person's laptop.</h2>
-        <p class="section-lead">Every family, friend group, and office has one person who builds amazing AI workflows—yet three barriers stop everyone else from using them.</p>
+        <div class="section-kicker"><span class="kicker-dot"></span><span>STAGE 03 // MAKE IT YOURS</span></div>
+        <h2 class="section-title">Ready for your own private space? Spin up a Mesh in seconds.</h2>
+        <p class="section-lead">Once you have tried the Entry Room, create a private Mesh for your home, friends, or team—with isolated memory, custom rules, and one pooled budget—without provisioning a server.</p>
         <div class="pillars-cols">
           
-          <div class="pillar-card" data-part="pain-1" data-label="Pain Pillar 1: Fragile outside your own laptop">
-            <span class="pillar-code">01 // BUILT FOR ONE, BREAKS FOR OTHERS</span>
-            <h3 class="pillar-title">Fragile outside your own laptop</h3>
-            <p class="pillar-text">A workflow tuned on your own computer breaks silently when someone else asks a messy question—unless you test it on real cases first.</p>
+          <div class="pillar-card" data-part="pain-1" data-label="Pain Pillar 1: Your own /m/your-group in under a second">
+            <span class="pillar-code">01 // CREATE YOUR MESH</span>
+            <h3 class="pillar-title">Your own /m/your-group in under a second</h3>
+            <p class="pillar-text">Zero VPS setup, zero DNS edits. Every Mesh gets its own isolated database, shared memory, custom instructions, and clear monthly spend caps.</p>
           </div>
           
-          <div class="pillar-card" data-part="pain-2" data-label="Pain Pillar 2: Too much setup to help your group">
-            <span class="pillar-code">02 // SHARING TAKES A WHOLE APP</span>
-            <h3 class="pillar-title">Too much setup to help your group</h3>
-            <p class="pillar-text">Letting your spouse, friends, or team use one working tool normally means building logins, permissions, and 24/7 servers—and closing your laptop breaks it.</p>
+          <div class="pillar-card" data-part="pain-2" data-label="Pain Pillar 2: Plug in tools, bridge Meshes, or join your files">
+            <span class="pillar-code">02 // CONNECT APPLIANCES</span>
+            <h3 class="pillar-title">Plug in tools, bridge Meshes, or join your files</h3>
+            <p class="pillar-text">Mount tested Starter Library Appliances, bridge another person's Mesh safely without merging member lists, or connect your own laptop/office files via Local Node.</p>
           </div>
           
-          <div class="pillar-card" data-part="pain-3" data-label="Pain Pillar 3: Zero boundaries, zero payouts">
-            <span class="pillar-code">03 // NO SAFE WAY TO SHARE OR CHARGE</span>
-            <h3 class="pillar-title">Zero boundaries, zero payouts</h3>
-            <p class="pillar-text">You can't safely share a budget with family, files with staff, and a research tool with paying strangers without mixing private data or wiring billing from scratch.</p>
+          <div class="pillar-card" data-part="pain-3" data-label="Pain Pillar 3: One passkey link or one WhatsApp group">
+            <span class="pillar-code">03 // INVITE YOUR PEOPLE</span>
+            <h3 class="pillar-title">One passkey link or one WhatsApp group</h3>
+            <p class="pillar-text">Everyone chats from one shared budget and memory—whether they use ChatGPT, Claude, built-in Web Chat, or WhatsApp—with strict group isolation and no $20/mo individual seat tax.</p>
           </div>
           
         </div>
         
         <div class="callout-bar">
-          <span class="callout-label">THE IDEA</span>
-          <span class="callout-text">Moldable Appliances lets one builder turn a workflow into a reliable shared tool—plug it into a private group inside ChatGPT or Claude, bridge it across groups, or let outsiders pay per use.</span>
+          <span class="callout-label">ONE PRIMITIVE ALL THE WAY DOWN</span>
+          <span class="callout-text">Start in the Entry Room, spin up your own private Mesh in seconds, bridge tools across circles, and move to your own domain whenever you want.</span>
         </div>
         
 
@@ -653,59 +704,53 @@
   
     
     
-    <section class="section grid-bg" id="web-05-sequence" data-part="web-05-sequence" data-label="HOW IT WORKS">
+    <section class="section grid-bg" id="web-04-ladder" data-part="web-04-ladder" data-label="GRADUATION LADDER // HOW YOU GROW WITH THE MESH">
       <div class="container">
 
       
-        <h2 class="section-title">One builder sets it up. Everyone else just chats.</h2>
-        <div class="sequence-grid">
+        <div class="section-kicker"><span class="kicker-dot"></span><span>GRADUATION LADDER // HOW YOU GROW WITH THE MESH</span></div>
+        <h2 class="section-title">Grow at your own pace—from first chat to your own sovereign Mesh.</h2>
+        <div class="sequence-grid" style="grid-template-columns: repeat(4, 1fr);">
           
-          <div class="tactile-card seq-card" data-part="seq-01" data-label="Sequence Step 01: Turn a workflow into a tool">
-            <div class="seq-top"><span class="seq-num seq-num--orange">01</span><span class="seq-phase">BUILD</span></div>
-            <h3 class="seq-title">Turn a workflow into a tool</h3>
-            <span class="seq-sub">Start With Real Life</span>
-            <p class="seq-desc">Package something you already do every week—family budgets, office search, China sourcing, or company checks.</p>
+          <div class="tactile-card seq-card" data-part="seq-01" data-label="Sequence Step 01: Enter & use">
+            <div class="seq-top"><span class="seq-num seq-num--orange">01</span><span class="seq-phase">STAGE 01 · ENTRY ROOM</span></div>
+            <h3 class="seq-title">Enter & use</h3>
+            <span class="seq-sub">Start In 60 Seconds</span>
+            <p class="seq-desc">Sign in to the Entry Room with one passkey and run tested Appliances from ChatGPT, Claude, Codex, /chat, or WhatsApp—zero setup.</p>
           </div>
           
-          <div class="tactile-card seq-card" data-part="seq-02" data-label="Sequence Step 02: Prove it actually works">
-            <div class="seq-top"><span class="seq-num seq-num--yellow">02</span><span class="seq-phase">TEST</span></div>
-            <h3 class="seq-title">Prove it actually works</h3>
-            <span class="seq-sub">Fast Human Checks</span>
-            <p class="seq-desc">Grade real edge cases quickly so the tool stays accurate when anyone in your group uses it.</p>
+          <div class="tactile-card seq-card" data-part="seq-02" data-label="Sequence Step 02: Create your Mesh & connect">
+            <div class="seq-top"><span class="seq-num seq-num--yellow">02</span><span class="seq-phase">STAGE 03 · OWN MESH</span></div>
+            <h3 class="seq-title">Create your Mesh & connect</h3>
+            <span class="seq-sub">Private Group Space</span>
+            <p class="seq-desc">Spin up your own private /m/your-group Mesh, connect Starter tools, other Meshes, or your own files, and invite family, friends, or teammates.</p>
           </div>
           
-          <div class="tactile-card seq-card" data-part="seq-03" data-label="Sequence Step 03: Create a private group">
-            <div class="seq-top"><span class="seq-num seq-num--sage">03</span><span class="seq-phase">INVITE</span></div>
-            <h3 class="seq-title">Create a private group</h3>
-            <span class="seq-sub">1 Email Invite</span>
-            <p class="seq-desc">Spin up a private space for your home, friends, or team—they click once to connect it straight into ChatGPT or Claude.</p>
+          <div class="tactile-card seq-card" data-part="seq-03" data-label="Sequence Step 03: Shape with examples & remix">
+            <div class="seq-top"><span class="seq-num seq-num--sage">03</span><span class="seq-phase">STAGES 02 & 04 · SHAPE & REMIX</span></div>
+            <h3 class="seq-title">Shape with examples & remix</h3>
+            <span class="seq-sub">Your Judgment, Your Recipes</span>
+            <p class="seq-desc">Flag what good looks like from real tasks, save reusable multi-tool recipes inside your own Mesh, and share tested eval packs with friends.</p>
           </div>
           
-          <div class="tactile-card seq-card" data-part="seq-04" data-label="Sequence Step 04: Share across groups 24/7">
-            <div class="seq-top"><span class="seq-num seq-num--sage">04</span><span class="seq-phase">BRIDGE</span></div>
-            <h3 class="seq-title">Share across groups 24/7</h3>
-            <span class="seq-sub">Always On</span>
-            <p class="seq-desc">Tools stay running even when your laptop is closed, and you can bridge one tool safely across multiple groups.</p>
-          </div>
-          
-          <div class="tactile-card seq-card" data-part="seq-05" data-label="Sequence Step 05: Open to paying users">
-            <div class="seq-top"><span class="seq-num seq-num--sage">05</span><span class="seq-phase">EARN</span></div>
-            <h3 class="seq-title">Open to paying users</h3>
-            <span class="seq-sub">Optional Payouts</span>
-            <p class="seq-desc">Keep 98–99% when your own clients use it (1–2% payment fee); pay 15–20% only when our curated directory brings new buyers.</p>
+          <div class="tactile-card seq-card" data-part="seq-04" data-label="Sequence Step 04: Operate, earn & go sovereign">
+            <div class="seq-top"><span class="seq-num seq-num--sage">04</span><span class="seq-phase">STAGES 05 & 06 · OPERATE & SOVEREIGN</span></div>
+            <h3 class="seq-title">Operate, earn & go sovereign</h3>
+            <span class="seq-sub">Publish Or Self-Host</span>
+            <p class="seq-desc">Publish your own always-on Appliances (keep 98–99% on direct clients; 15–20% only on directory discovery), or move your Mesh to your own domain and rules.</p>
           </div>
           
         </div>
         
         <div class="flow-bar">
-          <span>ONE BUILDER SETS IT UP</span><span>&rarr;</span><span>EVERYONE ELSE JUST CHATS</span><span>&rarr;</span><span>SHARE ACROSS GROUPS</span><span>&rarr;</span><span style="color:var(--sage);">OPTIONAL PAY-PER-USE</span>
+          <span>ENTER & CONNECT AGENT</span><span>&rarr;</span><span>CREATE YOUR MESH</span><span>&rarr;</span><span>SHAPE WITH EXAMPLES</span><span>&rarr;</span><span style="color:var(--sage);">OPERATE OR GO SOVEREIGN</span>
         </div>
         
         
         <div class="suite-org-bar" data-part="under-the-hood" data-label="Under the Hood Architecture Link">
           <div>
             <strong>UNDER THE HOOD // OPEN ON YOUR DESK, OPERATED IN THE NETWORK</strong>
-            <div style="margin-top:4px;">Built on 4 open-source core tools (Local Node, Hardware Bridge, Fluid Eval, Appliances) connected through one always-on Mesh via MCP & Stripe.</div>
+            <div style="margin-top:4px;">Built on 4 open-source core tools (Local Node, Hardware Bridge, Fluid Eval, Appliances) connected through one always-on Mesh via MCP, passkeys & Stripe.</div>
           </div>
           <a href="./software/the-mesh.html" class="mono-tag">Explore Architecture →</a>
         </div>
@@ -718,16 +763,18 @@
   
     
     
-    <section class="section section--putty grid-bg" id="web-07-pricing" data-part="web-07-pricing" data-label="THE FOUNDING 25 // LIVE BUILD COHORT">
+    <section class="section section--putty grid-bg" id="web-05-founding25" data-part="web-05-founding25" data-label="FAST-TRACK TO STAGE 05 // FOUNDING 25 CO-CREATORS">
       <div class="container">
 
       
-        <h2 class="section-title">Join The Founding 25. Launch your first shared AI groups with us.</h2>
+        <div class="section-kicker"><span class="kicker-dot"></span><span>FAST-TRACK TO STAGE 05 // FOUNDING 25 CO-CREATORS</span></div>
+        <h2 class="section-title">Want to skip straight to launching your own Appliances with 1-on-1 help?</h2>
+        <p class="section-lead">You don't need to buy a cohort to use the Entry Room. Founding 25 is the guided accelerator for 25 builders who want to launch shared groups and always-on Appliances live with us.</p>
         
         <div class="formula-bar">
-          <span class="formula-chip">25 VETTED BUILDERS</span><span>+</span><span class="formula-chip">LIVE 1-ON-1 ONBOARDING</span><span>+</span><span class="formula-chip">STARTER TOOL LIBRARY</span><span>+</span><span class="formula-chip">$1,000 MESH CREDITS</span>
+          <span class="formula-chip">25 VETTED BUILDERS</span><span>+</span><span class="formula-chip">30-MIN 1-ON-1 SETUP</span><span>+</span><span class="formula-chip">$1,000 MESH CREDITS</span><span>+</span><span class="formula-chip">DAY-1 INTECH GRID</span>
           <span>=</span>
-          <span class="formula-chip formula-chip--accent">LAUNCH YOUR GROUPS</span>
+          <span class="formula-chip formula-chip--accent">FAST-TRACK TO STAGE 05</span>
         </div>
         
         
@@ -735,10 +782,10 @@
           
           <div class="tactile-card metric-card" data-part="pricing-card-1" data-label="Pricing Card: Founding 25 Co-Creator — $3,200">
             <div>
-              <span class="mono-tag mono-tag--orange">THE FOUNDING 25 // SELECTIVE COHORT · LIVE 1-ON-1 ONBOARDING</span>
+              <span class="mono-tag mono-tag--orange">THE FOUNDING 25 // STAGE 05 FAST-TRACK · LIVE 1-ON-1 ONBOARDING</span>
               <h3 class="metric-title">Founding 25 Co-Creator — $3,200</h3>
-              <p class="metric-desc">4-week live build-along capped at 25 builders, starting with a 30-minute live 1-on-1 setup session. Launch your own private AI groups (home, friends, or work), unlock Day-1 access to our live starter library of tested tools plus $1,000 in closed-loop Mesh Credits, lock in founding builder terms (1–2% on direct clients / 15% on directory discovery), and keep full recordings and future cohort access.</p>
-              <div style="margin-top:18px;"><a href="./cohort.html#reserve" class="btn btn--orange">See Full Syllabus & Apply →</a></div>
+              <p class="metric-desc">4-week live build-along capped at 25 builders, starting with a 30-minute live 1-on-1 setup session. Launch your own private Meshes and always-on Appliances, unlock Day-1 access to our Starter Library plus $1,000 in closed-loop Mesh Credits, receive a Day-1 Intech Grid tactile desk rig, and lock in founding builder terms (1–2% on direct clients / 15% on directory discovery).</p>
+              <div style="margin-top:18px;"><a href="./cohort.html#reserve" class="btn btn--orange" data-fasttrack-source="founding25_card">See Full Syllabus & Apply →</a></div>
             </div>
             <div class="metric-foot"><span>25 SEATS · 30-MIN LIVE 1-ON-1 SETUP</span><span style="color:var(--orange-text);">$1,000 MESH CREDITS · 1–2% DIRECT TERMS</span></div>
           </div>
@@ -752,18 +799,29 @@
   
     
     
-    <section class="section grid-bg" id="web-08-footer" data-part="web-08-footer" data-label="EARLY INVITE // BUILD NOTES">
+    <section class="section grid-bg" id="web-06-footer" data-part="web-06-footer" data-label="ENTRY ROOM INVITE // BUILD NOTES">
       <div class="container">
 
       
         <div class="tactile-card footer-box" data-part="footer-waitlist" data-label="Footer Invite &amp; Build Notes Form" style="grid-template-columns: 1fr;">
           <div>
-            <h2 class="section-title" style="font-size:32px;">Want to try a shared AI group inside ChatGPT or Claude first?</h2>
-            <p class="section-lead" style="font-size:15px; max-width:none;">Drop your email to request an early invite to our 5 ready-made tools—or follow build notes as we onboard Founding 25.</p>
+            <h2 class="section-title" style="font-size:32px;">Request an Entry Room invite—or follow the build notes.</h2>
+            <p class="section-lead" style="font-size:15px; max-width:none;">Entry Room passkey access is rolling out in small waves alongside Founding 25. Pick what you're here for and drop your email.</p>
             <form id="waitlist-form">
+              
+              <div class="interest-tags" role="radiogroup" aria-label="What are you here for?">
+                
+                <button type="button" class="interest-tag is-checked" data-intent-track="entry_room" aria-pressed="true">Enter the Mesh (Entry Room)</button>
+                
+                <button type="button" class="interest-tag" data-intent-track="founding_25" aria-pressed="false">Founding 25 Fast-Track</button>
+                
+                <button type="button" class="interest-tag" data-intent-track="build_notes" aria-pressed="false">Follow Build Notes</button>
+                
+              </div>
+              
               <div class="waitlist-row">
                 <input type="email" class="waitlist-input" id="waitlist-email" aria-label="Email address" placeholder="you@domain.com" required>
-                <button type="submit" class="btn btn--orange">Request Early Invite</button>
+                <button type="submit" class="btn btn--orange">Request Entry Room Invite</button>
               </div>
               <div class="waitlist-feedback" id="waitlist-feedback" aria-live="polite"></div>
             </form>
@@ -771,9 +829,9 @@
           
         </div>
         <div class="footer-bottom">
-          <span>&copy; 2026 MOLDABLE APPLIANCES // BUILDER-LED CONCEPT</span>
+          <span>&copy; 2026 MOLDABLE APPLIANCES // ENTRY ROOM &amp; MESH</span>
           
-          <div style="display:flex; gap:20px;"><a href="./software/the-mesh.html">ARCHITECTURE</a><a href="./cohort.html">FOUNDING 25</a></div>
+          <div style="display:flex; gap:20px;"><a href="https://mesh.moldableappliances.com" data-entry-cta="footer">ENTER THE MESH</a><a href="./software/the-mesh.html">ARCHITECTURE</a><a href="./cohort.html" data-fasttrack-source="footer">FOUNDING 25</a></div>
           
         </div>
       
@@ -795,20 +853,85 @@
         document.getElementById('stack-codes').textContent = active.length ? 'UNIFIED REV 01 CONTROLS: ' + active.join(' + ') : 'SOFTWARE-ONLY MODE (NO HARDWARE REQUIRED)';
       });
     });
+    var heroBtns = document.querySelectorAll('[data-hero-surface]');
+    heroBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        heroBtns.forEach(function (b) { b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+        var cmdEl = document.getElementById('hero-eink-cmd');
+        var stEl = document.getElementById('hero-eink-status');
+        if (cmdEl) cmdEl.textContent = btn.dataset.heroCmd || '';
+        if (stEl) stEl.textContent = btn.dataset.heroStatus || '';
+      });
+    });
+
     var termLogs = {
-      home: ['> CHATGPT (PRIVATE HOME GROUP)', '> SPOUSE: "How much did we spend on groceries & travel this month vs. budget?"', '> TOOL: home-budget v1.4 (TESTED ACCURACY: 99.1%)', '> ACCESS: HOUSEHOLD MEMBERS ONLY · PRIVATE FILES SEALED', '> ANSWER: Monthly totals, remaining budget & top 5 charges returned.', '> ZERO NEW APP INSTALLED. JUST ASKED CHATGPT.'],
-      china: ['> CLAUDE.AI (FRIENDS GROUP -> SHARED WITH HOME & PAYING USERS)', '> FRIEND: "Find 5 verified Shenzhen suppliers for this part + real landed cost"', '> TOOL: china-sourcing v2.3 (TESTED ACCURACY: 97.8% · ALWAYS ON)', '> SPEND GUARD: $5.00 CAP OK · $0.50 SETTLED AUTOMATICALLY', '> ANSWER: Cited English brief with verified factories & landed pricing.', '> BUILT ONCE. SHARED WITH FRIENDS AND EARNING PER USE.'],
-      office: ['> CHATGPT (PRIVATE OFFICE GROUP)', '> TEAMMATE: "Check our lease renewal clause and vet this new shipping partner"', '> TOOLS: office-files (PRIVATE) + corporate-dd v1.9 (TESTED 98.4%)', '> ACCESS: PRIVATE FILES STAY PRIVATE · EXTERNAL CHECK $2.00', '> ANSWER: Exact lease clause citation + full ownership & risk report.', '> ONE PRIVATE TOOLBOX FOR THE WHOLE TEAM.']
+      home: {
+        mcp: ['> CHATGPT / CLAUDE (1-STEP /MCP -> ENTRY ROOM)', '> MEMBER: "How much did we spend on groceries & travel this month vs. budget?"', '> APPLIANCE: home-budget v1.4 (OBJECTIVE TEST PASS RATE: 99.1%)', '> BOUNDARY: HOUSEHOLD MESH ONLY · PRIVATE LEDGER SEALED', '> RESULT: Monthly totals, remaining budget & top 5 charges returned.', '> ZERO LOCAL INSTALL. SAME TOOL ACROSS /MCP, /CHAT & WHATSAPP.'],
+        chat: ['> BUILT-IN WEB CHAT (MESH.MOLDABLEAPPLIANCES.COM/M/HOME/CHAT)', '> PASSKEY SIGN-IN · NO $20/MO CHATGPT OR CLAUDE ACCOUNT REQUIRED', '> MEMBER: "Are we on track on our monthly travel budget?"', '> POOLED MESH AI -> home-budget v1.4 (99.1% TESTED · CAP OK)', '> RESULT: Clean monthly breakdown + link to receipts artifact.', '> ONE SHARED FAMILY BUDGET & MEMORY.'],
+        whatsapp: ['> WHATSAPP GROUP (1 SHARED BOT -> /M/HOME ISOLATED ACL)', '> MEMBER: "@moldable how much left in groceries this month?"', '> ROUTED FAIL-CLOSED BY GROUP JID · ZERO CROSS-GROUP VISIBILITY', '> APPLIANCE: home-budget v1.4 -> REPLY POSTED IN GROUP', '> RESULT: "$412 remaining (68% used). Top charge: CitySuper $118."', '> EVERYONE IN THE GROUP GETS ANSWERS WITHOUT INSTALLING AN APP.']
+      },
+      china: {
+        mcp: ['> CLAUDE / CODEX (1-STEP /MCP -> ENTRY ROOM)', '> USER: "Find 5 verified Shenzhen suppliers for this part + landed cost"', '> APPLIANCE: china-research v2.3 (97.8% TESTED · ALWAYS ON)', '> SPEND GUARD: $10 STARTER CAP OK · $0.50 DEEP RUN', '> RESULT: Cited English brief with Taobao/Canton Fair quotes & MOQs.', '> BUILT ONCE. BRIDGED ACROSS MESHES WITHOUT MERGING MEMBERS.'],
+        chat: ['> BUILT-IN WEB CHAT (MESH.MOLDABLEAPPLIANCES.COM/CHAT)', '> USER: "Compare Shenzhen CNC quotes and shipping lead times"', '> POOLED MESH AI -> china-research v2.3 (ASYNC JOB -> READY)', '> RESULT: Structured supplier table + signed PDF brief artifact.', '> ZERO LOCAL INSTALL. SAME APPLIANCE, SAME OBJECTIVE TELEMETRY.'],
+        whatsapp: ['> WHATSAPP GROUP (FRIENDS SOURCING MESH)', '> MEMBER: "@moldable check Taobao post-coupon price for M5Stack CoreS3"', '> GROUP PRINCIPAL ACL: china-research ONLY · PRIVATE TOOLS HIDDEN', '> RESULT: "Lowest verified post-coupon SKU: ¥389 (~$54) + 2-day HK ship."', '> GROUP-CHAT VIRAL WITNESSING WITH STRICT SPEND CAPS.']
+      },
+      social: {
+        mcp: ['> CHATGPT / CLAUDE (1-STEP /MCP -> ENTRY ROOM)', '> USER: "Summarize this X thread and extract every cited benchmark"', '> APPLIANCE: social-link-reader v1.8 (98.9% TESTED · $0.05 QUICK)', '> RESULT: Full login-walled thread + linked quotes returned cleanly.', '> WORKS ON X, INSTAGRAM REELS, LINKEDIN POSTS & YOUTUBE.'],
+        chat: ['> BUILT-IN WEB CHAT (MESH.MOLDABLEAPPLIANCES.COM/CHAT)', '> USER: "Pull the transcript and key takeaways from this Instagram Reel"', '> POOLED MESH AI -> social-link-reader v1.8 ($0.05 CAP OK)', '> RESULT: Timestamped transcript + structured summary in seconds.', '> NO BROWSER EXTENSION, NO COPY-PASTING BEHIND LOGIN WALLS.'],
+        whatsapp: ['> WHATSAPP GROUP (TEAM RESEARCH MESH)', '> MEMBER: "@moldable tldr this LinkedIn post + comments"', '> APPLIANCE: social-link-reader v1.8 -> GROUP REPLY', '> RESULT: 3-bullet summary + key dissenting comment posted inline.', '> ONE BOT SERVING TENS OF GROUPS WITH ISOLATED MEMORY.']
+      },
+      reel: {
+        mcp: ['> CLAUDE / CHATGPT (1-STEP /MCP -> ENTRY ROOM)', '> USER: "Extract brand tokens from this URL and render a 9:16 launch reel"', '> APPLIANCE: reel-studio v1.2 (96.4% TESTED · SANDBOXED RENDER)', '> JOB: Async job_id returned -> Playwright + ffmpeg rendered MP4 + QA stills', '> RESULT: Playable signed /artifacts/<id>/video.mp4 link returned.', '> ZERO ARBITRARY CODE EXECUTION · NETWORK EGRESS BLOCKED.'],
+        chat: ['> BUILT-IN WEB CHAT (MESH.MOLDABLEAPPLIANCES.COM/CHAT)', '> USER: "Turn our product page into a 15-second motion teaser"', '> POOLED MESH AI -> reel-studio v1.2 (FREE / $0.05 RENDER)', '> RESULT: Inline MP4 preview + frame-by-frame QA stills rendered.', '> READY TO SHARE FROM ANY BROWSER.'],
+        whatsapp: ['> WHATSAPP GROUP (MARKETING MESH)', '> MEMBER: "@moldable render a 9:16 teaser for our new landing page"', '> APPLIANCE: reel-studio v1.2 -> SIGNED ARTIFACT LINK', '> RESULT: Signed MP4 + QA contact sheet delivered back to the group.', '> EVERYONE REVIEWS THE RENDER RIGHT IN CHAT.']
+      },
+      office: {
+        mcp: ['> CHATGPT / CODEX (1-STEP /MCP -> OFFICE MESH)', '> TEAMMATE: "Check our lease renewal clause and pull SEC revenue mix for ACME"', '> APPLIANCES: office-files (PRIVATE) + market-oracles v1.9 (98.4% TESTED)', '> BOUNDARY: PRIVATE FILES STAY PRIVATE · SEC XBRL $0.50 DEEP', '> RESULT: Exact lease clause citation + verified SEC segment breakdown.', '> ONE PRIVATE MESH FOR THE WHOLE OFFICE.'],
+        chat: ['> BUILT-IN WEB CHAT (MESH.OFFICE.COM/CHAT)', '> STAFF MEMBER (NO CHATGPT ACCOUNT): "Check renewal notice window on Suite 1402"', '> POOLED OFFICE AI -> office-files (READ-ONLY) + market-oracles', '> RESULT: Exact page & clause citation with full audit trail.', '> ZERO SHADOW AI · ZERO $20/MO PER-SEAT TAX.'],
+        whatsapp: ['> WHATSAPP GROUP (OPS INTERNAL MESH)', '> STAFF: "@moldable summarize last week\'s vendor contract changes"', '> GROUP PRINCIPAL ACL: READ-ONLY CONTRACTS ONLY · ADMIN TOOLS DENIED', '> RESULT: Concise diff posted in group with source citations.', '> AUDITED, BUDGET-CAPPED, AND ISOLATED BY DESIGN.']
+      }
     };
+    var activeApp = 'home';
+    var activeSurface = 'mcp';
+    function renderTerminal() {
+      var byApp = termLogs[activeApp] || {};
+      var lines = byApp[activeSurface] || byApp.mcp || [];
+      var bodyEl = document.getElementById('term-body');
+      if (!bodyEl) return;
+      bodyEl.innerHTML = lines.map(function (l, i) {
+        return '<div' + (i === lines.length - 1 ? ' style="color:var(--muted-dark);"' : '') + '>' + l + '</div>';
+      }).join('');
+    }
     document.querySelectorAll('.market-card').forEach(function (card) {
       card.addEventListener('click', function () {
         document.querySelectorAll('.market-card').forEach(function (c) { c.classList.remove('is-active'); });
         card.classList.add('is-active');
-        var lines = termLogs[card.dataset.app] || [];
-        document.getElementById('term-body').innerHTML = lines.map(function (l, i) { return '<div' + (i === lines.length - 1 ? ' style="color:var(--muted-dark);"' : '') + '>' + l + '</div>'; }).join('');
+        activeApp = card.dataset.app || 'home';
+        renderTerminal();
       });
     });
-    document.querySelectorAll('.interest-tag').forEach(function (t) { t.addEventListener('click', function () { t.classList.toggle('is-checked'); }); });
+    document.querySelectorAll('[data-surface-preview]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('[data-surface-preview]').forEach(function (b) { b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+        activeSurface = btn.dataset.surfacePreview || 'mcp';
+        renderTerminal();
+      });
+    });
+    var activeIntent = 'entry_room';
+    document.querySelectorAll('.interest-tag[data-intent-track]').forEach(function (t) {
+      if (t.classList.contains('is-checked')) activeIntent = t.dataset.intentTrack;
+      t.addEventListener('click', function () {
+        document.querySelectorAll('.interest-tag[data-intent-track]').forEach(function (other) {
+          other.classList.remove('is-checked');
+          other.setAttribute('aria-pressed', 'false');
+        });
+        t.classList.add('is-checked');
+        t.setAttribute('aria-pressed', 'true');
+        activeIntent = t.dataset.intentTrack || 'entry_room';
+      });
+    });
     var dd = document.getElementById('software-dropdown');
     if (dd) {
       var ddBtn = dd.querySelector('button');
@@ -880,14 +1003,14 @@
         fetch(apiBase + '/waitlist', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: email, page: location.pathname })
+          body: JSON.stringify({ email: email, page: location.pathname, intent_track: activeIntent })
         }).then(function (r) {
           return r.json().then(function (d) { return { ok: r.ok, data: d }; });
         }).then(function (res) {
           if (!res.ok) { fbEl.textContent = (res.data && res.data.error) || 'COULD NOT SAVE.'; return; }
-          if (window.__maSignup) window.__maSignup('home_footer');
-          else if (window.gtag) gtag('event', 'newsletter_signup', { signup_surface: 'home_footer' });
-          fbEl.textContent = 'SAVED FOR ' + email.toUpperCase() + ' // WE WILL KEEP YOU POSTED.';
+          if (window.__maSignup) window.__maSignup('home_footer', activeIntent);
+          else if (window.gtag) gtag('event', 'newsletter_signup', { signup_surface: 'home_footer', intent_track: activeIntent });
+          fbEl.textContent = 'SAVED FOR ' + email.toUpperCase() + ' (' + activeIntent.toUpperCase() + ') // WE WILL KEEP YOU POSTED.';
           form.reset();
         }).catch(function () {
           fbEl.textContent = 'COULD NOT REACH SERVER. PLEASE TRY AGAIN.';
